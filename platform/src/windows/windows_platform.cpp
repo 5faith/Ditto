@@ -545,9 +545,9 @@ public:
 class WindowsPaths : public IPaths {
 public:
     WindowsPaths() {
-        dataDir_ = knownFolder(FOLDERID_RoamingAppData) + "\\Ditto";
+        dataDir_ = knownFolder(FOLDERID_RoamingAppData) + L"\\Ditto";
         configDir_ = dataDir_;
-        cacheDir_ = knownFolder(FOLDERID_LocalAppData) + "\\Ditto";
+        cacheDir_ = knownFolder(FOLDERID_LocalAppData) + L"\\Ditto";
         try {
             std::filesystem::create_directories(dataDir_);
             std::filesystem::create_directories(cacheDir_);
