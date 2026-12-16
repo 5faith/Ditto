@@ -1,75 +1,40 @@
-# Prerequisites
-*.d
+# Build directories
+/build/
+/build-*/
+/cmake-build-*/
+/dist/
+/stage/
+/out/
+/compile_commands.json
 
-# Compiled Object files
-*.slo
-*.lo
+# Compiled artifacts
 *.o
 *.obj
-*.asm
-*.tlog
-*.pdb
-*.def
-*.mk
-*.tlb
-
-# Precompiled Headers
-*.gch
-*.pch
-
-# Compiled Dynamic libraries
+*.a
+*.lib
 *.so
 *.dylib
 *.dll
-
-# Fortran module files
-*.mod
-*.smod
-
-# Compiled Static libraries
-*.lai
-*.la
-*.a
-*.lib
-
-# Executables
 *.exe
 *.out
 *.app
-/.vs
-/packages
-/Debug64
-*.log
-*.recipe
+*.pdb
 *.ilk
-*.res
-/enc_temp_folder
-/focusdll/Debug64
-CP_Main.vcxproj.user
-CP_Main_i.c
-CP_Main_i.h
-*.idb
-*.lnk
-CP_Main.aps
-/focusdll/Release64
-/ICU_Loader/x64
-/Release64
+*.log
+
+# Editor / IDE
+.vs/
+.idea/
+.vscode/
+*.user
+*.swp
+
+# Local data
 *.db
-*.Settings
-Debug/portable
-*.exp
-*.map
-*.tlh
-/Addins/DittoUtil/Win32/Debug
-/Debug/EditClips
-/EncryptDecrypt/Win32/Debug
-/focusdll/Win32/Debug
-/ICU_Loader/Debug
-/Win32/Debug
-/Debug
-/Addins/DittoUtil/x64
-/EncryptDecrypt
-/focusdll/x64
-/FocusHighlight
-/focusdll
-/x64
+*.db-wal
+*.db-shm
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
