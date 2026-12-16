@@ -9,6 +9,24 @@
 
 - 除非用户明确要求，否则不要自动执行 `git commit`、`git push` 或创建 PR。
 
+## 版本升级
+
+版本号采用语义化版本 `vMAJOR.MINOR.PATCH`，升级时按顺序执行：
+
+1. 同步修改以下版本号位置：
+   - `CMakeLists.txt`：`project(Ditto VERSION X.Y.Z ...)`
+   - `ui/src/settings_dialog.cpp`：关于页显示的 `Version X.Y.Z`
+   - `packaging/windows/ditto.iss`：`#define MyAppVersion "X.Y.Z"`
+   - `docs/adr/0003-platform-matrix-versioning-release.md` 中的当前版本说明（如有）
+2. 本地验证构建与测试通过后，提交并推送 `master`。
+3. 创建并推送新标签 `vX.Y.Z`（需匹配 `v[0-9]+.[0-9]+.[0-9]+`），触发 `Build and Release` 工作流：
+   ```bash
+   git tag -a vX.Y.Z -m "Ditto vX.Y.Z"
+   git push origin vX.Y.Z
+   ```
+4. 不要强制移动已发布的旧标签；版本升级一律使用新标签。
+5. 工作流会在三平台构建并创建 **draft** GitHub Release，需人工检查后发布。
+
 ## Tool
 ### CodeGraph
 
