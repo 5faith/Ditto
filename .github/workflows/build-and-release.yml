@@ -253,8 +253,8 @@ jobs:
           Push-Location build-msi
           try {
             heat dir "$stage\share\ditto" -cg DittoResources -dr DittoShareSubDir `
-              -gg -sfrag -srd -var var.StageDir -out resources.wxs
-            candle -arch x64 -dVersion="$env:VERSION" -dStageDir="$stage" `
+              -gg -sfrag -srd -var var.ResourcesDir -out resources.wxs
+            candle -arch x64 -dVersion="$env:VERSION" -dStageDir="$stage" -dResourcesDir="$stage\share\ditto" `
               ..\packaging\windows\ditto.wxs resources.wxs
             light -sval -cultures:en-us `
               -out "..\dist\Ditto_$($env:VERSION)_x64_en-US.msi" `
