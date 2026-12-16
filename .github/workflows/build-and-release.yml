@@ -67,8 +67,7 @@ jobs:
           bash packaging/linux/make-deb.sh "$PORTABLE_DIR" "$VERSION" "$PWD/dist"
           bash packaging/linux/make-rpm.sh "$PORTABLE_DIR" "$VERSION" "$PWD/dist"
 
-      - name: Build AppImage (optional)
-        continue-on-error: true
+      - name: Build AppImage
         run: |
           curl -fsSL -o /tmp/linuxdeploy-x86_64.AppImage \
             https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage
