@@ -22,7 +22,7 @@
 4. **脚本**
    - 保留 ChaiScript 头文件，提供 `text` 变量与 `dittoTrim/dittoToUpper/dittoToLower/dittoReplaceAll` 辅助函数。
 5. **构建**
-   - 使用 CMake（C++17）统一构建；Windows 旧 MSBuild 方案保留到迁移完成。
+   - 使用 CMake（C++17）统一构建；Windows 旧 MSBuild 方案已移除。
 6. **平台限制**
    - Linux 以 X11 会话为基线；Wayland 下剪贴板监听/热键/输入注入受系统限制，运行时检测并提示/降级，不崩溃。
    - macOS 自动粘贴需要辅助功能授权，提供检测与引导。

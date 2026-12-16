@@ -36,7 +36,7 @@
 //
 
 // Added by Dominik Reichl to compile with MFC
-#include "StdAfx.h"
+#include "compat.h"
 
 #define _RIJNDAEL_CPP_
 

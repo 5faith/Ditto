@@ -82,7 +82,7 @@
 */
 
 // Dominik Reichl: Added to compile with MFC
-#include "StdAfx.h"
+#include "compat.h"
 
 /* define the hash functions that you need          */
 
