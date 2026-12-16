@@ -29,7 +29,7 @@ jobs:
             libgl1-mesa-dev libxkbcommon-dev libxkbcommon-x11-0 \
             libxcb-xinerama0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 \
             libxcb-keysyms1 libxcb-render-util0 libxcb-shape0 \
-            xvfb xclip xdotool
+            xvfb xclip xdotool rpm
 
       - name: Install Qt 6
         uses: jurplel/install-qt-action@v4
@@ -54,10 +54,18 @@ jobs:
       - name: Install staging layout
         run: cmake --install build --prefix stage
 
-      - name: Create tar.gz archive
+      - name: Build DEB and RPM packages
         run: |
-          mkdir -p dist
-          tar -czf "dist/Ditto-${VERSION}-linux-x64.tar.gz" -C stage .
+          QT6_CMAKE_DIR="$(grep '^Qt6_DIR:PATH=' build/CMakeCache.txt | cut -d= -f2)"
+          QT_PREFIX="$(dirname "$(dirname "$(dirname "$QT6_CMAKE_DIR")")")"
+          QT_LIB_DIR="$QT_PREFIX/lib"
+          QT_PLUGIN_DIR="$QT_PREFIX/plugins"
+          PORTABLE_ROOT="$PWD/build-portable"
+          bash packaging/linux/make-portable.sh \
+            "$PWD/stage" "$VERSION" "$PORTABLE_ROOT" "$QT_LIB_DIR" "$QT_PLUGIN_DIR"
+          PORTABLE_DIR="$PORTABLE_ROOT/Ditto-${VERSION}-linux-x64"
+          bash packaging/linux/make-deb.sh "$PORTABLE_DIR" "$VERSION" "$PWD/dist"
+          bash packaging/linux/make-rpm.sh "$PORTABLE_DIR" "$VERSION" "$PWD/dist"
 
       - name: Build AppImage (optional)
         continue-on-error: true
@@ -189,7 +197,7 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path dist | Out-Null
-          Compress-Archive -Path "stage\*" -DestinationPath "dist\Ditto-$env:VERSION-windows-x64-portable.zip"
+          Compress-Archive -Path "stage\*" -DestinationPath "dist\Ditto-v$env:VERSION-windows-x64-portable.zip"
 
       - name: Build installer
         shell: pwsh
@@ -209,7 +217,7 @@ jobs:
         with:
           name: unsigned-windows-installer
           retention-days: 1
-          path: dist/Ditto-${{ env.VERSION }}-windows-x64-setup.exe
+          path: dist/Ditto_${{ env.VERSION }}_x64-setup.exe
 
       - name: Sign installer with SignPath
         if: env.SIGNPATH_API_TOKEN != ''
@@ -223,6 +231,38 @@ jobs:
           github-artifact-id: '${{ steps.upload-unsigned-installer.outputs.artifact-id }}'
           wait-for-completion: true
           output-artifact-directory: 'dist'
+
+      - name: Install WiX Toolset
+        shell: pwsh
+        run: choco install wixtoolset --no-progress -y
+
+      - name: Build MSI installer
+        shell: pwsh
+        run: |
+          $wixCandidates = @(
+            "${env:ProgramFiles(x86)}\WiX Toolset v3.14\bin",
+            "${env:ProgramFiles(x86)}\WiX Toolset v3.11\bin"
+          )
+          $wixBin = $wixCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $wixBin) {
+            $wixBin = (Get-ChildItem "${env:ProgramFiles(x86)}" -Filter "WiX Toolset*" -Directory |
+                       Select-Object -First 1).FullName + "\bin"
+          }
+          $env:PATH = "$wixBin;$env:PATH"
+          New-Item -ItemType Directory -Force -Path build-msi, dist | Out-Null
+          $stage = "$PWD\stage"
+          Push-Location build-msi
+          try {
+            heat dir "$stage\share\ditto" -cg DittoResources -dr DittoShareSubDir `
+              -gg -sfrag -srd -var var.StageDir -out resources.wxs
+            candle -arch x64 -dVersion="$env:VERSION" -dStageDir="$stage" `
+              ..\packaging\windows\ditto.wxs resources.wxs
+            light -sval -cultures:en-us `
+              -out "..\dist\Ditto_$($env:VERSION)_x64_en-US.msi" `
+              ditto.wixobj resources.wixobj
+          } finally {
+            Pop-Location
+          }
 
       - name: Upload Windows artifacts
         uses: actions/upload-artifact@v4

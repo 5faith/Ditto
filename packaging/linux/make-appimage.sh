@@ -35,4 +35,4 @@ cd "$WORK_DIR"
     --desktop-file "$APPDIR/usr/share/applications/ditto.desktop" \
     --icon-file "$APPDIR/ditto.png" \
     --output appimage
-mv Ditto*.AppImage "$OUT_DIR/Ditto-${VERSION}-linux-x64.AppImage"
+mv Ditto*.AppImage "$OUT_DIR/Ditto_${VERSION}_amd64.AppImage"

@@ -37,16 +37,26 @@ if [ -n "${MACOS_CERTIFICATE:-}" ] && [ -n "${MACOS_CERTIFICATE_PASSWORD:-}" ]; 
 fi
 
 mkdir -p "$OUT_DIR"
-ZIP="$OUT_DIR/Ditto-${VERSION}-macos-${ARCH}.zip"
-ditto -c -k --sequesterRsrc --keepParent "$APP" "$ZIP"
+case "$ARCH" in
+    arm64|aarch64) ARCH_LABEL="aarch64" ;;
+    x86_64|x64|amd64) ARCH_LABEL="x64" ;;
+    *) ARCH_LABEL="$ARCH" ;;
+esac
+
+APP_TAR="$OUT_DIR/Ditto_${VERSION}_${ARCH_LABEL}.app.tar.gz"
+DMG="$OUT_DIR/Ditto_${VERSION}_${ARCH_LABEL}.dmg"
+tar -czf "$APP_TAR" -C "$STAGE_DIR" Ditto.app
+rm -f "$DMG"
+hdiutil create -volname "Ditto" -srcfolder "$APP" -ov -format UDZO "$DMG"
 
 if [ -n "${MACOS_NOTARY_APPLE_ID:-}" ] && [ -n "${MACOS_NOTARY_TEAM_ID:-}" ] && \
    [ -n "${MACOS_NOTARY_PASSWORD:-}" ]; then
-    xcrun notarytool submit "$ZIP" \
+    xcrun notarytool submit "$DMG" \
         --apple-id "$MACOS_NOTARY_APPLE_ID" \
         --team-id "$MACOS_NOTARY_TEAM_ID" \
         --password "$MACOS_NOTARY_PASSWORD" \
         --wait
+    xcrun stapler staple "$DMG" || true
 fi
 
-echo "Packaged $ZIP"
+echo "Packaged $APP_TAR and $DMG"
