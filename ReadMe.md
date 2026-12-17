@@ -61,41 +61,90 @@ Existing data is migrated once on first start: when `RDitto.db` is missing and a
 - Linux: `libwebkit2gtk-4.1-dev`, `libgtk-3-dev`, `libayatana-appindicator3-dev`, `librsvg2-dev`
 - macOS: Xcode command line tools
 
-## Build and test
+## Development commands
+
+### First-time setup
 
 ```bash
-npm --prefix web ci
-npm --prefix web run build
+npm --prefix web ci                 # front-end dependencies
+cargo install tauri-cli --locked    # Tauri CLI, needed for dev mode and bundles
+```
 
+### Develop
+
+```bash
+cargo tauri dev            # starts Vite on port 5183, compiles Rust and opens the window
+npm --prefix web run dev   # UI only in a browser, no Rust backend (IPC calls fail)
+```
+
+Changes under `web/src` hot-reload; Rust changes trigger a rebuild and restart.
+
+### Check and test
+
+```bash
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets -- -D warnings
-cargo test --workspace
-cargo build -p rditto
+cargo test --workspace                            # 42 tests
+cargo test -p rditto-core                         # core: 25 unit + 5 parity
+cargo test -p rditto-core --test parity           # storage, INI, XML and ciphertext parity only
+cargo test -p rditto-platform                     # platform layer: 12
+npm --prefix web run build                        # vue-tsc type check plus Vite build
 ```
 
-The desktop binary is produced by the `rditto` package as `RDitto` (`target/<target>/debug/RDitto.exe` on Windows).
-
-Installers (MSI/NSIS, dmg, AppImage/deb) are produced with the Tauri CLI:
+### Debug
 
 ```bash
-cargo install tauri-cli --locked
-cargo tauri build
+./target/debug/RDitto.exe                 # run from a terminal to see panic output
+RUST_BACKTRACE=1 ./target/debug/RDitto.exe
 ```
+
+Runtime files are `RDitto.db` and `RDitto.ini` under `%APPDATA%\RDitto` (`~/Library/Application Support/RDitto` on macOS, `$XDG_DATA_HOME/RDitto` on Linux).
 
 ## Run
 
-After a local build, start `target/debug/RDitto.exe`. The process lives in the tray and does not show the main window at startup:
+After a local build, start `target/debug/RDitto.exe`. The process lives in the tray and does not show the main window at startup, so an invisible window does not mean a failed start:
 
 - click the tray icon to open the main window
 - `Ctrl+\`` opens the quick-paste window (configurable through `RDitto.ini`)
 - the tray menu exposes main window, quick paste, capture now and exit
 
-For development with hot reload (starts Vite on port 5183 and the Tauri shell):
+## Build
 
 ```bash
-cargo install tauri-cli --locked
-cargo tauri dev
+cargo build -p rditto              # target/debug/RDitto.exe
+cargo build -p rditto --release    # target/release/RDitto.exe
+cargo check --workspace            # type check only, fastest feedback
 ```
+
+## Package
+
+```bash
+cargo tauri build                  # every bundle for the current platform
+cargo tauri build --bundles nsis   # Windows installer only
+cargo tauri build --bundles msi    # Windows MSI only
+```
+
+| Platform | Output |
+| --- | --- |
+| Windows | `target/release/bundle/msi/RDitto_<version>_x64_en-US.msi`, `target/release/bundle/nsis/RDitto_<version>_x64-setup.exe` |
+| macOS | `target/release/bundle/dmg/RDitto_<version>_*.dmg` |
+| Linux | `target/release/bundle/appimage/`, `target/release/bundle/deb/` |
+
+Installer tooling (WiX, NSIS, `dpkg-deb`) is bundled by the Tauri CLI; on Windows the MSVC toolchain is the supported path for producing installers. For a Windows build with the GNU toolchain instead, set the toolchain environment before any `cargo` command:
+
+```powershell
+$env:PATH = "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\MartinStorsjo.LLVM-MinGW.MSVCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\llvm-mingw-20261215-msvcrt-x86_64\bin;$env:PATH"
+$env:CC = "x86_64-w64-mingw32-gcc"
+$env:RUSTFLAGS = "-C link-arg=-LC:/Users/fidel/tools/mingw-shim"
+cargo +stable-x86_64-pc-windows-gnu build -p rditto
+```
+
+## Versioning
+
+The version has two sources of truth, both updated together:
+
+- `Cargo.toml` → `[workspace.package] version`
+- `src-tauri/tauri.conf.json` → `"version"`
 
 ## Release
 
