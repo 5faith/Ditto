@@ -22,6 +22,8 @@ export interface ClipSummary {
   pinned: boolean;
   dontAutoDelete: boolean;
   crc: number;
+  /** True when the clip carries an image payload with a renderable preview. */
+  hasImage: boolean;
 }
 
 export interface ClipFormatDto {
@@ -63,6 +65,40 @@ export interface StartupStatus {
   dbPath: string;
   /** Non-null when the database fell back to a temporary in-memory store. */
   warning: string | null;
+}
+
+export interface UpdateInfo {
+  version: string;
+  currentVersion: string;
+  /** Release notes from the updater manifest, if any. */
+  notes: string | null;
+}
+
+export interface ThemeInfo {
+  name: string;
+  /** Human readable label shown in the settings dialog. */
+  label: string;
+}
+
+export interface Theme {
+  name: string;
+  /** Raw legacy theme keys, e.g. `ListBoxSelectedBG` -> `RGB(30, 116, 211)`. */
+  entries: Record<string, string>;
+}
+
+export interface LanguageInfo {
+  /** Locale id taken from the file name, e.g. `zh-CN`. */
+  name: string;
+  label: string;
+  /** `builtin` for embedded packs, `user` for files under `<data>/Languages`. */
+  origin: "builtin" | "user";
+}
+
+export interface LanguageBundle {
+  name: string;
+  label: string;
+  /** Flat `key -> text` map; missing keys fall back to the key itself. */
+  strings: Record<string, string>;
 }
 
 export function defaultFilter(): ClipFilter {

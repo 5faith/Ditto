@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <RDitto_Theme_File Version="3">
+    <WindowTheme>Dark</WindowTheme>
     <CaptionLeft>RGB(45, 53, 66)</CaptionLeft>
     <CaptionRight>RGB(60, 70, 85)</CaptionRight>
     <CaptionTextColor>RGB(240, 240, 240)</CaptionTextColor>

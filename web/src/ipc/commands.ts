@@ -11,10 +11,15 @@ import type {
   ClipFilter,
   ClipSummary,
   IpcError,
+  LanguageBundle,
+  LanguageInfo,
   RepositoryStats,
   SearchMode,
   SettingsSnapshot,
   StartupStatus,
+  Theme,
+  ThemeInfo,
+  UpdateInfo,
 } from "./types";
 
 function normalizeError(error: unknown): IpcError {
@@ -45,6 +50,7 @@ export const ipc = {
     filter: ClipFilter,
   ) => call<ClipSummary[]>("search_clips", { query, mode, caseSensitive, filter }),
   getClip: (id: number) => call<ClipDetail | null>("get_clip", { id }),
+  clipThumbnail: (id: number) => call<string | null>("clip_thumbnail", { id }),
   copyClip: (id: number) => call<void>("copy_clip", { id }),
   pasteClip: (id: number, plainText: boolean) =>
     call<void>("paste_clip", { id, plainText }),
@@ -66,6 +72,15 @@ export const ipc = {
   setMonitoring: (enabled: boolean) => call<boolean>("set_monitoring", { enabled }),
   hideQuickPaste: () => call<void>("hide_quick_paste"),
   showMainWindow: () => call<void>("show_main_window"),
+  setQuickPasteHotkey: (hotkey: string) => call<boolean>("set_quick_paste_hotkey", { hotkey }),
+  suspendHotkeys: () => call<boolean>("suspend_hotkeys"),
+  resumeHotkeys: () => call<boolean>("resume_hotkeys"),
+  checkForUpdate: () => call<UpdateInfo | null>("check_for_update"),
+  installUpdate: () => call<void>("install_update"),
+  listThemes: () => call<ThemeInfo[]>("list_themes"),
+  loadTheme: (name: string) => call<Theme>("load_theme", { name }),
+  listLanguages: () => call<LanguageInfo[]>("list_languages"),
+  loadLanguage: (name: string) => call<LanguageBundle>("load_language", { name }),
 };
 
 /** Fires whenever a clip was added, changed or removed. */
