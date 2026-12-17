@@ -3,7 +3,9 @@
 
 mod commands;
 mod dto;
+mod i18n;
 mod state;
+mod thumbnail;
 #[cfg(windows)]
 mod win32;
 
@@ -24,6 +26,7 @@ pub fn run() {
             show_main(app);
         }))
         .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_autostart::init(
             tauri_plugin_autostart::MacosLauncher::LaunchAgent,
             None,
@@ -42,6 +45,7 @@ pub fn run() {
             commands::list_clips,
             commands::search_clips,
             commands::get_clip,
+            commands::clip_thumbnail,
             commands::copy_clip,
             commands::paste_clip,
             commands::delete_clip,
@@ -59,11 +63,23 @@ pub fn run() {
             commands::set_monitoring,
             commands::hide_quick_paste,
             commands::show_main_window,
+            commands::suspend_hotkeys,
+            commands::resume_hotkeys,
+            commands::set_quick_paste_hotkey,
+            commands::check_for_update,
+            commands::install_update,
+            commands::list_themes,
+            commands::load_theme,
+            i18n::list_languages,
+            i18n::load_language,
         ])
         .setup(|app| {
             setup_tray(app)?;
             start_clipboard_monitor(app.handle().clone());
             apply_quick_paste_hotkey(app.handle());
+            apply_autostart(app.handle());
+            // 启动即显示历史记录窗口；没有任何对话框，关掉窗口就回到托盘。
+            show_main(app.handle());
             Ok(())
         })
         .on_window_event(|window, event| match event {
@@ -80,12 +96,57 @@ pub fn run() {
         .expect("error while running RDitto");
 }
 
+/// Menu item handles kept so the tray follows `Appearance/Language` changes
+/// without rebuilding the icon.
+struct TrayMenu {
+    open: MenuItem<tauri::Wry>,
+    quick: MenuItem<tauri::Wry>,
+    capture: MenuItem<tauri::Wry>,
+    quit: MenuItem<tauri::Wry>,
+}
+
+struct TrayLabels {
+    open: String,
+    quick: String,
+    capture: String,
+    quit: String,
+}
+
+fn tray_labels(language: &str) -> TrayLabels {
+    TrayLabels {
+        open: i18n::translate(language, "tray.open"),
+        quick: i18n::translate(language, "tray.quick"),
+        capture: i18n::translate(language, "tray.capture"),
+        quit: i18n::translate(language, "tray.quit"),
+    }
+}
+
+pub(crate) fn current_language(app: &AppHandle) -> String {
+    app.state::<AppState>()
+        .config
+        .lock()
+        .map(|config| config.get_string("Appearance", "Language", "zh-CN"))
+        .unwrap_or_else(|_| "zh-CN".to_string())
+}
+
+pub(crate) fn retranslate_tray(app: &AppHandle) {
+    let Some(menu) = app.try_state::<TrayMenu>() else {
+        return;
+    };
+    let labels = tray_labels(&current_language(app));
+    let _ = menu.open.set_text(labels.open);
+    let _ = menu.quick.set_text(labels.quick);
+    let _ = menu.capture.set_text(labels.capture);
+    let _ = menu.quit.set_text(labels.quit);
+}
+
 fn setup_tray(app: &mut tauri::App) -> tauri::Result<()> {
-    let open_item = MenuItem::with_id(app, "open", "打开主窗口", true, None::<&str>)?;
-    let quick_item = MenuItem::with_id(app, "quick", "快速粘贴", true, None::<&str>)?;
-    let capture_item = MenuItem::with_id(app, "capture", "立即采集剪贴板", true, None::<&str>)?;
+    let labels = tray_labels(&current_language(app.handle()));
+    let open_item = MenuItem::with_id(app, "open", labels.open, true, None::<&str>)?;
+    let quick_item = MenuItem::with_id(app, "quick", labels.quick, true, None::<&str>)?;
+    let capture_item = MenuItem::with_id(app, "capture", labels.capture, true, None::<&str>)?;
     let separator = PredefinedMenuItem::separator(app)?;
-    let quit_item = MenuItem::with_id(app, "quit", "退出 RDitto", true, None::<&str>)?;
+    let quit_item = MenuItem::with_id(app, "quit", labels.quit, true, None::<&str>)?;
     let menu = Menu::with_items(
         app,
         &[
@@ -96,6 +157,12 @@ fn setup_tray(app: &mut tauri::App) -> tauri::Result<()> {
             &quit_item,
         ],
     )?;
+    app.manage(TrayMenu {
+        open: open_item.clone(),
+        quick: quick_item.clone(),
+        capture: capture_item.clone(),
+        quit: quit_item.clone(),
+    });
 
     let mut builder = TrayIconBuilder::with_id("rditto-tray")
         .menu(&menu)
@@ -166,6 +233,29 @@ pub(crate) fn toggle_quick_paste(app: &AppHandle) {
     win32::input::remember_foreground();
     let _ = window.show();
     let _ = window.set_focus();
+}
+
+/// Applies the `General/AutoStart` flag to the OS login item so the checkbox
+/// in the settings dialog really toggles autostart instead of only writing the INI.
+pub(crate) fn apply_autostart(app: &AppHandle) {
+    use tauri_plugin_autostart::ManagerExt;
+
+    let enabled = app
+        .state::<AppState>()
+        .config
+        .lock()
+        .map(|config| config.get_bool("General", "AutoStart", false))
+        .unwrap_or(false);
+
+    let manager = app.autolaunch();
+    if manager.is_enabled().unwrap_or(false) == enabled {
+        return;
+    }
+    let _ = if enabled {
+        manager.enable()
+    } else {
+        manager.disable()
+    };
 }
 
 /// Re-registers the quick paste hotkey from `RDitto.ini`.

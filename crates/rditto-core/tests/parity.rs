@@ -302,9 +302,6 @@ fn legacy_ciphertext_still_decrypts() {
     assert_eq!(cipher.len(), 172);
 
     let plain = Crypto::decrypt(&cipher, "ditto-parity").expect("decrypt legacy ciphertext");
-    assert_eq!(
-        String::from_utf8_lossy(&plain),
-        "Ditto parity fixture 你好"
-    );
+    assert_eq!(String::from_utf8_lossy(&plain), "Ditto parity fixture 你好");
     assert!(Crypto::decrypt(&cipher, "wrong-password").is_err());
 }

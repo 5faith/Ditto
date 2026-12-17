@@ -1,6 +1,7 @@
 //! IPC command layer. Every command validates its input, touches the shared
 //! state and maps failures to structured `IpcError` values.
 
+use std::str::FromStr;
 use std::sync::MutexGuard;
 
 use rditto_core::clip_format::{FormatMap, FORMAT_TEXT, FORMAT_UNICODE_TEXT};
@@ -8,11 +9,14 @@ use rditto_core::{
     apply_capture_filter, CaptureFilterOptions, ClipFilter, ClipRepository, ConfigStore,
     RepositoryStats, SearchOptions,
 };
+use rditto_platform::HotkeySpec;
 use tauri::{AppHandle, Emitter, Manager, State};
+use tauri_plugin_global_shortcut::GlobalShortcutExt;
+use tauri_plugin_updater::UpdaterExt;
 
 use crate::dto::{
     detail, summaries, CapabilityDto, ClipDetailDto, ClipFilterDto, ClipSummaryDto, IpcError,
-    IpcResult, SearchModeDto, SettingsSnapshotDto,
+    IpcResult, SearchModeDto, SettingsSnapshotDto, UpdateInfoDto,
 };
 use crate::state::AppState;
 
@@ -128,6 +132,20 @@ pub fn paste_clip(
     Ok(())
 }
 
+/// Returns a `data:` URL for image clips so the list can show a thumbnail.
+/// `None` means "no preview available" (not an image, or payload too large).
+#[tauri::command]
+pub fn clip_thumbnail(state: State<'_, AppState>, id: i64) -> IpcResult<Option<String>> {
+    let repository = lock_repo(&state)?;
+    let Some(clip) = repository.clip_by_id(id)? else {
+        return Ok(None);
+    };
+    Ok(crate::thumbnail::data_url(
+        &clip.formats,
+        crate::thumbnail::DEFAULT_MAX_BYTES,
+    ))
+}
+
 #[tauri::command]
 pub fn delete_clip(state: State<'_, AppState>, id: i64) -> IpcResult<bool> {
     let repository = lock_repo(&state)?;
@@ -238,6 +256,12 @@ pub fn set_setting(
     if section.eq_ignore_ascii_case("QuickPaste") && key.eq_ignore_ascii_case("Hotkey") {
         crate::apply_quick_paste_hotkey(&app);
     }
+    if section.eq_ignore_ascii_case("General") && key.eq_ignore_ascii_case("AutoStart") {
+        crate::apply_autostart(&app);
+    }
+    if section.eq_ignore_ascii_case("Appearance") && key.eq_ignore_ascii_case("Language") {
+        crate::retranslate_tray(&app);
+    }
     Ok(())
 }
 
@@ -271,6 +295,82 @@ pub fn hide_quick_paste(app: AppHandle) {
 #[tauri::command]
 pub fn show_main_window(app: AppHandle) {
     crate::show_main(&app);
+}
+
+/// Releases the global hotkey while the settings dialog records a new one,
+/// otherwise pressing the current shortcut would pop the quick paste window.
+#[tauri::command]
+pub fn suspend_hotkeys(app: AppHandle) -> bool {
+    app.global_shortcut().unregister_all().is_ok()
+}
+
+/// Re-registers the quick paste hotkey from `RDitto.ini`.
+#[tauri::command]
+pub fn resume_hotkeys(app: AppHandle) -> bool {
+    crate::apply_quick_paste_hotkey(&app)
+}
+
+/// Stores a new quick paste hotkey and reports whether it could be registered.
+#[tauri::command]
+pub fn set_quick_paste_hotkey(
+    app: AppHandle,
+    state: State<'_, AppState>,
+    hotkey: String,
+) -> IpcResult<bool> {
+    let trimmed = hotkey.trim();
+    if trimmed.is_empty() {
+        return Err(IpcError::new("invalid-argument", "热键不能为空"));
+    }
+    if !HotkeySpec::from_str(trimmed).unwrap_or_default().valid() {
+        return Err(IpcError::new(
+            "invalid-argument",
+            format!("无法识别热键：{trimmed}"),
+        ));
+    }
+    {
+        let mut config = lock_config(&state)?;
+        config.set_string("QuickPaste", "Hotkey", trimmed);
+        config.save()?;
+    }
+    Ok(crate::apply_quick_paste_hotkey(&app))
+}
+
+/// Asks the configured endpoint for a release newer than this build.
+/// `Ok(None)` means the running version is already the latest.
+#[tauri::command]
+pub async fn check_for_update(app: AppHandle) -> IpcResult<Option<UpdateInfoDto>> {
+    let updater = app
+        .updater()
+        .map_err(|error| IpcError::new("updater", format!("更新器初始化失败：{error}")))?;
+    let update = updater
+        .check()
+        .await
+        .map_err(|error| IpcError::new("updater", format!("检查更新失败：{error}")))?;
+    Ok(update.map(|update| UpdateInfoDto {
+        version: update.version.clone(),
+        current_version: update.current_version.clone(),
+        notes: update.body.clone(),
+    }))
+}
+
+/// Downloads the announced update, installs it and restarts RDitto.
+#[tauri::command]
+pub async fn install_update(app: AppHandle) -> IpcResult<()> {
+    let updater = app
+        .updater()
+        .map_err(|error| IpcError::new("updater", format!("更新器初始化失败：{error}")))?;
+    let Some(update) = updater
+        .check()
+        .await
+        .map_err(|error| IpcError::new("updater", format!("检查更新失败：{error}")))?
+    else {
+        return Err(IpcError::new("updater", "当前已是最新版本"));
+    };
+    update
+        .download_and_install(|_, _| {}, || {})
+        .await
+        .map_err(|error| IpcError::new("updater", format!("安装更新失败：{error}")))?;
+    app.restart()
 }
 
 pub(crate) fn platform_capabilities() -> Vec<CapabilityDto> {
@@ -316,6 +416,60 @@ pub(crate) fn platform_capabilities() -> Vec<CapabilityDto> {
     ]
 }
 
+/// Built-in themes. The XML files live in the repository and are embedded so
+/// the bundled app does not depend on an extra resource path; the frontend maps
+/// the legacy keys to CSS custom properties.
+const THEME_FILES: &[(&str, &str, &str)] = &[
+    (
+        "Light",
+        "浅色",
+        include_str!("../../resources/Themes/Light.xml"),
+    ),
+    (
+        "Dark",
+        "深色",
+        include_str!("../../resources/Themes/Dark.xml"),
+    ),
+];
+
+#[derive(serde::Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ThemeInfoDto {
+    pub name: String,
+    pub label: String,
+}
+
+#[derive(serde::Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ThemeDto {
+    pub name: String,
+    pub entries: std::collections::BTreeMap<String, String>,
+}
+
+#[tauri::command]
+pub fn list_themes() -> Vec<ThemeInfoDto> {
+    THEME_FILES
+        .iter()
+        .map(|(name, label, _)| ThemeInfoDto {
+            name: (*name).to_string(),
+            label: (*label).to_string(),
+        })
+        .collect()
+}
+
+#[tauri::command]
+pub fn load_theme(name: String) -> IpcResult<ThemeDto> {
+    let entry = THEME_FILES
+        .iter()
+        .find(|(candidate, _, _)| candidate.eq_ignore_ascii_case(name.trim()))
+        .ok_or_else(|| IpcError::new("not-found", format!("未知主题：{name}")))?;
+    let theme = rditto_core::Theme::from_xml(entry.2);
+    Ok(ThemeDto {
+        name: entry.0.to_string(),
+        entries: theme.entries,
+    })
+}
+
 /// Adds filtered clipboard formats to the history and broadcasts the change.
 pub(crate) fn capture_formats(
     app: &AppHandle,
@@ -332,7 +486,7 @@ pub(crate) fn capture_formats(
                 &config.get_string("Capture", "IgnoredApps", ""),
                 config.get_int("Capture", "MaxBytes", 0) as i64,
             ),
-            config.get_int("General", "MaxClips", 0) as i64,
+            config.get_int("General", "MaxClips", 500) as i64,
             config.get_int("General", "MaxTotalBytes", 0) as i64,
         )
     };

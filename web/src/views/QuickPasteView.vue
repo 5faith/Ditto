@@ -1,11 +1,15 @@
 <script setup lang="ts">
 import { nextTick, onMounted, onUnmounted, ref } from "vue";
 
+import { syncLanguageFromSettings, t } from "../i18n";
 import { ipc } from "../ipc/commands";
 import type { ClipSummary } from "../ipc/types";
+import ClipThumbnail from "../components/ClipThumbnail.vue";
 import { useClipsStore } from "../stores/clips";
+import { useThemeStore } from "../stores/theme";
 
 const clips = useClipsStore();
+const theme = useThemeStore();
 const searchInput = ref<HTMLInputElement | null>(null);
 const activeIndex = ref(0);
 
@@ -67,15 +71,22 @@ async function onKeydown(event: KeyboardEvent): Promise<void> {
   }
 }
 
+async function onWindowShown(): Promise<void> {
+  await refresh();
+  // 主题/语言可能在主窗口被改过，呼出时按 INI 重新应用一次。
+  await theme.syncFromSettings();
+  await syncLanguageFromSettings();
+}
+
 onMounted(async () => {
   await refresh();
   await nextTick();
   searchInput.value?.focus();
-  window.addEventListener("focus", refresh);
+  window.addEventListener("focus", onWindowShown);
 });
 
 onUnmounted(() => {
-  window.removeEventListener("focus", refresh);
+  window.removeEventListener("focus", onWindowShown);
 });
 
 function previewOf(clip: ClipSummary): string {
@@ -91,7 +102,7 @@ function previewOf(clip: ClipSummary): string {
       v-model="clips.query"
       class="quick-search"
       type="search"
-      placeholder="搜索并回车粘贴"
+      :placeholder="t('quick.searchPlaceholder')"
       @input="refresh"
     />
     <ul class="quick-list">
@@ -102,12 +113,20 @@ function previewOf(clip: ClipSummary): string {
         @mouseenter="activeIndex = index"
         @click="clips.paste(clip.id, false)"
       >
-        <span v-if="clip.isGroup" class="badge">分组</span>
-        <span class="text">{{ previewOf(clip) || "（无文本预览）" }}</span>
+        <div class="row">
+          <span v-if="clip.isGroup" class="badge">{{ t("main.badge.group") }}</span>
+          <span class="text">{{ previewOf(clip) || t("main.noTextPreview") }}</span>
+        </div>
+        <!-- 图片只在当前选中项上预览，避免一次拉取整页缩略图 -->
+        <ClipThumbnail
+          v-if="clip.hasImage && index === activeIndex"
+          :id="clip.id"
+          class="quick-thumb"
+        />
       </li>
     </ul>
-    <div v-if="clips.items.length === 0" class="empty-state small">没有匹配的记录</div>
-    <footer class="quick-hint muted">↑↓ 选择 · Enter 粘贴 · Ctrl+Enter 纯文本 · Esc 关闭</footer>
+    <div v-if="clips.items.length === 0" class="empty-state small">{{ t("quick.empty") }}</div>
+    <footer class="quick-hint muted">{{ t("quick.hint") }}</footer>
   </div>
 </template>
 
@@ -136,12 +155,23 @@ function previewOf(clip: ClipSummary): string {
 
 .quick-list li {
   display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 5px 10px;
+  overflow: hidden;
+}
+
+.quick-list li .row {
+  display: flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 10px;
   white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis;
+}
+
+.quick-thumb {
+  max-height: 96px;
+  align-self: flex-start;
 }
 
 .quick-list li.active {

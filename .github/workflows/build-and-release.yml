@@ -55,10 +55,25 @@ jobs:
       - name: Install web dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Check updater signing key
+        id: signing
+        shell: bash
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+        run: |
+          if [ -n "$TAURI_SIGNING_PRIVATE_KEY" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::TAURI_SIGNING_PRIVATE_KEY is not set: bundles get no updater signature and no latest.json"
+          fi
+
       - name: Build bundles and create draft release
         uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
           projectPath: src-tauri
           tagName: ${{ github.ref_name }}
@@ -66,3 +81,6 @@ jobs:
           releaseBody: 'Download the installer for your platform below. Existing RDitto databases and settings are picked up in place.'
           releaseDraft: true
           prerelease: false
+          # Without a signing key the bundler refuses createUpdaterArtifacts,
+          # so the unsigned path disables it through a small config override.
+          args: ${{ steps.signing.outputs.configured == 'true' && '' || '--config tauri.unsigned.conf.json' }}

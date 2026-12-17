@@ -1,55 +1,162 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
 
+import { applyLanguage, languages, t } from "../i18n";
+import { ipc } from "../ipc/commands";
+import type { UpdateInfo } from "../ipc/types";
 import { useSettingsStore } from "../stores/settings";
 import { useStatusStore } from "../stores/status";
+import { useThemeStore } from "../stores/theme";
 
 const emit = defineEmits<{ (event: "close"): void }>();
 
 const settings = useSettingsStore();
 const status = useStatusStore();
+const theme = useThemeStore();
 
 type TabId = "general" | "quickpaste" | "capture" | "appearance" | "sync" | "diagnostics";
 
 const activeTab = ref<TabId>("general");
 
-const tabs: Array<{ id: TabId; label: string }> = [
-  { id: "general", label: "常规" },
-  { id: "quickpaste", label: "快速粘贴" },
-  { id: "capture", label: "采集" },
-  { id: "appearance", label: "外观" },
-  { id: "sync", label: "同步" },
-  { id: "diagnostics", label: "诊断" },
-];
+/** Tab labels are translated through `settings.tab.<id>`. */
+const tabs: TabId[] = ["general", "quickpaste", "capture", "appearance", "sync", "diagnostics"];
 
-const themes = ["Classic", "System"];
-const languages = computed(() => ["English", "简体中文"]);
+const themes = computed(() => theme.available);
 
 onMounted(async () => {
-  await Promise.all([settings.load(), status.refresh()]);
+  await Promise.all([settings.load(), status.refresh(), theme.refreshAvailable()]);
 });
+
+/** Theme changes apply immediately; persisting still happens on 保存. */
+async function onThemeChanged(): Promise<void> {
+  settings.markDirty("theme");
+  await theme.apply(settings.form.theme);
+}
+
+async function onLanguageChanged(): Promise<void> {
+  settings.markDirty("language");
+  await applyLanguage(settings.form.language);
+}
 
 async function save(): Promise<void> {
   await settings.save();
   await status.refresh();
 }
+
+type UpdateState = "idle" | "checking" | "latest" | "available" | "installing";
+const updateInfo = ref<UpdateInfo | null>(null);
+const updateState = ref<UpdateState>("idle");
+const updateError = ref<string | null>(null);
+
+function messageOf(error: unknown): string {
+  if (typeof error === "object" && error !== null && "message" in error) {
+    return String((error as { message: unknown }).message);
+  }
+  return String(error);
+}
+
+async function checkUpdate(): Promise<void> {
+  updateState.value = "checking";
+  updateError.value = null;
+  try {
+    updateInfo.value = await ipc.checkForUpdate();
+    updateState.value = updateInfo.value ? "available" : "latest";
+  } catch (error) {
+    updateState.value = "idle";
+    updateError.value = messageOf(error);
+  }
+}
+
+async function installUpdate(): Promise<void> {
+  updateState.value = "installing";
+  updateError.value = null;
+  try {
+    // The Rust side restarts the app once the installer finished.
+    await ipc.installUpdate();
+  } catch (error) {
+    updateState.value = updateInfo.value ? "available" : "idle";
+    updateError.value = messageOf(error);
+  }
+}
+
+/**
+ * Hotkey recording. The global shortcut has to be released first, otherwise
+ * pressing the current combination would open the quick paste window instead
+ * of reaching this dialog.
+ */
+const recordingHotkey = ref(false);
+
+const MODIFIER_KEYS = ["Control", "Alt", "Shift", "Meta"];
+
+async function startHotkeyRecording(): Promise<void> {
+  recordingHotkey.value = true;
+  await ipc.suspendHotkeys();
+}
+
+async function stopHotkeyRecording(): Promise<void> {
+  if (!recordingHotkey.value) {
+    return;
+  }
+  recordingHotkey.value = false;
+  await ipc.resumeHotkeys();
+}
+
+function keyName(event: KeyboardEvent): string | null {
+  if (MODIFIER_KEYS.includes(event.key)) {
+    return null;
+  }
+  if (event.key === " ") {
+    return "Space";
+  }
+  if (/^[a-zA-Z]$/.test(event.key)) {
+    return event.key.toUpperCase();
+  }
+  if (/^F\d{1,2}$/.test(event.key)) {
+    return event.key.toUpperCase();
+  }
+  return event.key;
+}
+
+async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
+  if (!recordingHotkey.value) {
+    return;
+  }
+  event.preventDefault();
+  event.stopPropagation();
+  if (event.key === "Escape") {
+    await stopHotkeyRecording();
+    return;
+  }
+  const key = keyName(event);
+  if (!key) {
+    return; // 只按下了修饰键，继续等主键
+  }
+  const modifiers: string[] = [];
+  if (event.ctrlKey) modifiers.push("Ctrl");
+  if (event.altKey) modifiers.push("Alt");
+  if (event.shiftKey) modifiers.push("Shift");
+  if (event.metaKey) modifiers.push("Meta");
+  settings.form.quickPasteHotkey = [...modifiers, key].join("+");
+  settings.markDirty("quickPasteHotkey");
+  await stopHotkeyRecording();
+}
 </script>
 
 <template>
-  <div class="overlay" role="dialog" aria-modal="true" aria-label="设置">
+  <div class="overlay" role="dialog" aria-modal="true" :aria-label="t('common.settings')">
     <div class="dialog panel">
       <header class="dialog-header">
         <nav class="tabs">
           <button
             v-for="tab in tabs"
-            :key="tab.id"
-            :class="{ active: activeTab === tab.id }"
-            @click="activeTab = tab.id"
+            :key="tab"
+            :class="{ active: activeTab === tab }"
+            @click="activeTab = tab"
           >
-            {{ tab.label }}
+            {{ t(`settings.tab.${tab}`) }}
           </button>
         </nav>
-        <button class="close" aria-label="关闭" @click="emit('close')">✕</button>
+        <button class="close" :aria-label="t('common.close')" @click="emit('close')">✕</button>
       </header>
 
       <div class="dialog-body">
@@ -57,7 +164,7 @@ async function save(): Promise<void> {
 
         <section v-if="activeTab === 'general'" class="form">
           <label class="row">
-            <span>登录时自动启动</span>
+            <span>{{ t("settings.autoStart") }}</span>
             <input
               v-model="settings.form.autoStart"
               type="checkbox"
@@ -65,25 +172,31 @@ async function save(): Promise<void> {
             />
           </label>
           <label class="row">
-            <span>最大记录数（0 表示不限）</span>
+            <span>{{ t("settings.maxClips") }}</span>
             <input
               v-model.number="settings.form.maxClips"
               type="number"
-              min="0"
+              min="1"
               @input="settings.markDirty('maxClips')"
             />
           </label>
+        </section>
+
+        <section v-else-if="activeTab === 'quickpaste'" class="form">
+          <div class="row">
+            <span>{{ t("settings.hotkey") }}</span>
+            <button
+              class="hotkey"
+              :class="{ recording: recordingHotkey }"
+              @click="startHotkeyRecording"
+              @keydown="onHotkeyKeydown"
+              @blur="stopHotkeyRecording"
+            >
+              {{ recordingHotkey ? t("settings.hotkeyRecording") : settings.form.quickPasteHotkey }}
+            </button>
+          </div>
           <label class="row">
-            <span>最大占用空间 MB（0 表示不限）</span>
-            <input
-              v-model.number="settings.form.maxTotalMb"
-              type="number"
-              min="0"
-              @input="settings.markDirty('maxTotalMb')"
-            />
-          </label>
-          <label class="row">
-            <span>复制缓冲区数量</span>
+            <span>{{ t("settings.copyBufferCount") }}</span>
             <input
               v-model.number="settings.form.copyBufferCount"
               type="number"
@@ -92,20 +205,8 @@ async function save(): Promise<void> {
               @input="settings.markDirty('copyBufferCount')"
             />
           </label>
-        </section>
-
-        <section v-else-if="activeTab === 'quickpaste'" class="form">
           <label class="row">
-            <span>呼出热键</span>
-            <input
-              v-model="settings.form.quickPasteHotkey"
-              type="text"
-              placeholder="Ctrl+`"
-              @input="settings.markDirty('quickPasteHotkey')"
-            />
-          </label>
-          <label class="row">
-            <span>选中后自动粘贴到前台应用</span>
+            <span>{{ t("settings.autoPaste") }}</span>
             <input
               v-model="settings.form.autoPaste"
               type="checkbox"
@@ -113,14 +214,18 @@ async function save(): Promise<void> {
             />
           </label>
           <p class="muted hint">
-            热键格式与旧版配置一致，例如 Ctrl+`、Ctrl+Shift+V。
-            {{ status.isSupported("hotkey") ? "" : "当前平台不支持全局热键：" + status.note("hotkey") }}
+            {{ t("settings.hotkeyHint") }}
+            {{
+              status.isSupported("hotkey")
+                ? ""
+                : t("settings.hotkeyUnsupported", { note: status.note("hotkey") })
+            }}
           </p>
         </section>
 
         <section v-else-if="activeTab === 'capture'" class="form">
           <label class="row">
-            <span>忽略的格式（逗号分隔）</span>
+            <span>{{ t("settings.ignoredFormats") }}</span>
             <input
               v-model="settings.form.ignoredFormats"
               type="text"
@@ -128,7 +233,7 @@ async function save(): Promise<void> {
             />
           </label>
           <label class="row">
-            <span>忽略的应用（逗号分隔）</span>
+            <span>{{ t("settings.ignoredApps") }}</span>
             <input
               v-model="settings.form.ignoredApps"
               type="text"
@@ -136,7 +241,7 @@ async function save(): Promise<void> {
             />
           </label>
           <label class="row">
-            <span>单条最大采集 MB（0 表示不限）</span>
+            <span>{{ t("settings.maxCaptureMb") }}</span>
             <input
               v-model.number="settings.form.maxCaptureMb"
               type="number"
@@ -148,16 +253,18 @@ async function save(): Promise<void> {
 
         <section v-else-if="activeTab === 'appearance'" class="form">
           <label class="row">
-            <span>主题</span>
-            <select v-model="settings.form.theme" @change="settings.markDirty('theme')">
-              <option v-for="theme in themes" :key="theme" :value="theme">{{ theme }}</option>
+            <span>{{ t("settings.theme") }}</span>
+            <select v-model="settings.form.theme" @change="onThemeChanged">
+              <option v-for="item in themes" :key="item.name" :value="item.name">
+                {{ t(`settings.theme.${item.name}`, undefined, item.label) }}
+              </option>
             </select>
           </label>
           <label class="row">
-            <span>语言</span>
-            <select v-model="settings.form.language" @change="settings.markDirty('language')">
-              <option v-for="language in languages" :key="language" :value="language">
-                {{ language }}
+            <span>{{ t("settings.language") }}</span>
+            <select v-model="settings.form.language" @change="onLanguageChanged">
+              <option v-for="language in languages" :key="language.name" :value="language.name">
+                {{ language.label }}
               </option>
             </select>
           </label>
@@ -165,7 +272,7 @@ async function save(): Promise<void> {
 
         <section v-else-if="activeTab === 'sync'" class="form">
           <label class="row">
-            <span>启用局域网同步（首期未实现，仅保留配置）</span>
+            <span>{{ t("settings.syncEnabled") }}</span>
             <input
               v-model="settings.form.syncEnabled"
               type="checkbox"
@@ -173,7 +280,7 @@ async function save(): Promise<void> {
             />
           </label>
           <label class="row">
-            <span>端口</span>
+            <span>{{ t("settings.port") }}</span>
             <input
               v-model.number="settings.form.syncPort"
               type="number"
@@ -185,35 +292,57 @@ async function save(): Promise<void> {
         </section>
 
         <section v-else class="diagnostics">
-          <h3>平台能力</h3>
+          <h3>{{ t("settings.capabilities") }}</h3>
           <ul>
             <li v-for="capability in status.capabilities" :key="capability.name">
               <strong>{{ capability.name }}</strong>
               <span :class="capability.supported ? 'ok' : 'bad'">
-                {{ capability.supported ? "可用" : "不可用" }}
+                {{ capability.supported ? t("common.available") : t("common.unavailable") }}
               </span>
               <span class="muted">{{ capability.note }}</span>
             </li>
           </ul>
-          <h3>数据库统计</h3>
+          <h3>{{ t("settings.stats") }}</h3>
           <ul v-if="status.stats">
-            <li>记录数：{{ status.stats.clipCount }}</li>
-            <li>分组数：{{ status.stats.groupCount }}</li>
-            <li>格式数据：{{ status.stats.formatBytes }} 字节</li>
-            <li>复制缓冲区条目：{{ status.stats.copyBufferEntryCount }}</li>
+            <li>{{ t("settings.stats.clips", { count: status.stats.clipCount }) }}</li>
+            <li>{{ t("settings.stats.groups", { count: status.stats.groupCount }) }}</li>
+            <li>{{ t("settings.stats.formatBytes", { bytes: status.stats.formatBytes }) }}</li>
+            <li>{{ t("settings.stats.copyBuffer", { count: status.stats.copyBufferEntryCount }) }}</li>
           </ul>
-          <p v-else class="muted">尚未读取</p>
+          <p v-else class="muted">{{ t("common.notLoaded") }}</p>
+
+          <h3>{{ t("settings.updates") }}</h3>
+          <div class="update">
+            <button
+              :disabled="updateState === 'checking' || updateState === 'installing'"
+              @click="checkUpdate"
+            >
+              {{ updateState === "checking" ? t("settings.checking") : t("settings.checkUpdate") }}
+            </button>
+            <span v-if="updateState === 'latest'" class="muted">{{ t("settings.upToDate") }}</span>
+            <template v-else-if="updateInfo">
+              <span>{{ t("settings.newVersion", { version: updateInfo.version }) }}</span>
+              <button
+                class="primary"
+                :disabled="updateState === 'installing'"
+                @click="installUpdate"
+              >
+                {{ updateState === "installing" ? t("settings.installing") : t("settings.install") }}
+              </button>
+            </template>
+            <span v-if="updateError" class="bad">{{ updateError }}</span>
+          </div>
         </section>
       </div>
 
       <footer class="dialog-footer">
         <span class="muted">
-          {{ settings.isDirty ? "有未保存的修改" : "配置已同步到 RDitto.ini" }}
+          {{ settings.isDirty ? t("settings.dirty") : t("settings.synced") }}
         </span>
         <span class="spacer" />
-        <button @click="emit('close')">关闭</button>
+        <button @click="emit('close')">{{ t("common.close") }}</button>
         <button class="primary" :disabled="settings.saving || !settings.isDirty" @click="save">
-          保存
+          {{ t("common.save") }}
         </button>
       </footer>
     </div>
@@ -313,6 +442,22 @@ async function save(): Promise<void> {
 .bad {
   color: var(--color-danger);
   margin: 0 6px;
+}
+
+.update {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hotkey {
+  font-family: var(--font-mono, monospace);
+}
+
+.hotkey.recording {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
 }
 
 .dialog-footer {

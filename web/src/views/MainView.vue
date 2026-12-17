@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from "vue";
 
+import { t } from "../i18n";
 import { onClipsChanged, ipc } from "../ipc/commands";
 import type { ClipSummary, SearchMode } from "../ipc/types";
+import ClipThumbnail from "../components/ClipThumbnail.vue";
 import { useClipsStore } from "../stores/clips";
 import { useStatusStore } from "../stores/status";
 import SettingsView from "./SettingsView.vue";
@@ -15,11 +17,11 @@ const searchInput = ref<HTMLInputElement | null>(null);
 const startupWarning = ref<string | null>(null);
 let unlisten: (() => void) | null = null;
 
-const modes: Array<{ value: SearchMode; label: string }> = [
-  { value: "plain", label: "普通" },
-  { value: "wildcard", label: "通配符" },
-  { value: "regex", label: "正则" },
-];
+const modes = computed<Array<{ value: SearchMode; label: string }>>(() => [
+  { value: "plain", label: t("main.mode.plain") },
+  { value: "wildcard", label: t("main.mode.wildcard") },
+  { value: "regex", label: t("main.mode.regex") },
+]);
 
 const previewText = computed(() => {
   const detail = clips.detail;
@@ -112,7 +114,7 @@ async function backToRoot(): Promise<void> {
         v-model="clips.query"
         class="search"
         type="search"
-        placeholder="搜索剪贴板历史（Ctrl+F）"
+        :placeholder="t('main.searchPlaceholder')"
         @input="onQueryChanged"
       />
       <select v-model="clips.mode" @change="onQueryChanged">
@@ -122,7 +124,7 @@ async function backToRoot(): Promise<void> {
       </select>
       <label class="checkbox">
         <input v-model="clips.caseSensitive" type="checkbox" @change="onQueryChanged" />
-        区分大小写
+        {{ t("main.caseSensitive") }}
       </label>
       <label class="checkbox">
         <input
@@ -130,17 +132,17 @@ async function backToRoot(): Promise<void> {
           type="checkbox"
           @change="status.setMonitoring(($event.target as HTMLInputElement).checked)"
         />
-        采集
+        {{ t("main.capture") }}
       </label>
-      <button @click="reload">刷新</button>
-      <button class="primary" @click="showSettings = true">设置</button>
+      <button @click="reload">{{ t("common.refresh") }}</button>
+      <button class="primary" @click="showSettings = true">{{ t("common.settings") }}</button>
     </header>
 
     <div v-if="startupWarning" class="error-banner">{{ startupWarning }}</div>
 
     <div class="body">
       <aside class="groups panel">        <button class="group-item" :class="{ active: clips.parentId === -1 }" @click="backToRoot">
-          全部记录
+          {{ t("main.groups.all") }}
         </button>
         <button
           v-for="group in clips.groups.filter((item) => item.isGroup)"
@@ -155,7 +157,7 @@ async function backToRoot(): Promise<void> {
 
       <section class="list panel" @keydown.esc="searchInput?.focus()">
         <div v-if="clips.error" class="error-banner">{{ clips.error }}</div>
-        <div v-if="clips.loading" class="muted loading">加载中…</div>
+        <div v-if="clips.loading" class="muted loading">{{ t("common.loading") }}</div>
         <ul v-else class="clip-list">
           <li
             v-for="clip in clips.items"
@@ -166,33 +168,44 @@ async function backToRoot(): Promise<void> {
             @keydown="onListKeydown($event, clip)"
           >
             <div class="clip-head">
-              <span class="pin" :title="clip.pinned ? '已置顶' : '未置顶'">
+              <span class="pin" :title="clip.pinned ? t('main.pin.on') : t('main.pin.off')">
                 {{ clip.pinned ? "★" : "☆" }}
               </span>
               <span class="muted">{{ dateText(clip.date) }}</span>
-              <span v-if="clip.isGroup" class="badge">分组</span>
+              <span v-if="clip.isGroup" class="badge">{{ t("main.badge.group") }}</span>
             </div>
-            <div class="clip-text">{{ firstLine(clip.text) || "（无文本预览）" }}</div>
+            <div class="clip-text">{{ firstLine(clip.text) || (clip.hasImage ? "" : t("main.noTextPreview")) }}</div>
           </li>
         </ul>
         <div v-if="!clips.loading && clips.items.length === 0" class="empty-state">
-          <div>暂无记录</div>
-          <div class="muted">复制任意内容后会自动出现在这里</div>
+          <div>{{ t("main.empty.title") }}</div>
+          <div class="muted">{{ t("main.empty.hint") }}</div>
         </div>
       </section>
 
       <section class="preview panel">
         <template v-if="clips.detail">
           <div class="preview-actions">
-            <button class="primary" @click="clips.paste(clips.detail.id, false)">粘贴</button>
-            <button @click="clips.paste(clips.detail.id, true)">纯文本粘贴</button>
-            <button @click="clips.copy(clips.detail.id)">复制到剪贴板</button>
-            <button @click="clips.togglePinned(clips.detail)">置顶切换</button>
-            <button class="danger" @click="clips.remove(clips.detail.id)">删除</button>
+            <button class="primary" @click="clips.paste(clips.detail.id, false)">
+              {{ t("main.preview.paste") }}
+            </button>
+            <button @click="clips.paste(clips.detail.id, true)">
+              {{ t("main.preview.pastePlain") }}
+            </button>
+            <button @click="clips.copy(clips.detail.id)">{{ t("main.preview.copy") }}</button>
+            <button @click="clips.togglePinned(clips.detail)">{{ t("main.preview.togglePin") }}</button>
+            <button class="danger" @click="clips.remove(clips.detail.id)">
+              {{ t("common.delete") }}
+            </button>
           </div>
           <div class="clip-text preview-text">{{ previewText }}</div>
+          <ClipThumbnail
+            v-if="clips.detail.hasImage"
+            :id="clips.detail.id"
+            class="preview-image"
+          />
           <div class="formats">
-            <div class="muted">格式（{{ formatSummary.length }}）</div>
+            <div class="muted">{{ t("main.preview.formats", { count: formatSummary.length }) }}</div>
             <ul>
               <li v-for="format in formatSummary" :key="format.name">
                 <span>{{ format.name }}</span>
@@ -202,18 +215,27 @@ async function backToRoot(): Promise<void> {
           </div>
         </template>
         <div v-else class="empty-state">
-          <div>选择一条记录查看详情</div>
+          <div>{{ t("main.preview.empty") }}</div>
         </div>
       </section>
     </div>
 
     <footer class="status-bar">
       <span v-if="status.stats">
-        {{ status.stats.clipCount }} 条记录 / {{ status.stats.groupCount }} 个分组 /
-        {{ sizeText(status.stats.formatBytes) }}
+        {{
+          t("main.status.summary", {
+            clips: status.stats.clipCount,
+            groups: status.stats.groupCount,
+            size: sizeText(status.stats.formatBytes),
+          })
+        }}
       </span>
       <span class="muted">
-        剪贴板能力：{{ status.isSupported("clipboard") ? "可用" : "不可用" }}
+        {{
+          t("main.status.clipboard", {
+            state: status.isSupported("clipboard") ? t("common.available") : t("common.unavailable"),
+          })
+        }}
       </span>
       <span v-if="status.note('clipboard')" class="muted">{{ status.note("clipboard") }}</span>
     </footer>
@@ -308,8 +330,18 @@ async function backToRoot(): Promise<void> {
   cursor: default;
 }
 
-.clip-list li.active {
+.clip-list li:nth-child(even) {
   background: var(--color-surface-alt);
+}
+
+.clip-list li.active {
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+}
+
+.clip-list li.active .muted {
+  color: inherit;
+  opacity: 0.85;
 }
 
 .clip-list li.pinned .pin {
@@ -335,6 +367,11 @@ async function backToRoot(): Promise<void> {
   overflow: hidden;
 }
 
+.preview-image {
+  max-height: 240px;
+  margin: 0 auto;
+}
+
 .preview {
   display: flex;
   flex-direction: column;
@@ -346,8 +383,13 @@ async function backToRoot(): Promise<void> {
 
 .preview-actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 6px;
+  overflow-x: auto;
+}
+
+.preview-actions button {
+  white-space: nowrap;
 }
 
 .preview-text {

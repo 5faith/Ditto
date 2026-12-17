@@ -26,6 +26,7 @@
         "height": 660,
         "minWidth": 760,
         "minHeight": 460,
+        "theme": "Light",
         "visible": false
       },
       {
@@ -48,9 +49,19 @@
   "bundle": {
     "active": true,
     "targets": "all",
+    "createUpdaterArtifacts": true,
     "icon": ["icons/icon.ico"],
     "publisher": "RDitto",
     "shortDescription": "RDitto clipboard manager",
     "longDescription": "RDitto is a local-first clipboard manager with history, search, groups and quick paste."
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEFCRTlDOTYwNEYwNjBBQzEKUldUQkNnWlBZTW5wcTVOd0x1aUx6OWxnRnYyZWdoTUZscVpUNlZJNWo1Wm1NM3JPVS9pWFhtcWMK",
+      "endpoints": ["https://github.com/5faith/RDitto/releases/latest/download/latest.json"],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
   }
 }

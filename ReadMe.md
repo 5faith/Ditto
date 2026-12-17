@@ -27,6 +27,7 @@ Supported platforms:
 - AES-256 encryption of stored clips, compatible with ciphertext from earlier releases
 - Themes and language packs read from XML files
 - Tray icon and login autostart
+- Signed in-app updates from GitHub releases
 - Local first: no login, no cloud, no telemetry
 
 Not included in this release: LAN sync and script hooks.
@@ -57,7 +58,7 @@ Existing data is migrated once on first start: when `RDitto.db` is missing and a
 
 - Rust 1.77+ (stable)
 - Node.js 22+
-- Windows: Visual Studio Build Tools with the MSVC desktop workload, or `rustup target add x86_64-pc-windows-gnu` with a MinGW-w64 GCC/LLVM-MinGW toolchain on `PATH`
+- Windows: Visual Studio Build Tools with the "Desktop development with C++" workload (MSVC compiler and Windows SDK)
 - Linux: `libwebkit2gtk-4.1-dev`, `libgtk-3-dev`, `libayatana-appindicator3-dev`, `librsvg2-dev`
 - macOS: Xcode command line tools
 
@@ -131,19 +132,33 @@ pnpm run tauri build -- --bundles msi   # Windows MSI only
 | macOS | `target/release/bundle/dmg/RDitto_<version>_*.dmg` |
 | Linux | `target/release/bundle/appimage/`, `target/release/bundle/deb/` |
 
-Installer tooling (WiX, NSIS, `dpkg-deb`) is bundled by the Tauri CLI; on Windows the MSVC toolchain is the supported path for producing installers. For a Windows build with the GNU toolchain instead, set the toolchain environment before any `cargo` command:
+Installer tooling (WiX, NSIS, `dpkg-deb`) is bundled by the Tauri CLI, so no extra setup is needed on top of the build requirements.
 
-```powershell
-# put the GNU toolchain and MinGW binaries first on PATH
-$env:PATH = "$env:USERPROFILE\.rustup\toolchains\stable-x86_64-pc-windows-gnu\bin;$env:PATH"
-$env:PATH = "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\MartinStorsjo.LLVM-MinGW.MSVCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\llvm-mingw-20261215-msvcrt-x86_64\bin;$env:PATH"
-$env:CC = "x86_64-w64-mingw32-gcc"
-# LLVM-MinGW ships compiler-rt instead of libgcc; point the linker at the shim copies
-$env:RUSTFLAGS = "-C link-arg=-LC:/Users/fidel/tools/mingw-shim"
-Remove-Item Env:RUSTUP_TOOLCHAIN -ErrorAction SilentlyContinue
+## Updates
 
-pnpm run tauri dev
+Releases are signed with a minisign key and announced through `latest.json` on the GitHub release, so an installed RDitto can update itself: **Settings → 诊断 → 检查更新**.
+
+- The public key lives in `src-tauri/tauri.conf.json` (`plugins.updater.pubkey`), the endpoint is `https://github.com/<owner>/RDitto/releases/latest/download/latest.json`.
+- The private key stays outside the repository. Generate one with:
+
+```bash
+pnpm run tauri signer generate -w ~/.tauri/rditto.key
 ```
+
+Copy the matching public key from `~/.tauri/rditto.key.pub` into `plugins.updater.pubkey`, then add two repository secrets for the release workflow:
+
+| Secret | Value |
+| --- | --- |
+| `TAURI_SIGNING_PRIVATE_KEY` | contents of `~/.tauri/rditto.key` |
+| `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` | the password chosen when generating it, empty if none |
+
+`bundle.createUpdaterArtifacts` is enabled, so a local `pnpm run tauri build` needs the same key in the environment:
+
+```bash
+TAURI_SIGNING_PRIVATE_KEY="$(cat ~/.tauri/rditto.key)" pnpm run tauri build
+```
+
+Without the secret the release workflow still publishes installers; it only turns off `createUpdaterArtifacts` for that run, so no `latest.json` is uploaded and existing installs keep their version. Losing the private key means shipped clients can no longer verify updates.
 
 ## Versioning
 
@@ -154,7 +169,7 @@ The version has two sources of truth, both updated together:
 
 ## Release
 
-Push a semantic version tag (`vX.Y.Z`) to trigger `.github/workflows/build-and-release.yml`, which builds the desktop bundles on Windows, macOS and Linux and creates a draft GitHub Release. Continuous integration for every push/PR runs `.github/workflows/rust.yml` (fmt, clippy, tests, web build and a three-platform link check).
+Push a semantic version tag (`vX.Y.Z`) to trigger `.github/workflows/build-and-release.yml`, which builds the desktop bundles on Windows, macOS and Linux and creates a draft GitHub Release. When `TAURI_SIGNING_PRIVATE_KEY` is configured the workflow also signs every bundle and uploads the `latest.json` updater manifest that installed copies poll. Continuous integration for every push/PR runs `.github/workflows/rust.yml` (fmt, clippy, tests, web build and a three-platform link check).
 
 ## Documentation
 

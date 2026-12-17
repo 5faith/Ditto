@@ -4,6 +4,7 @@
 //! list view only receives lightweight summaries so that images and large HTML
 //! payloads never cross the IPC boundary unless explicitly requested.
 
+use rditto_core::clip_format::{classify_format, FormatKind};
 use rditto_core::{Clip, ClipFormat};
 use serde::{Deserialize, Serialize};
 
@@ -19,6 +20,8 @@ pub struct ClipSummaryDto {
     pub pinned: bool,
     pub dont_auto_delete: bool,
     pub crc: u32,
+    /// True when the clip carries an image payload the list can preview.
+    pub has_image: bool,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -41,6 +44,8 @@ pub struct ClipDetailDto {
     pub dont_auto_delete: bool,
     pub crc: u32,
     pub formats: Vec<ClipFormatDto>,
+    /// True when the clip carries an image payload the preview can render.
+    pub has_image: bool,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -94,6 +99,14 @@ pub struct SettingsSnapshotDto {
 }
 
 #[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct UpdateInfoDto {
+    pub version: String,
+    pub current_version: String,
+    pub notes: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize)]
 pub struct IpcError {
     pub code: String,
     pub message: String,
@@ -122,6 +135,12 @@ impl From<rditto_core::RDittoError> for IpcError {
 
 pub type IpcResult<T> = std::result::Result<T, IpcError>;
 
+fn has_image(clip: &Clip) -> bool {
+    clip.formats
+        .iter()
+        .any(|format| classify_format(&format.name) == FormatKind::Image)
+}
+
 fn summary_from(clip: &Clip) -> ClipSummaryDto {
     ClipSummaryDto {
         id: clip.id,
@@ -133,6 +152,7 @@ fn summary_from(clip: &Clip) -> ClipSummaryDto {
         pinned: clip.pinned(),
         dont_auto_delete: clip.dont_auto_delete,
         crc: clip.crc,
+        has_image: has_image(clip),
     }
 }
 
@@ -151,6 +171,7 @@ pub fn detail(clip: &Clip) -> ClipDetailDto {
         pinned: clip.pinned(),
         dont_auto_delete: clip.dont_auto_delete,
         crc: clip.crc,
+        has_image: has_image(clip),
         formats: clip
             .formats
             .iter()

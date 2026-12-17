@@ -1,13 +1,13 @@
 import { defineStore } from "pinia";
 import { computed, ref } from "vue";
 
+import { normalizeLocale, t } from "../i18n";
 import { ipc } from "../ipc/commands";
 
 /** Editable settings mirroring the `RDitto.ini` sections and keys. */
 export interface SettingsForm {
   autoStart: boolean;
   maxClips: number;
-  maxTotalMb: number;
   copyBufferCount: number;
   autoPaste: boolean;
   quickPasteHotkey: string;
@@ -22,16 +22,15 @@ export interface SettingsForm {
 
 const DEFAULTS: SettingsForm = {
   autoStart: false,
-  maxClips: 0,
-  maxTotalMb: 0,
+  maxClips: 500,
   copyBufferCount: 1,
   autoPaste: true,
   quickPasteHotkey: "Ctrl+`",
   ignoredFormats: "",
   ignoredApps: "",
   maxCaptureMb: 0,
-  language: "English",
-  theme: "Classic",
+  language: "zh-CN",
+  theme: "Light",
   syncEnabled: false,
   syncPort: 8848,
 };
@@ -62,10 +61,11 @@ export const useSettingsStore = defineStore("settings", () => {
     try {
       const snapshot = await ipc.settings();
       const values = snapshot.values;
+      // 0 或缺失都按默认 500 处理：界面上不再用 0 表示"不限制"。
+      const maxClips = toInt(values["General/MaxClips"], DEFAULTS.maxClips);
       form.value = {
         autoStart: toBool(values["General/AutoStart"], DEFAULTS.autoStart),
-        maxClips: toInt(values["General/MaxClips"], DEFAULTS.maxClips),
-        maxTotalMb: Math.round(toInt(values["General/MaxTotalBytes"], 0) / (1024 * 1024)),
+        maxClips: maxClips > 0 ? maxClips : DEFAULTS.maxClips,
         copyBufferCount: toInt(
           values["General/CopyBufferCount"],
           DEFAULTS.copyBufferCount,
@@ -75,8 +75,9 @@ export const useSettingsStore = defineStore("settings", () => {
         ignoredFormats: values["Capture/IgnoredFormats"] ?? "",
         ignoredApps: values["Capture/IgnoredApps"] ?? "",
         maxCaptureMb: Math.round(toInt(values["Capture/MaxBytes"], 0) / (1024 * 1024)),
-        language: values["Appearance/Language"] ?? DEFAULTS.language,
-        theme: values["Appearance/Theme"] ?? DEFAULTS.theme,
+        language: normalizeLocale(values["Appearance/Language"]),
+        // 旧版本可能写入了已移除的主题名（如 Classic/System），统一回落到 Light。
+        theme: values["Appearance/Theme"] === "Dark" ? "Dark" : DEFAULTS.theme,
         syncEnabled: toBool(values["Sync/Enabled"], DEFAULTS.syncEnabled),
         syncPort: toInt(values["Sync/Port"], DEFAULTS.syncPort),
       };
@@ -96,10 +97,8 @@ export const useSettingsStore = defineStore("settings", () => {
       const writes: Array<[string, string, string]> = [
         ["General", "AutoStart", current.autoStart ? "1" : "0"],
         ["General", "MaxClips", String(current.maxClips)],
-        ["General", "MaxTotalBytes", String(current.maxTotalMb * 1024 * 1024)],
         ["General", "CopyBufferCount", String(current.copyBufferCount)],
         ["QuickPaste", "AutoPaste", current.autoPaste ? "1" : "0"],
-        ["QuickPaste", "Hotkey", current.quickPasteHotkey],
         ["Capture", "IgnoredFormats", current.ignoredFormats],
         ["Capture", "IgnoredApps", current.ignoredApps],
         ["Capture", "MaxBytes", String(current.maxCaptureMb * 1024 * 1024)],
@@ -110,6 +109,12 @@ export const useSettingsStore = defineStore("settings", () => {
       ];
       for (const [section, key, value] of writes) {
         await ipc.setSetting(section, key, value);
+      }
+      // 热键要单独写入并确认注册结果，失败时保留"未保存"状态让用户看到。
+      const registered = await ipc.setQuickPasteHotkey(current.quickPasteHotkey);
+      if (!registered) {
+        error.value = t("settings.hotkeyFailed", { hotkey: current.quickPasteHotkey });
+        return;
       }
       dirtyKeys.value = new Set();
     } catch (cause) {

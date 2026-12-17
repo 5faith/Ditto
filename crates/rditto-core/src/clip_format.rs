@@ -62,9 +62,8 @@ pub fn classify_format(format: &str) -> FormatKind {
         FORMAT_TEXT => FormatKind::Text,
         FORMAT_HTML => FormatKind::Html,
         FORMAT_RTF => FormatKind::Rtf,
-        FORMAT_DIB | FORMAT_PNG | "image/png" | "image/bmp" | "image/tiff" | "TIFF" => {
-            FormatKind::Image
-        }
+        FORMAT_DIB | FORMAT_PNG | "CF_DIBV5" | "image/png" | "image/bmp" | "image/tiff"
+        | "TIFF" => FormatKind::Image,
         FORMAT_HDROP | "text/uri-list" => FormatKind::FileList,
         _ => FormatKind::Custom,
     }
