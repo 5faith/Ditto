@@ -144,41 +144,45 @@ html[data-theme-style="smartis"] .s-search-field {
   border-radius: 8px;
 }
 
-/* 分段页签 28.8 → 26 */
+/* 页签：和 SoftClay 一样铺满一行、等分 */
 html[data-theme-style="smartis"] .s-tabs {
+  display: flex;
+  width: 100%;
   height: 26px;
   border-radius: 8px;
 }
 
 html[data-theme-style="smartis"] .s-tabs > button {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
   height: 25px;
-  min-width: 56px;
-  font-size: 12px;
+  font-size: 12.5px;
   line-height: 25px;
 }
 
-/* 开关 52×24 → 32×16 */
+/* 开关 52×24 → 40×22（拨钮 20、指示点 7） */
 html[data-theme-style="smartis"] .s-switch {
-  width: 32px;
-  height: 16px;
+  width: 40px;
+  height: 22px;
 }
 
 html[data-theme-style="smartis"] .s-switch::before {
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
   top: -0.5px;
-  left: calc(-0.5px + var(--pos, 0) * (100% - 16.4px));
+  left: calc(-0.5px + var(--pos, 0) * (100% - 20.4px));
 }
 
 html[data-theme-style="smartis"] .s-switch::after {
-  width: 6px;
-  height: 6px;
-  margin-top: -3px;
-  left: 24px;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  left: 30px;
 }
 
 html[data-theme-style="smartis"] .s-switch:checked::after {
-  left: 5px;
+  left: 7px;
 }
 
 /* 复选 22 → 15 */
