@@ -11,7 +11,7 @@ version = "4.1.0"
 edition = "2021"
 rust-version = "1.77"
 license = "GPL-3.0-only"
-repository = "https://github.com/5faith/Ditto"
+repository = "https://github.com/5faith/RDitto"
 
 [workspace.dependencies]
 thiserror = "1"
