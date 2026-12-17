@@ -1,0 +1,22 @@
+[package]
+name = "ditto-core"
+description = "Platform-agnostic core of RDitto: clip model, formats, storage, search, config, crypto, theme and language parsing."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+regex.workspace = true
+quick-xml.workspace = true
+crc32fast.workspace = true
+qrcode.workspace = true
+rusqlite.workspace = true
+aes.workspace = true
+cbc.workspace = true
+sha2.workspace = true
+rand.workspace = true

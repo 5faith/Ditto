@@ -5,7 +5,14 @@
 /dist/
 /stage/
 /out/
+/target/
 /compile_commands.json
+
+# Rust / Node
+**/node_modules/
+/web/dist/
+/src-tauri/target/
+/src-tauri/gen/schemas/
 
 # Compiled artifacts
 *.o

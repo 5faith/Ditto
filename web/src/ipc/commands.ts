@@ -1,0 +1,74 @@
+/**
+ * Thin typed wrappers around Tauri `invoke`. Every call goes through the Rust
+ * command layer: the web view never touches the clipboard, files or registry.
+ */
+import { invoke } from "@tauri-apps/api/core";
+import { listen, type UnlistenFn } from "@tauri-apps/api/event";
+
+import type {
+  Capability,
+  ClipDetail,
+  ClipFilter,
+  ClipSummary,
+  IpcError,
+  RepositoryStats,
+  SearchMode,
+  SettingsSnapshot,
+  StartupStatus,
+} from "./types";
+
+function normalizeError(error: unknown): IpcError {
+  if (typeof error === "object" && error !== null && "message" in error) {
+    const candidate = error as Partial<IpcError>;
+    return {
+      code: candidate.code ?? "unknown",
+      message: candidate.message ?? String(error),
+    };
+  }
+  return { code: "unknown", message: String(error) };
+}
+
+async function call<T>(command: string, args?: Record<string, unknown>): Promise<T> {
+  try {
+    return await invoke<T>(command, args);
+  } catch (error) {
+    throw normalizeError(error);
+  }
+}
+
+export const ipc = {
+  listClips: (filter: ClipFilter) => call<ClipSummary[]>("list_clips", { filter }),
+  searchClips: (
+    query: string,
+    mode: SearchMode,
+    caseSensitive: boolean,
+    filter: ClipFilter,
+  ) => call<ClipSummary[]>("search_clips", { query, mode, caseSensitive, filter }),
+  getClip: (id: number) => call<ClipDetail | null>("get_clip", { id }),
+  copyClip: (id: number) => call<void>("copy_clip", { id }),
+  pasteClip: (id: number, plainText: boolean) =>
+    call<void>("paste_clip", { id, plainText }),
+  deleteClip: (id: number) => call<boolean>("delete_clip", { id }),
+  deleteAllClips: () => call<number>("delete_all_clips"),
+  setPinned: (id: number, pinned: boolean) => call<boolean>("set_pinned", { id, pinned }),
+  createGroup: (name: string, parentId: number) =>
+    call<number>("create_group", { name, parentId }),
+  renameGroup: (id: number, name: string) => call<boolean>("rename_group", { id, name }),
+  moveClipToGroup: (clipId: number, groupId: number) =>
+    call<boolean>("move_clip_to_group", { clipId, groupId }),
+  repositoryStats: () => call<RepositoryStats>("repository_stats"),
+  capabilities: () => call<Capability[]>("capabilities"),
+  startupStatus: () => call<StartupStatus>("startup_status"),
+  settings: () => call<SettingsSnapshot>("settings"),
+  setSetting: (section: string, key: string, value: string) =>
+    call<void>("set_setting", { section, key, value }),
+  captureClipboard: () => call<number>("capture_clipboard"),
+  setMonitoring: (enabled: boolean) => call<boolean>("set_monitoring", { enabled }),
+  hideQuickPaste: () => call<void>("hide_quick_paste"),
+  showMainWindow: () => call<void>("show_main_window"),
+};
+
+/** Fires whenever a clip was added, changed or removed. */
+export function onClipsChanged(handler: () => void): Promise<UnlistenFn> {
+  return listen("clips-changed", () => handler());
+}

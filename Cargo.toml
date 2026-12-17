@@ -1,0 +1,28 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/ditto-core",
+    "crates/ditto-platform",
+    "src-tauri",
+]
+
+[workspace.package]
+version = "4.1.0"
+edition = "2021"
+rust-version = "1.77"
+license = "GPL-3.0-only"
+repository = "https://github.com/5faith/Ditto"
+
+[workspace.dependencies]
+thiserror = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+regex = "1"
+quick-xml = "0.36"
+crc32fast = "1"
+qrcode = "0.14"
+rusqlite = { version = "0.32", features = ["bundled"] }
+aes = "0.8"
+cbc = { version = "0.1", features = ["alloc"] }
+sha2 = "0.10"
+rand = "0.8"

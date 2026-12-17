@@ -1,6 +1,6 @@
 # ADR-0001: 跨平台 UI 框架选用 Qt 6 Widgets
 
-- 状态：已接受
+- 状态：已被 [ADR-0004](0004-tauri2-vue3-rewrite.md) 取代（superseded，2026-12-17）
 - 日期：2026-12-16
 - 关联：`docs/跨平台改造需求分析.md` Q1、7.2 节；`.scratch/cross-platform-transformation/issues/01`
 
