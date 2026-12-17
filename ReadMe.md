@@ -66,15 +66,16 @@ Existing data is migrated once on first start: when `RDitto.db` is missing and a
 ### First-time setup
 
 ```bash
-npm --prefix web ci                 # front-end dependencies
-cargo install tauri-cli --locked    # Tauri CLI, needed for dev mode and bundles
+npm --prefix web ci                 # front-end dependencies and the Tauri CLI
 ```
+
+`@tauri-apps/cli` is a dev dependency, so no separate `cargo install tauri-cli` is needed.
 
 ### Develop
 
 ```bash
-cargo tauri dev            # starts Vite on port 5183, compiles Rust and opens the window
-npm --prefix web run dev   # UI only in a browser, no Rust backend (IPC calls fail)
+npm --prefix web exec -- tauri dev   # starts Vite on port 5183, compiles Rust and opens the window
+npm --prefix web run dev             # UI only in a browser, no Rust backend (IPC calls fail)
 ```
 
 Changes under `web/src` hot-reload; Rust changes trigger a rebuild and restart.
@@ -119,9 +120,9 @@ cargo check --workspace            # type check only, fastest feedback
 ## Package
 
 ```bash
-cargo tauri build                  # every bundle for the current platform
-cargo tauri build --bundles nsis   # Windows installer only
-cargo tauri build --bundles msi    # Windows MSI only
+npm --prefix web exec -- tauri build                 # every bundle for the current platform
+npm --prefix web exec -- tauri build -- --bundles nsis   # Windows installer only
+npm --prefix web exec -- tauri build -- --bundles msi    # Windows MSI only
 ```
 
 | Platform | Output |
@@ -133,10 +134,15 @@ cargo tauri build --bundles msi    # Windows MSI only
 Installer tooling (WiX, NSIS, `dpkg-deb`) is bundled by the Tauri CLI; on Windows the MSVC toolchain is the supported path for producing installers. For a Windows build with the GNU toolchain instead, set the toolchain environment before any `cargo` command:
 
 ```powershell
+# put the GNU toolchain and MinGW binaries first on PATH
+$env:PATH = "$env:USERPROFILE\.rustup\toolchains\stable-x86_64-pc-windows-gnu\bin;$env:PATH"
 $env:PATH = "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\MartinStorsjo.LLVM-MinGW.MSVCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\llvm-mingw-20261215-msvcrt-x86_64\bin;$env:PATH"
 $env:CC = "x86_64-w64-mingw32-gcc"
+# LLVM-MinGW ships compiler-rt instead of libgcc; point the linker at the shim copies
 $env:RUSTFLAGS = "-C link-arg=-LC:/Users/fidel/tools/mingw-shim"
-cargo +stable-x86_64-pc-windows-gnu build -p rditto
+Remove-Item Env:RUSTUP_TOOLCHAIN -ErrorAction SilentlyContinue
+
+npm --prefix web exec -- tauri dev
 ```
 
 ## Versioning
