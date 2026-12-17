@@ -7,7 +7,6 @@ import type { ClipSummary, SearchMode } from "../ipc/types";
 import AppButton from "../components/AppButton.vue";
 import AppCheckbox from "../components/AppCheckbox.vue";
 import AppSelect from "../components/AppSelect.vue";
-import ClipThumbnail from "../components/ClipThumbnail.vue";
 import { useClipsStore } from "../stores/clips";
 import { useStatusStore } from "../stores/status";
 import { useThemeStore } from "../stores/theme";
@@ -332,11 +331,6 @@ async function backToRoot(): Promise<void> {
             </AppButton>
           </div>
           <div class="clip-text preview-text">{{ previewText }}</div>
-          <ClipThumbnail
-            v-if="clips.detail.hasImage"
-            :id="clips.detail.id"
-            class="preview-image"
-          />
           <div class="formats">
             <div class="muted">{{ t("main.preview.formats", { count: formatSummary.length }) }}</div>
             <ul>
@@ -516,11 +510,6 @@ async function backToRoot(): Promise<void> {
   margin-top: 2px;
   max-height: 3.6em;
   overflow: hidden;
-}
-
-.preview-image {
-  max-height: 240px;
-  margin: 0 auto;
 }
 
 .preview {
