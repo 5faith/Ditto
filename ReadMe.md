@@ -22,7 +22,27 @@ Built with a Rust core (`crates/rditto-core`, `crates/rditto-platform`), a platf
 
 Not included in this release (deferred, see [ADR-0005](docs/adr/0005-retire-cpp-qt.md)): LAN sync and script hooks.
 
-Existing data is migrated once on first start: when `%APPDATA%\RDitto\RDitto.db` is missing and the legacy `%APPDATA%\Ditto\Ditto.db` exists, the database (including `-wal`/`-shm`) and `Ditto.ini` are copied into the new location. The legacy files are left in place.
+## Status
+
+The Rust + Vue rewrite has replaced the C++/Qt implementation. The C++ sources, CMake build and Qt packaging are deleted; `v4.0.2-cpp-legacy` is the last C++ tag and serves as the rollback anchor.
+
+## Repository layout
+
+| Path | Purpose |
+| --- | --- |
+| `crates/rditto-core` | Clip model, clipboard formats, SQLite storage, search, INI config, crypto, themes, language packs, QR |
+| `crates/rditto-platform` | Clipboard, hotkey, tray, paste injection, window tracking, paths, autostart and secret-store traits with a headless backend |
+| `src-tauri` | Tauri 2 shell: single instance, tray menu, global hotkey, Win32 clipboard monitor and `Ctrl+V` injection, IPC commands |
+| `web` | Vue 3 + TypeScript + Pinia UI: main window, quick paste window, settings |
+| `resources` | Themes, language packs and icons loaded at runtime |
+| `docs` | Requirements analysis and architecture decision records |
+| `.scratch` | Issue tracker entries and specs (see [docs/agents/issue-tracker.md](docs/agents/issue-tracker.md)) |
+
+## Data and compatibility
+
+Runtime data lives in `%APPDATA%\RDitto` on Windows (`~/Library/Application Support/RDitto` on macOS, `$XDG_DATA_HOME/RDitto` on Linux): `RDitto.db` for clips and `RDitto.ini` for settings.
+
+Existing data is migrated once on first start: when `RDitto.db` is missing and the legacy `Ditto.db` exists, the database (including `-wal`/`-shm`) and `Ditto.ini` are copied into the new location. The legacy files are left in place.
 
 ## Requirements
 
@@ -51,6 +71,21 @@ Installers (MSI/NSIS, dmg, AppImage/deb) are produced with the Tauri CLI:
 ```bash
 cargo install tauri-cli --locked
 cargo tauri build
+```
+
+## Run
+
+After a local build, start `target/debug/RDitto.exe`. The process lives in the tray and does not show the main window at startup:
+
+- click the tray icon to open the main window
+- `Ctrl+\`` opens the quick-paste window (configurable through `RDitto.ini`)
+- the tray menu exposes main window, quick paste, capture now and exit
+
+For development with hot reload (starts Vite on port 5183 and the Tauri shell):
+
+```bash
+cargo install tauri-cli --locked
+cargo tauri dev
 ```
 
 ## Release
