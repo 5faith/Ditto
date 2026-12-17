@@ -314,7 +314,10 @@ async function backToRoot(): Promise<void> {
 
       <section class="preview panel">
         <template v-if="clips.detail">
-          <div class="preview-actions">
+          <div
+            class="preview-actions"
+            :class="{ 'preview-actions--wrap': theme.clay || theme.smartis }"
+          >
             <AppButton small variant="primary" @click="clips.paste(clips.detail.id, false)">
               {{ t("main.preview.paste") }}
             </AppButton>
@@ -541,6 +544,13 @@ async function backToRoot(): Promise<void> {
 
 .preview-actions button {
   white-space: nowrap;
+}
+
+/* 官方按钮比原来的裸按钮宽，放不下时换行而不是横向截断 */
+.preview-actions--wrap {
+  flex-wrap: wrap;
+  overflow-x: visible;
+  row-gap: 6px;
 }
 
 .preview-text {

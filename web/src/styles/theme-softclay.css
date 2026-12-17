@@ -10,14 +10,14 @@
  */
 
 html[data-theme-style="softclay"] {
-  /* 物理量：与 SoftClay.xml 的 RGB(233, 237, 242) 底板对齐 */
+  /* 只对齐色相 / 饱和度 / 底板明度，光照几何与圆角一律用官方默认值：
+     --sc-o 1px / --sc-bl 1px / --sc-dk-a .18 / --sc-radius 12px，
+     改动它们会让按钮的抬起材质变成"描边感"。 */
   --sc-hue: 214;
-  --sc-sat: 14%;
+  --sc-sat: 12%;
   --sc-base-l: 94%;
-  --sc-o: 2px;
-  --sc-bl: 5px;
-  --sc-dk-a: 0.2;
-  --sc-radius: 12px;
+  /* 语义色按钮的文字：官方 token 是深蓝字，示例里是白字 */
+  --sc-accent-text: hsl(0 0% 100%);
 
   /* 通用变量：主题 XML 不提供 danger / 圆角 / 字体，这里接到官方 token 上 */
   --color-danger: var(--sc-danger);

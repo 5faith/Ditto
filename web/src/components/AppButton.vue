@@ -17,9 +17,10 @@ const theme = useThemeStore();
 
 const classes = computed(() => {
   if (theme.clay) {
+    // SoftClay 的 --sm 是 28px 小尺度，按官方约束只用对称影（不带方向），
+    // 抬起感会丢掉；桌面端统一用默认 36px，和官方按钮示例一致。
     return [
       "sc-button",
-      props.small ? "sc-button--sm" : "",
       props.variant === "primary" ? "sc-button--accent" : "",
       props.variant === "danger" ? "sc-button--danger" : "",
     ];
