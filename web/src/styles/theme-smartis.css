@@ -175,14 +175,17 @@ html[data-theme-style="smartis"] .s-switch::before {
 }
 
 html[data-theme-style="smartis"] .s-switch::after {
-  width: 7px;
-  height: 7px;
-  margin-top: -3.5px;
-  left: 33px;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  left: 30px;
+  border: 0;
+  background: #d9d9d9;
 }
 
 html[data-theme-style="smartis"] .s-switch:checked::after {
   left: 6px;
+  background: #6f9bfd;
 }
 
 /* 复选 22 → 15 */
