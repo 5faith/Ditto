@@ -2,7 +2,16 @@
 
 RDitto is a local-first clipboard manager. It saves everything placed on the clipboard — text, images, HTML, RTF, file lists and custom formats — and lets you search and re-paste any previous item later.
 
-Built with a Rust core (`crates/rditto-core`, `crates/rditto-platform`), a platform abstraction layer and a Vue 3 + TypeScript UI on Tauri 2, supporting:
+The application was rewritten from C++17 + Qt 6 to a Rust stack:
+
+| Layer | Implementation |
+| --- | --- |
+| Domain and storage | `crates/rditto-core` — Rust 2021, SQLite via `rusqlite` (bundled), `aes`/`cbc`/`sha2`, `regex`, `quick-xml` |
+| Platform abstraction | `crates/rditto-platform` — clipboard, hotkey, tray, paste injection, window tracking, paths, autostart, secret store (headless backend for tests) |
+| Desktop shell | `src-tauri` — Tauri 2, single instance, tray menu, global hotkey, Win32 clipboard monitor and `Ctrl+V` injection |
+| User interface | `web` — Vue 3 + TypeScript + Pinia built with Vite |
+
+Supported platforms:
 
 - Windows 10/11 x64
 - macOS 12+ (Apple Silicon `arm64` and Intel `x86_64`)
@@ -15,8 +24,8 @@ Built with a Rust core (`crates/rditto-core`, `crates/rditto-platform`), a platf
 - Global hotkey quick-paste window (default `Ctrl+\``)
 - Paste into the previous application
 - Multiple copy buffers
-- Encryption compatible with the existing RDitto ciphertext format
-- Themes and language packs from the existing XML format
+- AES-256 encryption of stored clips, byte compatible with ciphertext written by the former C++ build
+- Themes and language packs, read from the same XML files the C++ build shipped
 - Tray icon and login autostart
 - Local first: no login, no cloud, no telemetry
 
@@ -25,6 +34,13 @@ Not included in this release (deferred, see [ADR-0005](docs/adr/0005-retire-cpp-
 ## Status
 
 The Rust + Vue rewrite has replaced the C++/Qt implementation. The C++ sources, CMake build and Qt packaging are deleted; `v4.0.2-cpp-legacy` is the last C++ tag and serves as the rollback anchor.
+
+| Former C++ layout | Now |
+| --- | --- |
+| `core/` (clip model, repository, crypto, search, config, theme, language) | `crates/rditto-core` |
+| `platform/` (PAL interfaces, Windows backend) | `crates/rditto-platform` traits, Windows specifics in `src-tauri/src/win32` |
+| `ui/` (Qt Widgets) | `web/` (Vue 3) |
+| `app/` (Qt entry, tray, hotkey) | `src-tauri/` (Tauri 2) |
 
 ## Repository layout
 
