@@ -66,16 +66,17 @@ Existing data is migrated once on first start: when `RDitto.db` is missing and a
 ### First-time setup
 
 ```bash
-npm --prefix web ci                 # front-end dependencies and the Tauri CLI
+pnpm install            # Tauri CLI at the repository root
+npm --prefix web ci     # front-end dependencies (lockfile shared with CI)
 ```
 
-`@tauri-apps/cli` is a dev dependency, so no separate `cargo install tauri-cli` is needed.
+The Tauri CLI is a dev dependency of the root `package.json`, so no `cargo install tauri-cli` is needed.
 
 ### Develop
 
 ```bash
-npm --prefix web exec -- tauri dev   # starts Vite on port 5183, compiles Rust and opens the window
-npm --prefix web run dev             # UI only in a browser, no Rust backend (IPC calls fail)
+pnpm run tauri dev       # starts Vite on port 5183, compiles Rust and opens the window
+npm --prefix web run dev # UI only in a browser, no Rust backend (IPC calls fail)
 ```
 
 Changes under `web/src` hot-reload; Rust changes trigger a rebuild and restart.
@@ -120,9 +121,9 @@ cargo check --workspace            # type check only, fastest feedback
 ## Package
 
 ```bash
-npm --prefix web exec -- tauri build                 # every bundle for the current platform
-npm --prefix web exec -- tauri build -- --bundles nsis   # Windows installer only
-npm --prefix web exec -- tauri build -- --bundles msi    # Windows MSI only
+pnpm run tauri build                    # every bundle for the current platform
+pnpm run tauri build -- --bundles nsis  # Windows installer only
+pnpm run tauri build -- --bundles msi   # Windows MSI only
 ```
 
 | Platform | Output |
@@ -143,6 +144,12 @@ $env:RUSTFLAGS = "-C link-arg=-LC:/Users/fidel/tools/mingw-shim"
 Remove-Item Env:RUSTUP_TOOLCHAIN -ErrorAction SilentlyContinue
 
 npm --prefix web exec -- tauri dev
+```
+
+or, with pnpm as the root package manager:
+
+```bash
+pnpm run tauri dev
 ```
 
 ## Versioning

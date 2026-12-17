@@ -5,9 +5,15 @@
   "identifier": "com.rditto.clipboard",
   "mainBinaryName": "RDitto",
   "build": {
-    "beforeDevCommand": "npm --prefix ../web run dev",
+    "beforeDevCommand": {
+      "script": "npm run dev",
+      "cwd": "../web"
+    },
     "devUrl": "http://localhost:5183",
-    "beforeBuildCommand": "npm --prefix ../web run build",
+    "beforeBuildCommand": {
+      "script": "npm run build",
+      "cwd": "../web"
+    },
     "frontendDist": "../web/dist"
   },
   "app": {
