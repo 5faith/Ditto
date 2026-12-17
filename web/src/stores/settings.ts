@@ -73,6 +73,14 @@ export const useSettingsStore = defineStore("settings", () => {
       const values = snapshot.values;
       // 0 或缺失都按默认 500 处理：界面上不再用 0 表示"不限制"。
       const maxClips = toInt(values["General/MaxClips"], DEFAULTS.maxClips);
+      // 主题名以主题清单为准，未知值（如已移除的 Classic/System）回落到默认主题。
+      const themeNames = new Set(
+        await ipc
+          .listThemes()
+          .then((themes) => themes.map((item) => item.name))
+          .catch(() => [] as string[]),
+      );
+      const storedTheme = values["Appearance/Theme"] ?? "";
       form.value = {
         autoStart: toBool(values["General/AutoStart"], DEFAULTS.autoStart),
         maxClips: maxClips > 0 ? maxClips : DEFAULTS.maxClips,
@@ -86,8 +94,7 @@ export const useSettingsStore = defineStore("settings", () => {
         ignoredApps: values["Capture/IgnoredApps"] ?? "",
         maxCaptureMb: Math.round(toInt(values["Capture/MaxBytes"], 0) / (1024 * 1024)),
         language: normalizeLocale(values["Appearance/Language"]),
-        // 旧版本可能写入了已移除的主题名（如 Classic/System），统一回落到 Light。
-        theme: values["Appearance/Theme"] === "Dark" ? "Dark" : DEFAULTS.theme,
+        theme: themeNames.has(storedTheme) ? storedTheme : DEFAULTS.theme,
         dataDir: values["General/DataDir"] ?? DEFAULTS.dataDir,
         syncEnabled: toBool(values["Sync/Enabled"], DEFAULTS.syncEnabled),
         syncPort: toInt(values["Sync/Port"], DEFAULTS.syncPort),

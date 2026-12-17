@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RDitto_Theme_File Version = "3" Author = "RDitto" Notes = "Smartisan OS style tokens from the smartisan-ui skill">
+
+	<ThemeStyle>smartis</ThemeStyle>
+	<WindowTheme>Light</WindowTheme>
+
+	<CaptionLeft>RGB(205, 63, 58)</CaptionLeft>
+	<CaptionRight>RGB(200, 53, 48)</CaptionRight>
+	<CaptionTextColor>RGB(255, 255, 255)</CaptionTextColor>
+
+	<ListBoxOddRowsBG>RGB(255, 255, 255)</ListBoxOddRowsBG>
+	<ListBoxEvenRowsBG>RGB(245, 245, 245)</ListBoxEvenRowsBG>
+
+	<ListBoxOddRowsText>RGB(51, 51, 51)</ListBoxOddRowsText>
+	<ListBoxEvenRowsText>RGB(51, 51, 51)</ListBoxEvenRowsText>
+
+	<ListBoxSelectedBG>RGB(91, 135, 235)</ListBoxSelectedBG>
+	<ListBoxSelectedText>RGB(255, 255, 255)</ListBoxSelectedText>
+
+	<MainWindowBG>RGB(245, 245, 245)</MainWindowBG>
+	<Border>RGB(226, 226, 226)</Border>
+
+	<DescriptionWindowBG>RGB(252, 246, 230)</DescriptionWindowBG>
+	<SearchTextBoxFocusBG>RGB(255, 255, 255)</SearchTextBoxFocusBG>
+	<SearchTextBoxFocusText>RGB(51, 51, 51)</SearchTextBoxFocusText>
+
+</RDitto_Theme_File>

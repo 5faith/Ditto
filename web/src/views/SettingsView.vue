@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
 
+import AppButton from "../components/AppButton.vue";
+import AppSelect from "../components/AppSelect.vue";
+import AppSwitch from "../components/AppSwitch.vue";
 import { applyLanguage, languages, locale, t } from "../i18n";
 import { ipc } from "../ipc/commands";
 import type { SyncResult, SyncStatus, UpdateInfo } from "../ipc/types";
@@ -22,6 +25,20 @@ const activeTab = ref<TabId>("general");
 const tabs: TabId[] = ["general", "quickpaste", "capture", "appearance", "sync", "diagnostics"];
 
 const themes = computed(() => theme.available);
+
+/** 外观族只在 SoftClay 下换成官方 `sc-*` 组件，其余主题保持原标记。 */
+const clay = computed(() => theme.clay);
+
+const themeOptions = computed(() =>
+  themes.value.map((item) => ({
+    value: item.name,
+    label: t(`settings.theme.${item.name}`, undefined, item.label),
+  })),
+);
+
+const languageOptions = computed(() =>
+  languages.value.map((language) => ({ value: language.name, label: language.label })),
+);
 
 onMounted(async () => {
   await Promise.all([
@@ -59,25 +76,27 @@ async function chooseDataDir(): Promise<void> {
 /** 开关按钮（开/关）代替复选框。 */
 type ToggleKey = "autoStart" | "autoPaste" | "syncEnabled" | "autoSync";
 
-function toggle(key: ToggleKey): void {
-  settings.form[key] = !settings.form[key];
+function setToggle(key: ToggleKey, value: boolean): void {
+  settings.form[key] = value;
   settings.markDirty(key);
 }
 
 /** 「自动记录剪贴板」是运行时开关，立即生效，不写入 RDitto.ini。 */
-function toggleMonitoring(): void {
-  void status.setMonitoring(!status.monitoring);
+function setMonitoring(value: boolean): void {
+  void status.setMonitoring(value);
 }
 
 /** Theme changes apply immediately; persisting still happens on 保存. */
-async function onThemeChanged(): Promise<void> {
+async function onThemeSelected(name: string): Promise<void> {
+  settings.form.theme = name;
   settings.markDirty("theme");
-  await theme.apply(settings.form.theme);
+  await theme.apply(name);
 }
 
-async function onLanguageChanged(): Promise<void> {
+async function onLanguageSelected(name: string): Promise<void> {
+  settings.form.language = name;
   settings.markDirty("language");
-  await applyLanguage(settings.form.language);
+  await applyLanguage(name);
 }
 
 async function save(): Promise<void> {
@@ -229,7 +248,19 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
   <div class="overlay" role="dialog" aria-modal="true" :aria-label="t('common.settings')">
     <div class="dialog panel">
       <header class="dialog-header">
-        <nav class="tabs">
+        <div v-if="clay" class="sc-segmented sc-segmented--block clay-tabs">
+          <label v-for="tab in tabs" :key="tab">
+            <input
+              type="radio"
+              name="settings-tab"
+              :value="tab"
+              :checked="activeTab === tab"
+              @change="activeTab = tab"
+            />
+            <span class="sc-segmented__item">{{ t(`settings.tab.${tab}`) }}</span>
+          </label>
+        </div>
+        <nav v-else class="tabs">
           <button
             v-for="tab in tabs"
             :key="tab"
@@ -239,7 +270,16 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
             {{ t(`settings.tab.${tab}`) }}
           </button>
         </nav>
-        <button class="close" :aria-label="t('common.close')" @click="emit('close')">✕</button>
+        <AppButton
+          v-if="clay"
+          small
+          class="clay-close"
+          :aria-label="t('common.close')"
+          @click="emit('close')"
+        >
+          ✕
+        </AppButton>
+        <button v-else class="close" :aria-label="t('common.close')" @click="emit('close')">✕</button>
       </header>
 
       <div class="dialog-body">
@@ -248,36 +288,22 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
         <section v-if="activeTab === 'general'" class="form">
           <div class="row">
             <span>{{ t("settings.recordClipboard") }}</span>
-            <button
-              type="button"
-              class="switch"
-              :class="{ on: status.monitoring }"
-              role="switch"
-              :aria-checked="status.monitoring"
-              @click="toggleMonitoring"
-            >
-              <span class="track"><span class="knob" /></span>
-              <span class="switch-label">
-                {{ status.monitoring ? t("common.on") : t("common.off") }}
-              </span>
-            </button>
+            <AppSwitch
+              :checked="status.monitoring"
+              :label="t('settings.recordClipboard')"
+              :text="status.monitoring ? t('common.on') : t('common.off')"
+              @change="setMonitoring"
+            />
           </div>
           <p class="muted hint">{{ t("settings.recordClipboardHint") }}</p>
           <div class="row">
             <span>{{ t("settings.autoStart") }}</span>
-            <button
-              type="button"
-              class="switch"
-              :class="{ on: settings.form.autoStart }"
-              role="switch"
-              :aria-checked="settings.form.autoStart"
-              @click="toggle('autoStart')"
-            >
-              <span class="track"><span class="knob" /></span>
-              <span class="switch-label">
-                {{ settings.form.autoStart ? t("common.on") : t("common.off") }}
-              </span>
-            </button>
+            <AppSwitch
+              :checked="settings.form.autoStart"
+              :label="t('settings.autoStart')"
+              :text="settings.form.autoStart ? t('common.on') : t('common.off')"
+              @change="(value) => setToggle('autoStart', value)"
+            />
           </div>
           <label class="row">
             <span>{{ t("settings.maxClips") }}</span>
@@ -285,6 +311,7 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
               v-model.number="settings.form.maxClips"
               type="number"
               min="1"
+              :class="{ 'sc-input': clay }"
               @input="settings.markDirty('maxClips')"
             />
           </label>
@@ -296,8 +323,9 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
                 type="text"
                 readonly
                 :title="settings.form.dataDir || dataDir"
+                :class="{ 'sc-input': clay }"
               />
-              <button type="button" @click="chooseDataDir">{{ t("settings.browse") }}</button>
+              <AppButton small @click="chooseDataDir">{{ t("settings.browse") }}</AppButton>
             </div>
           </div>
           <p class="muted hint">{{ t("settings.dataDirHint") }}</p>
@@ -312,7 +340,8 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
         <section v-else-if="activeTab === 'quickpaste'" class="form">
           <div class="row">
             <span>{{ t("settings.hotkey") }}</span>
-            <button
+            <AppButton
+              small
               class="hotkey"
               :class="{ recording: recordingHotkey }"
               @click="startHotkeyRecording"
@@ -320,7 +349,7 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
               @blur="stopHotkeyRecording"
             >
               {{ recordingHotkey ? t("settings.hotkeyRecording") : settings.form.quickPasteHotkey }}
-            </button>
+            </AppButton>
           </div>
           <label class="row">
             <span>{{ t("settings.copyBufferCount") }}</span>
@@ -329,24 +358,18 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
               type="number"
               min="1"
               max="9"
+              :class="{ 'sc-input': clay }"
               @input="settings.markDirty('copyBufferCount')"
             />
           </label>
           <div class="row">
             <span>{{ t("settings.autoPaste") }}</span>
-            <button
-              type="button"
-              class="switch"
-              :class="{ on: settings.form.autoPaste }"
-              role="switch"
-              :aria-checked="settings.form.autoPaste"
-              @click="toggle('autoPaste')"
-            >
-              <span class="track"><span class="knob" /></span>
-              <span class="switch-label">
-                {{ settings.form.autoPaste ? t("common.on") : t("common.off") }}
-              </span>
-            </button>
+            <AppSwitch
+              :checked="settings.form.autoPaste"
+              :label="t('settings.autoPaste')"
+              :text="settings.form.autoPaste ? t('common.on') : t('common.off')"
+              @change="(value) => setToggle('autoPaste', value)"
+            />
           </div>
           <p class="muted hint">
             {{ t("settings.hotkeyHint") }}
@@ -364,6 +387,7 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
             <input
               v-model="settings.form.ignoredFormats"
               type="text"
+              :class="{ 'sc-input': clay }"
               @input="settings.markDirty('ignoredFormats')"
             />
           </label>
@@ -372,6 +396,7 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
             <input
               v-model="settings.form.ignoredApps"
               type="text"
+              :class="{ 'sc-input': clay }"
               @input="settings.markDirty('ignoredApps')"
             />
           </label>
@@ -381,46 +406,42 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
               v-model.number="settings.form.maxCaptureMb"
               type="number"
               min="0"
+              :class="{ 'sc-input': clay }"
               @input="settings.markDirty('maxCaptureMb')"
             />
           </label>
         </section>
 
         <section v-else-if="activeTab === 'appearance'" class="form">
-          <label class="row">
+          <component :is="clay ? 'div' : 'label'" class="row">
             <span>{{ t("settings.theme") }}</span>
-            <select v-model="settings.form.theme" @change="onThemeChanged">
-              <option v-for="item in themes" :key="item.name" :value="item.name">
-                {{ t(`settings.theme.${item.name}`, undefined, item.label) }}
-              </option>
-            </select>
-          </label>
-          <label class="row">
+            <AppSelect
+              :model-value="settings.form.theme"
+              :options="themeOptions"
+              :aria-label="t('settings.theme')"
+              @select="onThemeSelected"
+            />
+          </component>
+          <component :is="clay ? 'div' : 'label'" class="row">
             <span>{{ t("settings.language") }}</span>
-            <select v-model="settings.form.language" @change="onLanguageChanged">
-              <option v-for="language in languages" :key="language.name" :value="language.name">
-                {{ language.label }}
-              </option>
-            </select>
-          </label>
+            <AppSelect
+              :model-value="settings.form.language"
+              :options="languageOptions"
+              :aria-label="t('settings.language')"
+              @select="onLanguageSelected"
+            />
+          </component>
         </section>
 
         <section v-else-if="activeTab === 'sync'" class="form">
           <div class="row">
             <span>{{ t("settings.syncEnabled") }}</span>
-            <button
-              type="button"
-              class="switch"
-              :class="{ on: settings.form.syncEnabled }"
-              role="switch"
-              :aria-checked="settings.form.syncEnabled"
-              @click="toggle('syncEnabled')"
-            >
-              <span class="track"><span class="knob" /></span>
-              <span class="switch-label">
-                {{ settings.form.syncEnabled ? t("common.on") : t("common.off") }}
-              </span>
-            </button>
+            <AppSwitch
+              :checked="settings.form.syncEnabled"
+              :label="t('settings.syncEnabled')"
+              :text="settings.form.syncEnabled ? t('common.on') : t('common.off')"
+              @change="(value) => setToggle('syncEnabled', value)"
+            />
           </div>
           <label class="row">
             <span>{{ t("settings.port") }}</span>
@@ -429,6 +450,7 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
               type="number"
               min="1"
               max="65535"
+              :class="{ 'sc-input': clay }"
               @input="settings.markDirty('syncPort')"
             />
           </label>
@@ -449,19 +471,12 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
           <h3>{{ t("settings.syncClient") }}</h3>
           <div class="row">
             <span>{{ t("settings.syncAuto") }}</span>
-            <button
-              type="button"
-              class="switch"
-              :class="{ on: settings.form.autoSync }"
-              role="switch"
-              :aria-checked="settings.form.autoSync"
-              @click="toggle('autoSync')"
-            >
-              <span class="track"><span class="knob" /></span>
-              <span class="switch-label">
-                {{ settings.form.autoSync ? t("common.on") : t("common.off") }}
-              </span>
-            </button>
+            <AppSwitch
+              :checked="settings.form.autoSync"
+              :label="t('settings.syncAuto')"
+              :text="settings.form.autoSync ? t('common.on') : t('common.off')"
+              @change="(value) => setToggle('autoSync', value)"
+            />
           </div>
           <label class="row">
             <span>{{ t("settings.syncPeer") }}</span>
@@ -469,6 +484,7 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
               v-model="settings.form.syncPeer"
               type="text"
               :placeholder="t('settings.syncPeerPlaceholder')"
+              :class="{ 'sc-input': clay }"
               @input="settings.markDirty('syncPeer')"
             />
           </label>
@@ -479,6 +495,7 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
               type="number"
               min="1"
               max="60"
+              :class="{ 'sc-input': clay }"
               @input="settings.markDirty('syncInterval')"
             />
           </label>
@@ -486,9 +503,13 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
           <p class="muted hint">{{ lastSyncText }}</p>
 
           <div class="update">
-            <button :disabled="syncRunning || !settings.form.syncPeer.trim()" @click="runSync">
+            <AppButton
+              small
+              :disabled="syncRunning || !settings.form.syncPeer.trim()"
+              @click="runSync"
+            >
               {{ syncRunning ? t("settings.syncing") : t("settings.syncNow") }}
-            </button>
+            </AppButton>
             <span v-if="syncResult" class="muted">
               {{
                 t("settings.syncResult", {
@@ -523,22 +544,24 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
 
           <h3>{{ t("settings.updates") }}</h3>
           <div class="update">
-            <button
+            <AppButton
+              small
               :disabled="updateState === 'checking' || updateState === 'installing'"
               @click="checkUpdate"
             >
               {{ updateState === "checking" ? t("settings.checking") : t("settings.checkUpdate") }}
-            </button>
+            </AppButton>
             <span v-if="updateState === 'latest'" class="muted">{{ t("settings.upToDate") }}</span>
             <template v-else-if="updateInfo">
               <span>{{ t("settings.newVersion", { version: updateInfo.version }) }}</span>
-              <button
-                class="primary"
+              <AppButton
+                small
+                variant="primary"
                 :disabled="updateState === 'installing'"
                 @click="installUpdate"
               >
                 {{ updateState === "installing" ? t("settings.installing") : t("settings.install") }}
-              </button>
+              </AppButton>
             </template>
             <span v-if="updateError" class="bad">{{ updateError }}</span>
           </div>
@@ -550,10 +573,15 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
           {{ settings.isDirty ? t("settings.dirty") : t("settings.synced") }}
         </span>
         <span class="spacer" />
-        <button @click="emit('close')">{{ t("common.close") }}</button>
-        <button class="primary" :disabled="settings.saving || !settings.isDirty" @click="save">
+        <AppButton small @click="emit('close')">{{ t("common.close") }}</AppButton>
+        <AppButton
+          small
+          variant="primary"
+          :disabled="settings.saving || !settings.isDirty"
+          @click="save"
+        >
           {{ t("common.save") }}
-        </button>
+        </AppButton>
       </footer>
     </div>
   </div>
@@ -646,56 +674,6 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
   min-width: 0;
 }
 
-.switch {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  justify-self: start;
-  padding: 3px 10px 3px 6px;
-  border-radius: 999px;
-}
-
-.switch .track {
-  position: relative;
-  width: 32px;
-  height: 16px;
-  border-radius: 999px;
-  background: var(--color-border);
-  transition: background 0.15s ease;
-}
-
-.switch .knob {
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--color-surface);
-  transition: transform 0.15s ease;
-}
-
-.switch.on {
-  border-color: var(--color-accent);
-}
-
-.switch.on .track {
-  background: var(--color-accent);
-}
-
-.switch.on .knob {
-  transform: translateX(16px);
-}
-
-.switch-label {
-  font-size: 12px;
-  color: var(--color-text-muted);
-}
-
-.switch.on .switch-label {
-  color: var(--color-accent);
-}
-
 .diagnostics h3 {
   margin: 10px 0 6px;
   font-size: 13px;
@@ -733,6 +711,20 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
 .hotkey.recording {
   border-color: var(--color-accent);
   color: var(--color-accent);
+}
+
+/* ── SoftClay：官方 sc-* 组件的布局适配 ─────────────────────────────── */
+
+.clay-tabs {
+  flex: 1;
+  min-width: 0;
+  margin: 8px;
+  overflow-x: auto;
+}
+
+.clay-close {
+  flex: 0 0 auto;
+  margin: 6px 8px 6px 0;
 }
 
 .dialog-footer {

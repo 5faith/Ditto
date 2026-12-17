@@ -4,13 +4,18 @@ import { computed, onMounted, onUnmounted, ref } from "vue";
 import { t } from "../i18n";
 import { onClipsChanged, ipc } from "../ipc/commands";
 import type { ClipSummary, SearchMode } from "../ipc/types";
+import AppButton from "../components/AppButton.vue";
+import AppCheckbox from "../components/AppCheckbox.vue";
+import AppSelect from "../components/AppSelect.vue";
 import ClipThumbnail from "../components/ClipThumbnail.vue";
 import { useClipsStore } from "../stores/clips";
 import { useStatusStore } from "../stores/status";
+import { useThemeStore } from "../stores/theme";
 import SettingsView from "./SettingsView.vue";
 
 const clips = useClipsStore();
 const status = useStatusStore();
+const theme = useThemeStore();
 
 const showSettings = ref(false);
 const searchInput = ref<HTMLInputElement | null>(null);
@@ -87,6 +92,16 @@ async function onQueryChanged(): Promise<void> {
   await clips.refresh();
 }
 
+async function onModeSelected(value: string): Promise<void> {
+  clips.mode = value as SearchMode;
+  await onQueryChanged();
+}
+
+async function onCaseSensitiveChanged(value: boolean): Promise<void> {
+  clips.caseSensitive = value;
+  await onQueryChanged();
+}
+
 async function onListKeydown(event: KeyboardEvent, clip: ClipSummary): Promise<void> {
   if (event.key === "Enter") {
     event.preventDefault();
@@ -108,7 +123,34 @@ async function backToRoot(): Promise<void> {
 
 <template>
   <div class="main-view">
-    <header class="toolbar">
+    <header v-if="theme.clay" class="toolbar">
+      <input
+        ref="searchInput"
+        v-model="clips.query"
+        class="search sc-input"
+        type="search"
+        :placeholder="t('main.searchPlaceholder')"
+        @input="onQueryChanged"
+      />
+      <AppSelect
+        class="mode-select"
+        :model-value="clips.mode"
+        :options="modes"
+        :aria-label="t('main.searchPlaceholder')"
+        @select="onModeSelected"
+      />
+      <AppCheckbox
+        :checked="clips.caseSensitive"
+        :label="t('main.caseSensitive')"
+        @change="onCaseSensitiveChanged"
+      />
+      <AppButton small @click="reload">{{ t("common.refresh") }}</AppButton>
+      <AppButton small variant="primary" @click="showSettings = true">
+        {{ t("common.settings") }}
+      </AppButton>
+    </header>
+
+    <header v-else class="toolbar">
       <input
         ref="searchInput"
         v-model="clips.query"
@@ -133,7 +175,32 @@ async function backToRoot(): Promise<void> {
     <div v-if="startupWarning" class="error-banner">{{ startupWarning }}</div>
 
     <div class="body">
-      <aside class="groups panel">        <button class="group-item" :class="{ active: clips.parentId === -1 }" @click="backToRoot">
+      <aside v-if="theme.clay" class="groups panel">
+        <ul class="sc-list sc-list--interactive">
+          <li
+            class="sc-list__item"
+            :aria-current="clips.parentId === -1 ? 'true' : undefined"
+            @click="backToRoot"
+          >
+            <span class="sc-list__main">
+              <span class="sc-list__title">{{ t("main.groups.all") }}</span>
+            </span>
+          </li>
+          <li
+            v-for="group in clips.groups.filter((item) => item.isGroup)"
+            :key="group.id"
+            class="sc-list__item"
+            :aria-current="clips.parentId === group.id ? 'true' : undefined"
+            @click="clips.enterGroup(group.id)"
+          >
+            <span class="sc-list__main">
+              <span class="sc-list__title">{{ group.text }}</span>
+            </span>
+          </li>
+        </ul>
+      </aside>
+      <aside v-else class="groups panel">
+        <button class="group-item" :class="{ active: clips.parentId === -1 }" @click="backToRoot">
           {{ t("main.groups.all") }}
         </button>
         <button
@@ -150,6 +217,33 @@ async function backToRoot(): Promise<void> {
       <section class="list panel" @keydown.esc="searchInput?.focus()">
         <div v-if="clips.error" class="error-banner">{{ clips.error }}</div>
         <div v-if="clips.loading" class="muted loading">{{ t("common.loading") }}</div>
+        <ul v-else-if="theme.clay" class="clay-clip-list sc-list sc-list--interactive">
+          <li
+            v-for="clip in clips.items"
+            :key="clip.id"
+            class="sc-list__item"
+            :aria-current="clip.id === clips.selectedId ? 'true' : undefined"
+            tabindex="0"
+            @click="clips.select(clip.id)"
+            @keydown="onListKeydown($event, clip)"
+          >
+            <span class="sc-list__main">
+              <span class="sc-list__title">
+                {{ firstLine(clip.text) || (clip.hasImage ? "" : t("main.noTextPreview")) }}
+              </span>
+              <span class="sc-list__desc">
+                {{ dateText(clip.date) }}
+                <template v-if="clip.isGroup"> · {{ t("main.badge.group") }}</template>
+              </span>
+            </span>
+            <span
+              class="sc-list__meta"
+              :title="clip.pinned ? t('main.pin.on') : t('main.pin.off')"
+            >
+              {{ clip.pinned ? "★" : "☆" }}
+            </span>
+          </li>
+        </ul>
         <ul v-else class="clip-list">
           <li
             v-for="clip in clips.items"
@@ -178,17 +272,21 @@ async function backToRoot(): Promise<void> {
       <section class="preview panel">
         <template v-if="clips.detail">
           <div class="preview-actions">
-            <button class="primary" @click="clips.paste(clips.detail.id, false)">
+            <AppButton small variant="primary" @click="clips.paste(clips.detail.id, false)">
               {{ t("main.preview.paste") }}
-            </button>
-            <button @click="clips.paste(clips.detail.id, true)">
+            </AppButton>
+            <AppButton small @click="clips.paste(clips.detail.id, true)">
               {{ t("main.preview.pastePlain") }}
-            </button>
-            <button @click="clips.copy(clips.detail.id)">{{ t("main.preview.copy") }}</button>
-            <button @click="clips.togglePinned(clips.detail)">{{ t("main.preview.togglePin") }}</button>
-            <button class="danger" @click="clips.remove(clips.detail.id)">
+            </AppButton>
+            <AppButton small @click="clips.copy(clips.detail.id)">
+              {{ t("main.preview.copy") }}
+            </AppButton>
+            <AppButton small @click="clips.togglePinned(clips.detail)">
+              {{ t("main.preview.togglePin") }}
+            </AppButton>
+            <AppButton small variant="danger" @click="clips.remove(clips.detail.id)">
               {{ t("common.delete") }}
-            </button>
+            </AppButton>
           </div>
           <div class="clip-text preview-text">{{ previewText }}</div>
           <ClipThumbnail
@@ -254,15 +352,13 @@ async function backToRoot(): Promise<void> {
 
 .search {
   flex: 1;
+  width: auto;
   min-width: 160px;
 }
 
-.checkbox {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  color: var(--color-text-muted);
-  white-space: nowrap;
+.mode-select {
+  flex: 0 0 auto;
+  width: 132px;
 }
 
 .body {
@@ -320,6 +416,12 @@ async function backToRoot(): Promise<void> {
   padding: 6px 10px;
   border-bottom: 1px solid var(--color-border);
   cursor: default;
+}
+
+/* SoftClay：官方 sc-list 自己带行影与间距，只补滚动与外层留白 */
+.clay-clip-list {
+  padding: 6px;
+  overflow-y: auto;
 }
 
 .clip-list li:nth-child(even) {

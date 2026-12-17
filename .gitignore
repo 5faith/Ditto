@@ -16,6 +16,8 @@
 # Agent tooling
 .tree/
 .agents/
+.trae/
+skills-lock.json
 
 # Local data
 *.db

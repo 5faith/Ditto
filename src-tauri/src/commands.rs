@@ -496,6 +496,16 @@ const THEME_FILES: &[(&str, &str, &str)] = &[
         "深色",
         include_str!("../../resources/Themes/Dark.xml"),
     ),
+    (
+        "Smartis",
+        "smartis",
+        include_str!("../../resources/Themes/Smartis.xml"),
+    ),
+    (
+        "SoftClay",
+        "SoftClay",
+        include_str!("../../resources/Themes/SoftClay.xml"),
+    ),
 ];
 
 #[derive(serde::Serialize)]

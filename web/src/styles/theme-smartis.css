@@ -1,0 +1,339 @@
+/*
+ * smartis 主题：Smartisan OS 外观族。
+ * token 与组件规格取自 smartisan-ui skill：轻拟物、0.8px 极细描边、克制的同色系
+ * 渐变、内凹轨道、灰阶文字（正文 #333，不用纯黑）。
+ * 只在 `<html data-theme-style="smartis">` 下生效，不影响浅色/深色主题。
+ */
+
+html[data-theme-style="smartis"] {
+  --color-bg: #f5f5f5;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f5f5f5;
+  --color-border: #e2e2e2;
+  --color-text: #333333;
+  --color-text-muted: #858585;
+  --color-accent: #5b87eb;
+  --color-accent-contrast: #ffffff;
+  --color-danger: #cd3f3a;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --shadow-panel: 0 10px 16px rgba(0, 0, 0, 0.04);
+  --font-ui: "Inter", "Noto Sans CJK SC", "Microsoft YaHei UI", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+}
+
+html[data-theme-style="smartis"] body {
+  background: #f5f5f5;
+  color: #333333;
+}
+
+/* ── 卡片：白底、0.8px 描边、大范围极淡投影 ───────────────────────── */
+
+html[data-theme-style="smartis"] .panel {
+  background: #ffffff;
+  border: 0.8px solid #e2e2e2;
+  border-radius: 10px;
+  box-shadow: 0 10px 16px rgba(0, 0, 0, 0.04);
+}
+
+/* ── 按钮：白渐变凸起 / 蓝色主按钮，按下瞬时换色，不做 hover 放大 ───── */
+
+html[data-theme-style="smartis"] :where(button) {
+  background: linear-gradient(#ffffff, #fcfcfc);
+  border: 0.8px solid #e2e2e2;
+  border-radius: 8px;
+  color: #636363;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.03);
+  transition: none;
+}
+
+html[data-theme-style="smartis"] :where(button):hover:not(:disabled) {
+  border-color: #d8d8d8;
+}
+
+/* 灰色凸起按钮按下：渐变上下反转，像被按进去 */
+html[data-theme-style="smartis"] :where(button):active:not(:disabled) {
+  background: linear-gradient(#f1f1f1, #fafafa);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+html[data-theme-style="smartis"] button.primary {
+  background: linear-gradient(#5b87eb, #5883eb);
+  border-color: #3f68e2;
+  border-radius: 8px;
+  color: #ffffff;
+  box-shadow: 0 1px 1px rgba(63, 104, 226, 0.28);
+}
+
+html[data-theme-style="smartis"] button.primary:active:not(:disabled) {
+  background: #4772e6;
+  border-color: #2f54d7;
+  box-shadow: none;
+}
+
+html[data-theme-style="smartis"] button.danger {
+  color: #cd3f3a;
+}
+
+html[data-theme-style="smartis"] button:disabled {
+  opacity: 0.3;
+}
+
+/* ── 输入：白底细描边，聚焦只用蓝色描边 ───────────────────────────── */
+
+html[data-theme-style="smartis"] :where(input, select, textarea) {
+  background: #ffffff;
+  border: 0.8px solid #e2e2e2;
+  border-radius: 6px;
+  color: #333333;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.02);
+}
+
+html[data-theme-style="smartis"] :where(input, select, textarea, button):focus-visible {
+  outline: 1.5px solid #5b87eb;
+  outline-offset: 0;
+}
+
+/* ── 顶栏：白底，下方 14dp 渐隐阴影而不是细线 ─────────────────────── */
+
+html[data-theme-style="smartis"] .toolbar {
+  background: linear-gradient(#ffffff, #fcfcfc);
+  border-bottom: 0;
+  box-shadow: 0 6px 10px -8px rgba(0, 0, 0, 0.35);
+  padding: 7px 12px;
+}
+
+html[data-theme-style="smartis"] .status-bar {
+  background: #fafafa;
+  border-top: 0.8px solid #e2e2e2;
+  color: #7f7f7f;
+}
+
+/* ── 侧栏分组：列表行，选中行整行蓝底白字 ─────────────────────────── */
+
+html[data-theme-style="smartis"] .groups {
+  padding: 4px;
+}
+
+html[data-theme-style="smartis"] .group-item {
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: none;
+  color: #636363;
+  padding: 7px 10px;
+}
+
+html[data-theme-style="smartis"] .group-item.active {
+  background: #5985eb;
+  border: 0;
+  color: #ffffff;
+}
+
+/* ── 剪贴板列表：去掉斑马纹，行间 0.8px #f2f2f2，选中蓝底白字 ──────── */
+
+html[data-theme-style="smartis"] .clip-list li {
+  background: #ffffff;
+  border-bottom: 0.8px solid #f2f2f2;
+  color: #333333;
+  padding: 7px 12px;
+}
+
+html[data-theme-style="smartis"] .clip-list li:nth-child(even) {
+  background: #ffffff;
+}
+
+html[data-theme-style="smartis"] .clip-list li.active {
+  background: #5985eb;
+  color: #ffffff;
+}
+
+html[data-theme-style="smartis"] .clip-list li.active .muted {
+  color: #ffffff;
+  opacity: 0.85;
+}
+
+html[data-theme-style="smartis"] .clip-list li.pinned .pin {
+  color: #5b87eb;
+}
+
+html[data-theme-style="smartis"] .clip-list li.active .pin {
+  color: #ffffff;
+}
+
+html[data-theme-style="smartis"] .badge {
+  background: #f2f2f2;
+  border-radius: 3px;
+  color: #7f7f7f;
+  padding: 0 5px;
+}
+
+/* ── 设置页：对话框从 0.6 遮罩里浮起，标题栏居中分段控件 ───────────── */
+
+html[data-theme-style="smartis"] .overlay {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+html[data-theme-style="smartis"] .dialog {
+  background: #ffffff;
+  border: 0.8px solid #e2e2e2;
+  border-radius: 12px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+}
+
+html[data-theme-style="smartis"] .dialog-header {
+  background: linear-gradient(#ffffff, #fcfcfc);
+  border-bottom: 0.8px solid #e2e2e2;
+}
+
+html[data-theme-style="smartis"] .tabs {
+  background: #f2f2f2;
+  border: 0.8px solid #e2e2e2;
+  border-radius: 6px;
+  gap: 2px;
+  margin: 6px;
+  padding: 3px;
+}
+
+html[data-theme-style="smartis"] .tabs button {
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  box-shadow: none;
+  color: #636363;
+  padding: 4px 12px;
+}
+
+html[data-theme-style="smartis"] .tabs button.active {
+  background: linear-gradient(#9d9d9d, #8c8c8c);
+  border: 0;
+  border-radius: 4px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18);
+  color: #ffffff;
+}
+
+html[data-theme-style="smartis"] .close {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: #9d9d9d;
+}
+
+html[data-theme-style="smartis"] .dialog-body {
+  background: #ffffff;
+}
+
+html[data-theme-style="smartis"] .dialog-footer {
+  background: linear-gradient(#ffffff, #fcfcfc);
+  border-top: 0.8px solid #e2e2e2;
+}
+
+html[data-theme-style="smartis"] .form h3,
+html[data-theme-style="smartis"] .diagnostics h3 {
+  color: #636363;
+  font-weight: 600;
+}
+
+/* ── 开关：白色凹槽 + 白色拨钮 + 另一侧指示灯（不是 iOS 绿色胶囊） ──── */
+
+html[data-theme-style="smartis"] .switch {
+  background: linear-gradient(#ffffff, #fcfcfc);
+  border: 0.8px solid #e2e2e2;
+  border-radius: 100px;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.03);
+}
+
+html[data-theme-style="smartis"] .switch.on {
+  border-color: #e2e2e2;
+}
+
+html[data-theme-style="smartis"] .switch .track {
+  background: #f4f4f4;
+  border: 0.8px solid #e2e2e2;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+/* 开/关都保持白色凹槽，只换指示点的位置和颜色 */
+html[data-theme-style="smartis"] .switch.on .track {
+  background: #f4f4f4;
+  border-color: #e2e2e2;
+}
+
+/* 关：右侧灰点；开：左侧蓝点 */
+html[data-theme-style="smartis"] .switch .track::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  width: 4px;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 50%;
+  background: #c6c6c6;
+}
+
+html[data-theme-style="smartis"] .switch.on .track::after {
+  right: auto;
+  left: 4px;
+  background: #5b87eb;
+}
+
+html[data-theme-style="smartis"] .switch .knob {
+  top: 1px;
+  left: 1px;
+  width: 12px;
+  height: 12px;
+  background: linear-gradient(#ffffff, #f0f0f0);
+  border: 0.8px solid #dadada;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  transition: transform 0.07s linear;
+}
+
+html[data-theme-style="smartis"] .switch.on .knob {
+  transform: translateX(16px);
+}
+
+html[data-theme-style="smartis"] .switch-label {
+  color: #9d9d9d;
+}
+
+html[data-theme-style="smartis"] .switch.on .switch-label {
+  color: #5b87eb;
+}
+
+html[data-theme-style="smartis"] .hotkey {
+  font-family: var(--font-mono);
+  color: #5079d9;
+}
+
+html[data-theme-style="smartis"] .hotkey.recording {
+  border-color: #5b87eb;
+  color: #5b87eb;
+}
+
+/* ── 快速粘贴窗：与主窗口同一套卡片与选中行 ───────────────────────── */
+
+html[data-theme-style="smartis"] .quick-paste {
+  background: #ffffff;
+  border: 0.8px solid #e2e2e2;
+  border-radius: 10px;
+}
+
+html[data-theme-style="smartis"] .quick-list li.active {
+  background: #5985eb;
+  color: #ffffff;
+}
+
+html[data-theme-style="smartis"] .quick-hint {
+  border-top: 0.8px solid #e2e2e2;
+  color: #9d9d9d;
+}
+
+/* ── 错误条：暖色底 + 品牌红字，不用重投影 ─────────────────────────── */
+
+html[data-theme-style="smartis"] .error-banner {
+  background: #fdf1f0;
+  border: 0.8px solid #f3d5d2;
+  border-radius: 6px;
+  color: #cd3f3a;
+}

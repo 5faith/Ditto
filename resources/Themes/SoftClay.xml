@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RDitto_Theme_File Version = "3" Author = "RDitto" Notes = "SoftClay neumorphic tokens from the softclay skill">
+
+	<ThemeStyle>softclay</ThemeStyle>
+	<WindowTheme>Light</WindowTheme>
+
+	<CaptionLeft>RGB(233, 237, 242)</CaptionLeft>
+	<CaptionRight>RGB(233, 237, 242)</CaptionRight>
+	<CaptionTextColor>RGB(58, 67, 78)</CaptionTextColor>
+
+	<ListBoxOddRowsBG>RGB(238, 241, 245)</ListBoxOddRowsBG>
+	<ListBoxEvenRowsBG>RGB(233, 237, 242)</ListBoxEvenRowsBG>
+
+	<ListBoxOddRowsText>RGB(58, 67, 78)</ListBoxOddRowsText>
+	<ListBoxEvenRowsText>RGB(58, 67, 78)</ListBoxEvenRowsText>
+
+	<ListBoxSelectedBG>RGB(92, 124, 184)</ListBoxSelectedBG>
+	<ListBoxSelectedText>RGB(255, 255, 255)</ListBoxSelectedText>
+
+	<MainWindowBG>RGB(233, 237, 242)</MainWindowBG>
+	<Border>RGB(219, 226, 234)</Border>
+
+	<DescriptionWindowBG>RGB(235, 239, 244)</DescriptionWindowBG>
+	<SearchTextBoxFocusBG>RGB(231, 235, 240)</SearchTextBoxFocusBG>
+	<SearchTextBoxFocusText>RGB(58, 67, 78)</SearchTextBoxFocusText>
+
+</RDitto_Theme_File>

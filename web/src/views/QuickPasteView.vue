@@ -101,11 +101,35 @@ function previewOf(clip: ClipSummary): string {
       ref="searchInput"
       v-model="clips.query"
       class="quick-search"
+      :class="{ 'sc-input': theme.clay }"
       type="search"
       :placeholder="t('quick.searchPlaceholder')"
       @input="refresh"
     />
-    <ul class="quick-list">
+    <ul v-if="theme.clay" class="clay-quick-list sc-list sc-list--interactive">
+      <li
+        v-for="(clip, index) in clips.items"
+        :key="clip.id"
+        class="sc-list__item"
+        :aria-current="index === activeIndex ? 'true' : undefined"
+        @mouseenter="activeIndex = index"
+        @click="clips.paste(clip.id, false)"
+      >
+        <span class="sc-list__main">
+          <span class="sc-list__title">{{ previewOf(clip) || t("main.noTextPreview") }}</span>
+          <!-- 图片只在当前选中项上预览，避免一次拉取整页缩略图 -->
+          <ClipThumbnail
+            v-if="clip.hasImage && index === activeIndex"
+            :id="clip.id"
+            class="quick-thumb"
+          />
+        </span>
+        <span v-if="clip.isGroup" class="sc-list__trailing">
+          <span class="sc-tag">{{ t("main.badge.group") }}</span>
+        </span>
+      </li>
+    </ul>
+    <ul v-else class="quick-list">
       <li
         v-for="(clip, index) in clips.items"
         :key="clip.id"
@@ -143,6 +167,13 @@ function previewOf(clip: ClipSummary): string {
 
 .quick-search {
   margin: 8px;
+  width: auto;
+}
+
+.clay-quick-list {
+  flex: 1;
+  padding: 6px;
+  overflow-y: auto;
 }
 
 .quick-list {

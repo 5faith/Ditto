@@ -1,0 +1,2003 @@
+/* ==========================================================================
+   SoftClay — 拟态组件库 v2.1
+   纯 CSS 框架（零依赖）。行为增强另见 softclay.js。
+   --------------------------------------------------------------------------
+   用法：
+     <link rel="stylesheet" href="assets/softclay.css">
+     <html data-sc-theme="light" data-sc-dir="br">
+   主题可挂任意子树；光源方向 tl / tr / bl / br。
+   组件层不写死任何色值与阴影 —— 全部来自下方 token。
+   ========================================================================== */
+
+/* ==========================================================================
+   1. TOKEN 层 —— 物理量（唯一可调层）
+   ========================================================================== */
+
+:root {
+  /* 色相与底板明度 */
+  --sc-hue: 220;
+  --sc-sat: 8%;
+  --sc-base-l: 94%;          /* 底板明度，固定不可调 */
+
+  /* 光照几何 */
+  --sc-o: 1px;               /* 暗面偏移，可调 0–12px */
+  --sc-bl: 1px;              /* 暗面模糊，可调 0–24px */
+  --sc-ox: -1;               /* 光源 X，派生 */
+  --sc-oy: -1;               /* 光源 Y，派生 */
+  --sc-ang-out: 325deg;      /* 凸起渐变角度，派生 */
+  --sc-ang-in: 145deg;       /* 凹陷渐变角度，派生 */
+
+  /* 光比 */
+  --sc-dk-a: .18;            /* 对比强度，可调 5%–60% */
+  --sc-lt-a: .95;
+  --sc-lt-bl: 4px;           /* 亮面模糊（外凸），独立收小 */
+  --sc-lt-in: 3px;           /* 亮面模糊（内凹），独立收小 */
+
+  /* 形状与节奏 */
+  --sc-radius: 12px;         /* 可调 2–30px */
+  --sc-transition: 260ms ease;
+
+  /* 文字垂直居中补偿：中文字体 ascent > descent，字形重心天然偏低。
+     固定高度控件底部多留 2px，flex 居中后字形上移 1px，回到几何中心。
+     只作用于“固定高度 + 一行文字”的控件；滑块轨道、进度条等无字元素不适用。 */
+  --sc-nudge: 2px;
+  /* ---- 语义色 ---- */
+  --sc-accent: hsl(215 72% 55%);
+  --sc-accent-text: hsl(215 60% 16%);
+  --sc-on-accent: hsl(0 0% 100%);
+  /* 语义色表面高光：同色系浅色，不用纯白，避免饱和色上泛白 */
+  --sc-accent-lit: hsl(215 72% 78% / .55);
+  --sc-success-lit: hsl(152 38% 68% / .5);
+  --sc-warning-lit: hsl(36 72% 72% / .5);
+  --sc-danger-lit: hsl(350 58% 72% / .5);
+  --sc-success: hsl(152 38% 42%);
+  --sc-warning: hsl(36 72% 48%);
+  --sc-danger: hsl(350 58% 54%);
+  --sc-ink: hsl(220 22% 22%);
+  --sc-ink-2: hsl(220 22% 46%);
+
+  /* ---- 表面明度（由 base-l 派生） ---- */
+  --sc-out-a: hsl(var(--sc-hue) var(--sc-sat) calc(var(--sc-base-l) + 3%));
+  --sc-out-b: hsl(var(--sc-hue) var(--sc-sat) calc(var(--sc-base-l) - 3%));
+  --sc-in-a: hsl(var(--sc-hue) var(--sc-sat) calc(var(--sc-base-l) - 4%));
+  --sc-in-b: hsl(var(--sc-hue) var(--sc-sat) calc(var(--sc-base-l) + 1%));
+  --sc-flat-a: hsl(var(--sc-hue) var(--sc-sat) calc(var(--sc-base-l) + 1%));
+  --sc-flat-b: hsl(var(--sc-hue) var(--sc-sat) calc(var(--sc-base-l) - 2%));
+
+  /* 表格：表头比底板深一档（两个主题都成立）；行 hover 只提亮 2 个点，
+     再高就会在白底上变成一块发光的白块。 */
+  --sc-head-bg: hsl(var(--sc-hue) var(--sc-sat) calc(var(--sc-base-l) - 5%));
+  --sc-row-hover: hsl(var(--sc-hue) var(--sc-sat) calc(var(--sc-base-l) + 2%));
+
+  /* ---- 表面渐变 ---- */
+  --sc-g-out: linear-gradient(var(--sc-ang-out), var(--sc-out-a), var(--sc-out-b));
+  --sc-g-in: linear-gradient(var(--sc-ang-in), var(--sc-in-a), var(--sc-in-b));
+  --sc-g-flat: linear-gradient(160deg, var(--sc-flat-a), var(--sc-flat-b));
+
+  /* ---- 阴影色 ---- */
+  --sc-dk-c: hsl(222 18% 45% / var(--sc-dk-a));
+  --sc-lt-c: hsl(0 0% 100% / var(--sc-lt-a));
+  --sc-in-dk-c: var(--sc-dk-c);
+  --sc-in-lt-c: hsl(0 0% 100% / .92);
+  --sc-edge-lt: hsl(0 0% 100% / calc(var(--sc-lt-a) * .9));
+  --sc-edge-dk: hsl(222 18% 45% / calc(var(--sc-dk-a) * .45));
+
+  /* ---- 阴影结构 ---- */
+  --sc-sh-rest:
+    0 calc(var(--sc-ox) * var(--sc-o)) calc(var(--sc-oy) * var(--sc-o)) var(--sc-bl) var(--sc-dk-c),
+    calc(var(--sc-ox) * var(--sc-o) * -0.7) calc(var(--sc-oy) * var(--sc-o) * -0.7) var(--sc-lt-bl) var(--sc-lt-c),
+    inset calc(var(--sc-ox) * .8px) calc(var(--sc-oy) * .8px) 0 var(--sc-edge-lt),
+    inset calc(var(--sc-ox) * -.8px) calc(var(--sc-oy) * -.8px) 0 var(--sc-edge-dk);
+
+  --sc-sh-in:
+    inset calc(var(--sc-ox) * var(--sc-o) * 2) calc(var(--sc-oy) * var(--sc-o) * 2) calc(var(--sc-bl) + 4px) var(--sc-in-dk-c),
+    inset calc(var(--sc-ox) * var(--sc-o) * -2) calc(var(--sc-oy) * var(--sc-o) * -2) var(--sc-lt-in) var(--sc-in-lt-c);
+
+  --sc-sh-sm:
+    0 calc(var(--sc-ox) * var(--sc-o) * .6) calc(var(--sc-oy) * var(--sc-o) * .6) calc(var(--sc-bl) * .6) var(--sc-dk-c),
+    calc(var(--sc-ox) * var(--sc-o) * -.45) calc(var(--sc-oy) * var(--sc-o) * -.45) calc(var(--sc-lt-bl) * .5) var(--sc-lt-c),
+    inset calc(var(--sc-ox) * .6px) calc(var(--sc-oy) * .6px) 0 var(--sc-edge-lt);
+
+  --sc-sh-sm-in:
+    inset calc(var(--sc-ox) * var(--sc-o) * 1.2) calc(var(--sc-oy) * var(--sc-o) * 1.2) calc(var(--sc-bl) + 2px) var(--sc-in-dk-c),
+    inset calc(var(--sc-ox) * var(--sc-o) * -1.2) calc(var(--sc-oy) * var(--sc-o) * -1.2) var(--sc-lt-in) var(--sc-in-lt-c);
+
+  --sc-sh-groove:
+    inset 0 3px 5px var(--sc-in-dk-c),
+    inset 0 -2px 0 var(--sc-in-lt-c);
+
+  --sc-sh-panel:
+    0 5px 12px var(--sc-dk-c),
+    -4px -4px 10px var(--sc-lt-c),
+    inset 1px 1px 0 var(--sc-edge-lt);
+
+  --sc-sh-raised-sm:
+    0 calc(var(--sc-ox) * var(--sc-o) * 3) calc(var(--sc-oy) * var(--sc-o) * 3) calc(var(--sc-bl) + 4px) var(--sc-dk-c),
+    calc(var(--sc-ox) * var(--sc-o) * -3) calc(var(--sc-oy) * var(--sc-o) * -3) var(--sc-lt-bl) var(--sc-lt-c),
+    inset calc(var(--sc-ox) * .8px) calc(var(--sc-oy) * .8px) 0 var(--sc-edge-lt),
+    inset calc(var(--sc-ox) * -.8px) calc(var(--sc-oy) * -.8px) 0 var(--sc-edge-dk);
+
+  /* 小件（tag / badge）：完全对称。
+     用 1px 边框而不是 inset 阴影做轮廓 —— 边框四边等宽、不受光源方向与取整误差影响，
+     浅色小件在白底上不会出现“白面被推到一角”的错觉。 */
+  --sc-sh-chip:
+    0 0 6px hsl(222 18% 45% / calc(var(--sc-dk-a) * 0.42));
+
+  --sc-sh-head:
+    0 calc(var(--sc-ox) * var(--sc-o) * 2) calc(var(--sc-oy) * var(--sc-o) * 2) calc(var(--sc-bl) + 2px) var(--sc-dk-c),
+    calc(var(--sc-ox) * var(--sc-o) * -2) calc(var(--sc-oy) * var(--sc-o) * -2) var(--sc-lt-in) var(--sc-lt-c);
+
+  /* 表格行 / 表头：上下完全对称。
+     行是扁平长条，且直接坐在白底上：亮面阴影在白底上根本看不见，
+     只剩下方那圈暗影，于是整行看起来“往下坠”、上下不对齐。
+     这里改成上下各一圈等量的暗影，不依赖亮面。 */
+  --sc-sh-row:
+    0 1px calc(var(--sc-bl) + 2px) var(--sc-dk-c),
+    0 -1px calc(var(--sc-bl) + 2px) var(--sc-dk-c);
+
+  --sc-sh-row-in:
+    inset 0 2px calc(var(--sc-bl) + 3px) var(--sc-in-dk-c),
+    inset 0 -2px calc(var(--sc-bl) + 3px) var(--sc-in-dk-c);
+
+  --sc-sh-layer2:
+    0 12px 24px var(--sc-dk-c),
+    -7px -9px 12px var(--sc-lt-c),
+    inset 1px 1px 0 var(--sc-edge-lt);
+
+  /* 通栏（App Bar / 底部导航）：上下对称，不跟光源方向走。
+     通栏是全宽长条，方向性阴影只会在一条边上堆暗，读起来像脏边；
+     对称影 + 上下各一道雕刻边，才能让整条读成"一整块抬起的面"。 */
+  --sc-sh-bar:
+    0 -2px 8px var(--sc-dk-c),
+    0 2px 8px var(--sc-dk-c),
+    inset 0 1px 0 var(--sc-edge-lt),
+    inset 0 -1px 0 var(--sc-edge-dk);
+
+  --sc-sh-bar-raised:
+    0 -4px 14px var(--sc-dk-c),
+    0 4px 14px var(--sc-dk-c),
+    inset 0 1px 0 var(--sc-edge-lt),
+    inset 0 -1px 0 var(--sc-edge-dk);
+
+  /* 语义色表面专用：暗面照旧，亮面收小且用同色系浅色（--sc-lit-c 由各变体提供） */
+  --sc-sh-accent:
+    0 calc(var(--sc-ox) * var(--sc-o)) calc(var(--sc-oy) * var(--sc-o)) var(--sc-bl) var(--sc-dk-c),
+    calc(var(--sc-ox) * var(--sc-o) * -0.6) calc(var(--sc-oy) * var(--sc-o) * -0.6) 2px var(--sc-lit-c, var(--sc-lt-c)),
+    inset calc(var(--sc-ox) * .8px) calc(var(--sc-oy) * .8px) 0 hsl(0 0% 100% / .28),
+    inset calc(var(--sc-ox) * -.8px) calc(var(--sc-oy) * -.8px) 0 hsl(215 60% 30% / .22);
+}
+
+/* ==========================================================================
+   2. 主题 —— 暗色独立重定义（不是反色）
+   ========================================================================== */
+
+[data-sc-theme="dark"] {
+  --sc-sat: 6%;
+  --sc-base-l: 22%;
+
+  --sc-accent: hsl(215 75% 62%);
+  --sc-ink: hsl(220 14% 92%);
+  --sc-ink-2: hsl(220 14% 65%);
+
+  --sc-in-a: hsl(var(--sc-hue) var(--sc-sat) calc(var(--sc-base-l) - 7%));
+  --sc-in-b: hsl(var(--sc-hue) var(--sc-sat) calc(var(--sc-base-l) + 2%));
+
+  --sc-dk-c: hsl(220 18% 3% / var(--sc-dk-a));
+  --sc-lt-c: hsl(0 0% 100% / calc(var(--sc-lt-a) * .5));
+  --sc-edge-lt: hsl(0 0% 100% / .05);
+  --sc-edge-dk: hsl(220 22% 2% / calc(var(--sc-dk-a) * .8));
+
+  /* 暗色按压：加重内暗腔、削弱内亮环，杜绝发光圈 */
+  --sc-in-dk-c: hsl(220 22% 2% / calc(var(--sc-dk-a) + .38));
+  --sc-in-lt-c: hsl(0 0% 100% / .10);
+
+  --sc-sh-panel:
+    0 5px 12px var(--sc-dk-c),
+    -4px -4px 10px hsl(0 0% 100% / .035),
+    inset 1px 1px 0 var(--sc-edge-lt);
+
+  --sc-sh-layer2:
+    0 12px 24px var(--sc-dk-c),
+    -7px -9px 12px hsl(0 0% 100% / .04),
+    inset 1px 1px 0 var(--sc-edge-lt);
+
+  /* 暗色下语义色高光更弱：亮环降半，避免在深底上形成发光圈 */
+  --sc-accent-lit: hsl(215 75% 78% / .28);
+  --sc-success-lit: hsl(152 38% 70% / .24);
+  --sc-warning-lit: hsl(36 72% 74% / .24);
+  --sc-danger-lit: hsl(350 58% 74% / .24);
+
+  --sc-sh-accent:
+    0 calc(var(--sc-ox) * var(--sc-o)) calc(var(--sc-oy) * var(--sc-o)) var(--sc-bl) var(--sc-dk-c),
+    calc(var(--sc-ox) * var(--sc-o) * -0.5) calc(var(--sc-oy) * var(--sc-o) * -0.5) 2px var(--sc-lit-c, var(--sc-lt-c)),
+    inset calc(var(--sc-ox) * .8px) calc(var(--sc-oy) * .8px) 0 hsl(0 0% 100% / .16),
+    inset calc(var(--sc-ox) * -.8px) calc(var(--sc-oy) * -.8px) 0 hsl(220 22% 6% / .4);
+}
+
+/* ==========================================================================
+   3. 光源方向派生
+   ========================================================================== */
+
+[data-sc-dir="tl"] {
+  --sc-ox: 1; --sc-oy: 1;
+  --sc-ang-out: 145deg; --sc-ang-in: 325deg;
+}
+[data-sc-dir="tr"] {
+  --sc-ox: -1; --sc-oy: 1;
+  --sc-ang-out: 225deg; --sc-ang-in: 45deg;
+}
+[data-sc-dir="bl"] {
+  --sc-ox: 1; --sc-oy: -1;
+  --sc-ang-out: 45deg; --sc-ang-in: 225deg;
+}
+[data-sc-dir="br"] {
+  --sc-ox: -1; --sc-oy: -1;
+  --sc-ang-out: 325deg; --sc-ang-in: 145deg;
+}
+
+/* ==========================================================================
+   4. 基座
+   ========================================================================== */
+
+.sc-surface {
+  background: var(--sc-g-flat);
+  color: var(--sc-ink);
+  font-family: inherit;
+}
+
+/* 独立使用（不依赖宿主 reset）时也要保证 padding 不改变标称尺寸 */
+[class^="sc-"],
+[class*=" sc-"],
+[class^="sc-"] *,
+[class*=" sc-"] * {
+  box-sizing: border-box;
+}
+
+.sc-page {
+  background: var(--sc-g-flat);
+  color: var(--sc-ink);
+  min-height: 100%;
+}
+
+.sc-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ==========================================================================
+   5. 组件 —— 动作
+   ========================================================================== */
+
+/* ---- Button ---- */
+.sc-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 16px;
+  padding-block: 0 var(--sc-nudge);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: .02em;
+  color: var(--sc-ink);
+  background: var(--sc-g-out);
+  border: 0;
+  border-radius: var(--sc-radius);
+  box-shadow: var(--sc-sh-rest);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  transition: box-shadow var(--sc-transition), background var(--sc-transition), transform var(--sc-transition);
+}
+
+@media (hover: hover) {
+  .sc-button:hover { transform: translateY(-1px); }
+}
+
+.sc-button:active,
+.sc-button.is-pressed {
+  background: var(--sc-g-in);
+  box-shadow: var(--sc-sh-in);
+  transform: none;
+}
+
+.sc-button:focus-visible {
+  outline: 2px solid var(--sc-accent);
+  outline-offset: 2px;
+}
+
+.sc-button:disabled,
+.sc-button[aria-disabled="true"] {
+  background: var(--sc-g-flat);
+  box-shadow: none;
+  color: var(--sc-ink-2);
+  cursor: default;
+  transform: none;
+}
+
+.sc-button--lg { height: 44px; padding: 0 20px; padding-block: 0 var(--sc-nudge); font-size: 15px; }
+.sc-button--sm { height: 28px; padding: 0 12px; padding-block: 0 var(--sc-nudge); font-size: 13px; box-shadow: var(--sc-sh-sm); }
+.sc-button--sm:active { box-shadow: var(--sc-sh-sm-in); }
+.sc-button--sm.sc-button--accent,
+.sc-button--sm.sc-button--success,
+.sc-button--sm.sc-button--warning,
+.sc-button--sm.sc-button--danger { box-shadow: var(--sc-sh-accent); }
+.sc-button--block { display: flex; width: 100%; }
+
+.sc-button--accent,
+.sc-button--success,
+.sc-button--warning,
+.sc-button--danger {
+  color: var(--sc-accent-text);
+  font-weight: 600;
+  box-shadow: var(--sc-sh-accent);
+}
+
+/* 渐变差收到 4%，与灰色件对齐；明度变化交给阴影，不交给渐变 */
+.sc-button--accent { --sc-lit-c: var(--sc-accent-lit); background: linear-gradient(var(--sc-ang-out), hsl(215 72% 59%), var(--sc-accent)); }
+.sc-button--success { --sc-lit-c: var(--sc-success-lit); background: linear-gradient(var(--sc-ang-out), hsl(152 38% 46%), var(--sc-success)); }
+.sc-button--warning { --sc-lit-c: var(--sc-warning-lit); background: linear-gradient(var(--sc-ang-out), hsl(36 72% 52%), var(--sc-warning)); }
+.sc-button--danger  { --sc-lit-c: var(--sc-danger-lit); background: linear-gradient(var(--sc-ang-out), hsl(350 58% 58%), var(--sc-danger)); }
+
+/* 语义色按下：切回凹陷表面与常规文字色，不保留彩色浮起 */
+.sc-button--accent:active,
+.sc-button--success:active,
+.sc-button--warning:active,
+.sc-button--danger:active,
+.sc-button--accent.is-pressed,
+.sc-button--success.is-pressed,
+.sc-button--warning.is-pressed,
+.sc-button--danger.is-pressed {
+  background: var(--sc-g-in);
+  color: var(--sc-ink);
+  font-weight: 500;
+  box-shadow: var(--sc-sh-in);
+}
+.sc-button__spinner {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--sc-ink-2), inset 0 0 0 3px transparent;
+  border-top-color: var(--sc-accent);
+  animation: sc-spin 760ms linear infinite;
+}
+
+.sc-button.is-loading { pointer-events: none; }
+
+@keyframes sc-spin { to { transform: rotate(360deg); } }
+
+/* ---- 字段容器 ---- */
+.sc-field { display: block; min-width: 0; }
+
+.sc-field__label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: .02em;
+  color: var(--sc-ink-2);
+}
+
+.sc-field__hint {
+  display: block;
+  margin-top: 5px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--sc-ink-2);
+}
+
+.sc-field__hint--error { color: var(--sc-danger); }
+
+/* ---- Input ---- */
+.sc-input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  padding: 0 14px;
+  padding-block: 0 var(--sc-nudge);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--sc-ink);
+  background: var(--sc-g-in);
+  border: 0;
+  border-radius: var(--sc-radius);
+  box-shadow: var(--sc-sh-groove);
+  outline: none;
+  text-overflow: ellipsis;
+  transition: box-shadow var(--sc-transition), background var(--sc-transition);
+}
+
+.sc-input::placeholder { color: var(--sc-ink-2); opacity: .7; }
+
+.sc-input:focus-visible {
+  outline: 2px solid var(--sc-accent);
+  outline-offset: 2px;
+}
+
+.sc-input:disabled {
+  background: var(--sc-g-flat);
+  box-shadow: none;
+  color: var(--sc-ink-2);
+}
+
+.sc-input--invalid { box-shadow: inset 0 0 0 1px var(--sc-danger), var(--sc-sh-groove); }
+
+/* ---- Textarea ---- */
+.sc-textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 84px;
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--sc-ink);
+  background: var(--sc-g-in);
+  border: 0;
+  border-radius: var(--sc-radius);
+  box-shadow: var(--sc-sh-groove);
+  outline: none;
+  resize: vertical;
+  transition: box-shadow var(--sc-transition);
+}
+
+.sc-textarea::placeholder { color: var(--sc-ink-2); opacity: .7; }
+.sc-textarea:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 2px; }
+.sc-textarea--no-resize { resize: none; }
+
+/* ---- Select ---- */
+.sc-select { position: relative; min-width: 0; }
+
+.sc-select__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  height: 36px;
+  padding: 0 12px 0 14px;
+  padding-block: 0 var(--sc-nudge);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--sc-ink);
+  text-align: left;
+  background: var(--sc-g-in);
+  border: 0;
+  border-radius: var(--sc-radius);
+  box-shadow: var(--sc-sh-groove);
+  cursor: pointer;
+  transition: box-shadow var(--sc-transition);
+}
+
+.sc-select__trigger:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 2px; }
+
+.sc-select__value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sc-select__caret {
+  width: 10px;
+  height: 10px;
+  color: var(--sc-ink-2);
+  transition: transform var(--sc-transition);
+}
+
+.sc-select--open .sc-select__caret { transform: rotate(180deg); }
+
+.sc-select__panel {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  max-height: 240px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--sc-g-out);
+  border-radius: var(--sc-radius);
+  box-shadow: var(--sc-sh-layer2);
+  overflow-y: auto;
+}
+
+.sc-select__panel[hidden] { display: none !important; }
+
+.sc-select__option {
+  position: relative;
+  padding: 8px 12px 8px 14px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--sc-ink);
+  border-radius: calc(var(--sc-radius) - 6px);
+  cursor: pointer;
+  transition: background var(--sc-transition);
+}
+
+@media (hover: hover) {
+  .sc-select__option:hover { background: var(--sc-g-flat); }
+}
+
+.sc-select__option[aria-selected="true"] {
+  font-weight: 600;
+}
+
+.sc-select__option[aria-selected="true"]::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--sc-accent);
+}
+
+.sc-select__option.is-active { background: var(--sc-g-flat); }
+
+/* ---- Checkbox ---- */
+.sc-check {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--sc-ink);
+  cursor: pointer;
+}
+.sc-check input {
+  position: absolute;
+  left: 0;
+  top: 3px;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.sc-check__box {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  border-radius: 4px;
+  background: var(--sc-g-in);
+  box-shadow: var(--sc-sh-sm-in);
+  transition: box-shadow var(--sc-transition), background var(--sc-transition);
+}
+
+.sc-check__box::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 4px;
+  height: 8px;
+  border-right: 2px solid var(--sc-on-accent);
+  border-bottom: 2px solid var(--sc-on-accent);
+  border-radius: 1px;
+  background: none;
+  box-shadow: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(45deg) scale(.55);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.sc-check input:checked + .sc-check__box {
+  background: linear-gradient(var(--sc-ang-out), hsl(215 72% 62%), var(--sc-accent));
+  box-shadow: var(--sc-sh-sm-in), inset 0 1px 0 hsl(0 0% 100% / .22);
+}
+
+.sc-check input:checked + .sc-check__box::after {
+  opacity: 1;
+  transform: translate(-50%, -50%) rotate(45deg) scale(1);
+}
+
+.sc-check input:indeterminate + .sc-check__box {
+  background: linear-gradient(var(--sc-ang-out), hsl(215 72% 62%), var(--sc-accent));
+  box-shadow: var(--sc-sh-sm-in), inset 0 1px 0 hsl(0 0% 100% / .22);
+}
+
+.sc-check input:indeterminate + .sc-check__box::after {
+  width: 9px;
+  height: 0;
+  border-right: 0;
+  border-bottom: 2px solid var(--sc-on-accent);
+  opacity: 1;
+  transform: translate(-50%, -50%) rotate(0) scale(1);
+}
+
+.sc-check input:focus-visible + .sc-check__box { outline: 2px solid var(--sc-accent); outline-offset: 2px; }
+
+.sc-check input:disabled + .sc-check__box {
+  background: var(--sc-g-flat);
+  box-shadow: var(--sc-sh-sm-in);
+  opacity: .5;
+}
+
+.sc-check input:disabled:checked + .sc-check__box {
+  background: var(--sc-g-flat);
+  box-shadow: var(--sc-sh-sm-in);
+}
+
+.sc-check input:disabled:checked + .sc-check__box::after { border-color: var(--sc-ink-2); }
+
+.sc-check__text { min-width: 0; }
+
+/* ---- Radio ---- */
+.sc-radio {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--sc-ink);
+  cursor: pointer;
+}
+
+.sc-radio input {
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.sc-radio__dot {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  margin-top: 0;
+  border-radius: 50%;
+  background: var(--sc-g-in);
+  box-shadow: var(--sc-sh-sm-in);
+}
+
+.sc-radio__dot::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: linear-gradient(var(--sc-ang-out), hsl(215 72% 62%), var(--sc-accent));
+  box-shadow: var(--sc-sh-sm);
+  opacity: 0;
+  transform: scale(.5);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.sc-radio input:checked + .sc-radio__dot::after { opacity: 1; transform: scale(1); }
+.sc-radio input:focus-visible + .sc-radio__dot { outline: 2px solid var(--sc-accent); outline-offset: 2px; }
+.sc-radio input:disabled + .sc-radio__dot { background: var(--sc-g-flat); box-shadow: none; opacity: .55; }
+
+.sc-radio-group { display: flex; flex-direction: column; gap: 10px; }
+.sc-radio-group--inline { flex-direction: row; flex-wrap: wrap; gap: 18px; }
+
+/* ---- Switch ---- */
+.sc-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.sc-switch input {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 44px;
+  height: 24px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.sc-switch__track {
+  display: block;
+  width: 44px;
+  height: 24px;
+  padding: 2px;
+  border-radius: 100px;
+  background: var(--sc-g-in);
+  box-shadow: var(--sc-sh-groove);
+  transition: box-shadow var(--sc-transition);
+}
+
+.sc-switch__thumb {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(var(--sc-ang-out), hsl(var(--sc-hue) var(--sc-sat) calc(var(--sc-base-l) + 4%)), hsl(var(--sc-hue) var(--sc-sat) calc(var(--sc-base-l) + 8%)));
+  box-shadow: var(--sc-sh-sm);
+  transform: translateX(0);
+  transition: transform var(--sc-transition), background var(--sc-transition), box-shadow var(--sc-transition);
+}
+
+.sc-switch input:checked + .sc-switch__track .sc-switch__thumb {
+  transform: translateX(20px);
+  background: linear-gradient(var(--sc-ang-out), hsl(215 72% 62%), var(--sc-accent));
+}
+
+.sc-switch input:active + .sc-switch__track .sc-switch__thumb,
+.sc-switch.is-pressed .sc-switch__thumb {
+  box-shadow: var(--sc-sh-sm-in);
+}
+
+.sc-switch input:focus-visible + .sc-switch__track { outline: 2px solid var(--sc-accent); outline-offset: 2px; }
+
+.sc-switch input:disabled + .sc-switch__track { background: var(--sc-g-flat); box-shadow: none; }
+.sc-switch input:disabled + .sc-switch__track .sc-switch__thumb { opacity: .5; }
+
+.sc-switch--sm .sc-switch__track { width: 36px; height: 20px; }
+.sc-switch--sm .sc-switch__thumb { width: 16px; height: 16px; }
+.sc-switch--sm input:checked + .sc-switch__track .sc-switch__thumb { transform: translateX(16px); }
+.sc-switch--sm input { width: 36px; height: 20px; }
+
+/* ---- Slider ---- */
+.sc-slider {
+  --sc-val: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 22px;
+}
+
+.sc-slider__track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 6px;
+  border-radius: 100px;
+  background: var(--sc-g-in);
+  box-shadow: var(--sc-sh-groove);
+  overflow: hidden;
+}
+
+.sc-slider__fill {
+  display: block;
+  height: 100%;
+  width: calc(var(--sc-val) * 1%);
+  border-radius: 100px;
+  background: linear-gradient(var(--sc-ang-out), hsl(215 72% 60%), var(--sc-accent));
+  box-shadow: inset 0 1px 0 hsl(0 0% 100% / .35);
+  transition: width 120ms linear;
+}
+
+.sc-slider input[type="range"] {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 22px;
+  margin: 0;
+  background: none;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.sc-slider input[type="range"]:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 4px; border-radius: 100px; }
+
+.sc-slider input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--sc-g-out);
+  box-shadow: var(--sc-sh-sm);
+  transition: box-shadow var(--sc-transition);
+}
+
+.sc-slider input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sc-g-out);
+  box-shadow: var(--sc-sh-sm);
+}
+
+.sc-slider input[type="range"]:active::-webkit-slider-thumb { box-shadow: var(--sc-sh-sm-in); }
+.sc-slider input[type="range"]:active::-moz-range-thumb { box-shadow: var(--sc-sh-sm-in); }
+
+.sc-slider input[type="range"]:disabled { cursor: default; }
+.sc-slider input[type="range"]:disabled::-webkit-slider-thumb { box-shadow: none; background: var(--sc-g-flat); }
+
+/* ---- Segmented ---- */
+.sc-segmented {
+  display: inline-flex;
+  padding: 2px;
+  gap: 2px;
+  border-radius: var(--sc-radius);
+  background: var(--sc-g-in);
+  box-shadow: var(--sc-sh-groove);
+}
+
+.sc-segmented--block { display: flex; width: 100%; }
+
+.sc-segmented label {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.sc-segmented input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.sc-segmented__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 28px;
+  padding: 0 12px;
+  padding-block: 0 var(--sc-nudge);
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: .02em;
+  color: var(--sc-ink-2);
+  border-radius: calc(var(--sc-radius) - 4px);
+  white-space: nowrap;
+  transition: background var(--sc-transition), box-shadow var(--sc-transition), color var(--sc-transition);
+}
+
+.sc-segmented input:checked + .sc-segmented__item {
+  color: var(--sc-ink);
+  font-weight: 600;
+  background: var(--sc-g-out);
+  box-shadow: var(--sc-sh-sm);
+}
+
+.sc-segmented input:active + .sc-segmented__item {
+  background: var(--sc-g-in);
+  box-shadow: var(--sc-sh-sm-in);
+}
+
+.sc-segmented input:focus-visible + .sc-segmented__item {
+  outline: 2px solid var(--sc-accent);
+  outline-offset: 1px;
+}
+
+/* ---- Tabs ---- */
+.sc-tabs { min-width: 0; }
+
+.sc-tabs__list {
+  display: flex;
+  gap: 4px;
+  margin: 0 0 -1px;
+  padding: 0;
+  min-width: 0;
+}
+
+.sc-tabs__tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  padding: 0 16px;
+  padding-block: 0 var(--sc-nudge);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: .02em;
+  color: var(--sc-ink-2);
+  background: var(--sc-g-out);
+  border: 0;
+  border-radius: var(--sc-radius) var(--sc-radius) 0 0;
+  box-shadow: var(--sc-sh-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: box-shadow var(--sc-transition), color var(--sc-transition);
+}
+
+.sc-tabs__tab[aria-selected="true"] {
+  z-index: 1;
+  color: var(--sc-ink);
+  font-weight: 600;
+  box-shadow: var(--sc-sh-rest);
+}
+
+.sc-tabs__tab:active { box-shadow: var(--sc-sh-sm-in); }
+.sc-tabs__tab:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 2px; z-index: 2; }
+
+.sc-tabs__panel {
+  position: relative;
+  padding: 18px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--sc-ink);
+  background: var(--sc-g-in);
+  border-radius: 0 var(--sc-radius) var(--sc-radius) var(--sc-radius);
+  box-shadow: var(--sc-sh-in);
+}
+
+.sc-tabs__panel[hidden] { display: none !important; }
+
+/* ==========================================================================
+   6. 组件 —— 展示与容器
+   ========================================================================== */
+
+/* ---- Card ---- */
+.sc-card {
+  display: block;
+  padding: 20px;
+  background: var(--sc-g-out);
+  border-radius: var(--sc-radius);
+  box-shadow: var(--sc-sh-rest);
+  color: var(--sc-ink);
+}
+
+.sc-card--flat { background: var(--sc-g-flat); box-shadow: none; }
+
+.sc-card--link { cursor: pointer; transition: box-shadow var(--sc-transition), transform var(--sc-transition); }
+@media (hover: hover) { .sc-card--link:hover { transform: translateY(-1px); } }
+.sc-card--link:active { background: var(--sc-g-in); box-shadow: var(--sc-sh-in); transform: none; }
+.sc-card--link:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 2px; }
+
+.sc-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.sc-card__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  color: var(--sc-ink);
+}
+
+.sc-card__meta { font-size: 12px; color: var(--sc-ink-2); white-space: nowrap; }
+.sc-card__body { font-size: 13.5px; line-height: 1.75; color: var(--sc-ink-2); }
+.sc-card__body > :first-child { margin-top: 0; }
+.sc-card__body > :last-child { margin-bottom: 0; }
+
+/* ---- Tag ---- */
+.sc-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 24px;
+  min-width: 46px;
+  padding: 0 10px;
+  /* 字形重心偏低：底部多留 2px，让文字在白面里真正居中 */
+  padding-block: 0 var(--sc-nudge);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .02em;
+  line-height: 1;
+  text-align: center;
+  color: var(--sc-ink);
+  /* 单色底 + 等宽边框：白面四边等距，不受方向性阴影影响 */
+  background: var(--sc-out-a);
+  border: 1px solid hsl(222 18% 45% / calc(var(--sc-dk-a) * 0.75));
+  border-radius: calc(var(--sc-radius) * .5);
+  box-shadow: var(--sc-sh-chip);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.sc-tag > * { display: inline-flex; align-items: center; }
+
+.sc-tag--lg { height: 28px; min-width: 54px; padding: 0 12px; padding-block: 0 var(--sc-nudge); font-size: 12.5px; }
+.sc-tag--fill { width: 100%; }
+
+/* 语义变体：几何与默认完全一致，只换颜色；浮雕一律保留，不出现“平的标签” */
+.sc-tag--accent {
+  color: var(--sc-accent-text);
+  background: linear-gradient(180deg, hsl(215 72% 70%), hsl(215 72% 63%));
+  border-color: hsl(215 60% 42% / .5);
+  box-shadow: var(--sc-sh-chip);
+}
+
+.sc-tag--outline {
+  color: var(--sc-accent);
+  background: var(--sc-out-a);
+  border-color: var(--sc-accent);
+  box-shadow: var(--sc-sh-chip);
+}
+
+button.sc-tag { cursor: pointer; font-family: inherit; }
+button.sc-tag:active { box-shadow: var(--sc-sh-sm-in); }
+button.sc-tag:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 2px; }
+
+.sc-tag__x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 13px;
+  height: 13px;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--sc-ink-2);
+}
+/* ---- Avatar ---- */
+.sc-avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--sc-g-out);
+  box-shadow: var(--sc-sh-sm);
+  flex: 0 0 auto;
+  vertical-align: middle;
+}
+
+.sc-avatar--lg { width: 40px; height: 40px; box-shadow: var(--sc-sh-rest); }
+.sc-avatar--sm { width: 28px; height: 28px; }
+.sc-avatar--sm .sc-avatar__initial { font-size: 12px; }
+
+.sc-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+.sc-avatar__initial {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--sc-accent);
+  letter-spacing: 0;
+  padding-block: 0 var(--sc-nudge);
+}
+
+.sc-avatar--lg .sc-avatar__initial { font-size: 16px; }
+
+.sc-avatar__status {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--sc-success);
+  box-shadow: 0 0 0 2px hsl(var(--sc-hue) var(--sc-sat) calc(var(--sc-base-l) + 3%));
+}
+
+/* ---- Badge ---- */
+.sc-badge-host { position: relative; display: inline-flex; }
+
+.sc-badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  padding-block: 0 var(--sc-nudge);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: .01em;
+  color: var(--sc-on-accent);
+  background: var(--sc-danger);
+  border-radius: 100px;
+  white-space: nowrap;
+}
+
+.sc-badge--accent { background: var(--sc-accent); }
+.sc-badge--dot { min-width: 8px; width: 8px; height: 8px; padding: 0; top: -3px; right: -3px; }
+
+/* ---- Progress ---- */
+.sc-progress {
+  --sc-val: 0;
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 8px;
+  border-radius: 100px;
+  background: var(--sc-g-in);
+  box-shadow: var(--sc-sh-groove);
+  overflow: hidden;
+}
+
+.sc-progress__fill {
+  display: block;
+  height: 100%;
+  width: calc(var(--sc-val) * 1%);
+  border-radius: 100px;
+  background: linear-gradient(var(--sc-ang-out), hsl(215 72% 60%), var(--sc-accent));
+  box-shadow: inset 0 1px 0 hsl(0 0% 100% / .3);
+  transition: width var(--sc-transition);
+}
+
+.sc-progress--success .sc-progress__fill { background: linear-gradient(var(--sc-ang-out), hsl(152 38% 50%), var(--sc-success)); }
+.sc-progress--danger .sc-progress__fill { background: linear-gradient(var(--sc-ang-out), hsl(350 58% 62%), var(--sc-danger)); }
+
+.sc-progress--indeterminate .sc-progress__fill {
+  width: 34%;
+  animation: sc-indeterminate 1600ms ease-in-out infinite;
+}
+
+@keyframes sc-indeterminate {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
+
+/* ---- Dialog ---- */
+.sc-dialog {
+  width: min(420px, calc(100vw - 40px));
+  padding: 0;
+  color: var(--sc-ink);
+  background: var(--sc-g-out);
+  border: 0;
+  border-radius: var(--sc-radius);
+  box-shadow: var(--sc-sh-layer2);
+  font-family: inherit;
+}
+
+.sc-dialog:not([open]) { display: none; }
+
+.sc-dialog::backdrop {
+  background: hsl(var(--sc-hue) 12% 12% / .55);
+}
+
+.sc-dialog__inner { padding: 22px 22px 0; }
+
+.sc-dialog__title {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: .01em;
+}
+
+.sc-dialog__body {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--sc-ink-2);
+}
+
+.sc-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 18px 22px 22px;
+}
+
+/* ---- Tooltip ---- */
+.sc-tip-host { position: relative; display: inline-flex; }
+
+.sc-tip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(2px);
+  max-width: 240px;
+  padding: 7px 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--sc-ink);
+  background: var(--sc-g-out);
+  border-radius: 8px;
+  box-shadow: var(--sc-sh-layer2);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms ease, transform 180ms ease;
+  z-index: 30;
+}
+
+.sc-tip--bottom { bottom: auto; top: calc(100% + 8px); }
+
+.sc-tip-host:hover > .sc-tip,
+.sc-tip-host:focus-within > .sc-tip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ---- Pagination ---- */
+.sc-pagination {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sc-pagination__item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  padding-block: 0 var(--sc-nudge);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--sc-ink);
+  background: var(--sc-g-out);
+  border: 0;
+  border-radius: calc(var(--sc-radius) * .6);
+  box-shadow: var(--sc-sh-sm);
+  cursor: pointer;
+  transition: box-shadow var(--sc-transition);
+}
+
+.sc-pagination__item:active { box-shadow: var(--sc-sh-sm-in); }
+.sc-pagination__item:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 2px; }
+
+.sc-pagination__item[aria-current="page"] {
+  box-shadow: var(--sc-sh-rest);
+  color: var(--sc-accent);
+  font-weight: 600;
+}
+
+.sc-pagination__item:disabled {
+  background: var(--sc-g-flat);
+  box-shadow: none;
+  color: var(--sc-ink-2);
+  cursor: default;
+}
+
+.sc-pagination__gap { padding: 0 2px; color: var(--sc-ink-2); }
+
+/* ---- Divider ---- */
+.sc-divider {
+  display: block;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: var(--sc-in-a);
+  box-shadow: 0 1px 0 var(--sc-in-lt-c);
+}
+
+.sc-divider--inset { margin: 0 16px; }
+
+.sc-divider--v {
+  display: block;
+  width: 1px;
+  height: 18px;
+  background: var(--sc-in-a);
+  box-shadow: 1px 0 0 var(--sc-in-lt-c);
+}
+
+/* ---- Table ---- */
+.sc-table {
+  --sc-table-cols: minmax(0, 2fr) minmax(0, 1.15fr) minmax(0, 1fr);
+  /* 表头与数据行共用一个高度基准 */
+  --sc-table-h: 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* 表头与行共用同一套网格、同一套左右内边距、同一个高度基准，
+   保证三列在表头与每一行里落在完全相同的 x 位置。 */
+.sc-table__head,
+.sc-table__row {
+  display: grid;
+  grid-template-columns: var(--sc-table-cols);
+  column-gap: 12px;
+  padding-inline: 14px;
+  align-items: center;
+  min-width: 0;
+}
+
+.sc-table__head {
+  height: var(--sc-table-h);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: .03em;
+  color: var(--sc-ink);
+  background: var(--sc-head-bg);
+  border-radius: calc(var(--sc-radius) * .6);
+  /* 底部内凹接缝：暗示表头与数据区是两个区块 */
+  box-shadow:
+    var(--sc-sh-row),
+    inset 0 -1px 0 var(--sc-edge-dk),
+    inset 0 1px 0 var(--sc-edge-lt);
+}
+
+.sc-table__head > span {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-block: 0 var(--sc-nudge);
+}
+
+.sc-table__row {
+  position: relative;
+  height: var(--sc-table-h);
+  font-size: 13.5px;
+  color: var(--sc-ink);
+  background: var(--sc-g-out);
+  border-radius: calc(var(--sc-radius) * .6);
+  box-shadow: var(--sc-sh-row);
+  transition: box-shadow var(--sc-transition), transform var(--sc-transition);
+}
+
+.sc-table__row > span {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.5;
+  padding-block: 0 var(--sc-nudge);
+}
+
+/* 含控件的单元格不裁切，避免标签浮雕被切出缺口 */
+.sc-table__row > span:has(.sc-tag),
+.sc-table__row > span:has(.sc-button),
+.sc-table__row > span:has(.sc-badge),
+.sc-table__row > span:has(.sc-avatar) {
+  overflow: visible;
+  text-overflow: clip;
+}
+
+/* 状态列：标签贴列左缘，文字与表头同列文字对齐 */
+.sc-table__row > span.sc-table__cell--chip {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+.sc-table__cell--chip .sc-tag {
+  height: 24px;
+  padding-inline: 10px;
+  padding-block: 0 var(--sc-nudge);
+  justify-content: center;
+  /* 不拉伸：标签宽度由文字决定，左缘与表头同列文字对齐 */
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 64px;
+}
+
+/* 选中行：凹陷 + 左侧语义竖条 */
+.sc-table__row[aria-selected="true"] {
+  background: var(--sc-g-in);
+  box-shadow: var(--sc-sh-row-in);
+  transform: none;
+}
+
+.sc-table__row[aria-selected="true"]::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 18px;
+  border-radius: 2px;
+  background: var(--sc-accent);
+}
+
+/* 选中行里的标签重新浮起，否则与凹陷行融成一片 */
+.sc-table__row[aria-selected="true"] .sc-tag {
+  background: var(--sc-out-a);
+  box-shadow: var(--sc-sh-chip);
+}
+
+.sc-table__row[aria-selected="true"] .sc-tag--outline,
+.sc-table__cell--chip .sc-tag--outline {
+  border-color: var(--sc-accent);
+  box-shadow: var(--sc-sh-chip);
+}
+
+/* 悬停：只提亮底色 + 左侧中性竖条，不位移。
+   位移在密集表格里几乎看不出来，还会让整行文字跟着抖。 */
+.sc-table--interactive .sc-table__row { cursor: pointer; }
+
+@media (hover: hover) {
+  .sc-table--interactive .sc-table__row:hover {
+    background: var(--sc-row-hover);
+    box-shadow: var(--sc-sh-row);
+  }
+
+  .sc-table--interactive .sc-table__row:hover::after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2px;
+    height: 18px;
+    border-radius: 2px;
+    background: var(--sc-ink-2);
+  }
+}
+
+/* 键盘同款高亮，否则键盘用户看不到自己在哪一行 */
+.sc-table--interactive .sc-table__row:focus-visible {
+  outline: 2px solid var(--sc-accent);
+  outline-offset: 2px;
+  background: var(--sc-row-hover);
+}
+
+.sc-table--interactive .sc-table__row:focus-visible::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2px;
+  height: 18px;
+  border-radius: 2px;
+  background: var(--sc-ink-2);
+}
+
+/* 选中行优先：hover 不覆盖凹陷材质 */
+.sc-table--interactive .sc-table__row[aria-selected="true"]:hover {
+  background: var(--sc-g-in);
+}
+
+/* ---- List ---- */
+/* 行级浮雕：与表格同一套"上下对称、不跟光源方向"的行影，
+   但行高不锁死 —— 列表项允许两行文字，靠内边距撑开。 */
+.sc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sc-list__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 52px;
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: left;
+  text-decoration: none;
+  color: var(--sc-ink);
+  background: var(--sc-g-out);
+  border: 0;
+  border-radius: calc(var(--sc-radius) * .6);
+  box-shadow: var(--sc-sh-row);
+}
+
+.sc-list--interactive .sc-list__item,
+a.sc-list__item,
+button.sc-list__item {
+  cursor: pointer;
+  transition: box-shadow var(--sc-transition), background var(--sc-transition);
+}
+
+/* 按下切凹陷：与表格选中行同一材质，不新增第四种按压表达 */
+.sc-list--interactive .sc-list__item:active,
+a.sc-list__item:active,
+button.sc-list__item:active {
+  background: var(--sc-g-in);
+  box-shadow: var(--sc-sh-row-in);
+}
+
+.sc-list--interactive .sc-list__item:focus-visible,
+a.sc-list__item:focus-visible,
+button.sc-list__item:focus-visible {
+  outline: 2px solid var(--sc-accent);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .sc-list--interactive .sc-list__item:hover,
+  a.sc-list__item:hover,
+  button.sc-list__item:hover { background: var(--sc-row-hover); }
+  .sc-list--interactive .sc-list__item[aria-current]:hover { background: var(--sc-g-in); }
+}
+
+/* 当前项：压入 + 左侧语义竖条，与表格选中行同构 */
+.sc-list__item[aria-current="true"],
+.sc-list__item[aria-current="page"] {
+  background: var(--sc-g-in);
+  box-shadow: var(--sc-sh-row-in);
+}
+
+.sc-list__item[aria-current="true"]::before,
+.sc-list__item[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 18px;
+  border-radius: 2px;
+  background: var(--sc-accent);
+}
+
+.sc-list__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  font-size: 16px;
+  color: var(--sc-ink-2);
+  border-radius: calc(var(--sc-radius) * .5);
+  background: var(--sc-g-out);
+  box-shadow: var(--sc-sh-sm);
+}
+
+.sc-list__main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sc-list__title {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--sc-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 两行封顶：描述是可变长文案，不封顶会把行撑成不同高度 */
+.sc-list__desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--sc-ink-2);
+  overflow: hidden;
+}
+
+.sc-list__meta {
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--sc-ink-2);
+  white-space: nowrap;
+}
+
+.sc-list__trailing {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  color: var(--sc-ink-2);
+}
+
+/* 行内控件低一级：把行内按钮的常规阴影压到 -sm，避免小按钮比整行还重 */
+.sc-list__item .sc-button--sm { box-shadow: var(--sc-sh-sm); }
+
+/* ---- App Bar ---- */
+/* 通栏高度 56 不进 lg/md/sm 三档：它是容器而不是控件，
+   尺寸档管的是可点元素的点击面积。 */
+.sc-appbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  height: 56px;
+  padding: 0 16px;
+  color: var(--sc-ink);
+  background: var(--sc-g-out);
+  box-shadow: var(--sc-sh-bar);
+}
+
+.sc-appbar--raised { box-shadow: var(--sc-sh-bar-raised); }
+
+.sc-appbar--sticky {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.sc-appbar__lead,
+.sc-appbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.sc-appbar__actions { margin-left: auto; }
+
+/* 标题区：单行标题 + 可选副标题，两行是两块独立元素，
+   所以截断只作用在标题这一行上，副标题不会被裁掉。 */
+.sc-appbar__heading {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sc-appbar__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: .01em;
+  /* 标题是可变长文案：单行截断，完整文本交给 title 属性 */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sc-appbar__sub {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--sc-ink-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 通栏里的方形图标按钮：36×36，落在 md 档，用常规阴影 */
+.sc-appbar__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  padding: 0;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--sc-ink);
+  background: var(--sc-g-out);
+  border: 0;
+  border-radius: calc(var(--sc-radius) * .7);
+  box-shadow: var(--sc-sh-rest);
+  cursor: pointer;
+  transition: box-shadow var(--sc-transition), background var(--sc-transition);
+}
+
+.sc-appbar__icon:active { background: var(--sc-g-in); box-shadow: var(--sc-sh-in); }
+.sc-appbar__icon:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 2px; }
+
+/* ---- Bottom Nav ---- */
+/* 默认在文档流里；--fixed 才脱离视口底部。组件不替宿主决定布局。 */
+.sc-bnav {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  height: 56px;
+  padding: 0 4px;
+  color: var(--sc-ink);
+  background: var(--sc-g-out);
+  box-shadow: var(--sc-sh-bar);
+}
+
+.sc-bnav--fixed {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  height: calc(56px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.sc-bnav__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  padding: 4px 2px;
+  font: inherit;
+  font-size: 11.5px;
+  line-height: 1.2;
+  letter-spacing: .02em;
+  color: var(--sc-ink-2);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: color var(--sc-transition), box-shadow var(--sc-transition), background var(--sc-transition);
+}
+
+/* 图标底托 28×28，< 30px 一律 -sm 尺度，避免糊影 */
+.sc-bnav__icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  font-size: 15px;
+  border-radius: calc(var(--sc-radius) * .5);
+  background: transparent;
+  box-shadow: none;
+  transition: background var(--sc-transition), box-shadow var(--sc-transition);
+}
+
+.sc-bnav__label {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 选中：底托压入通栏，文字取主色；通栏本身是抬起的，选中项不能再抬起 */
+.sc-bnav__item[aria-current="page"],
+.sc-bnav__item[aria-current="true"] {
+  color: var(--sc-accent);
+}
+
+.sc-bnav__item[aria-current="page"] .sc-bnav__icon,
+.sc-bnav__item[aria-current="true"] .sc-bnav__icon {
+  background: var(--sc-g-in);
+  box-shadow: var(--sc-sh-sm-in);
+}
+
+.sc-bnav__item:active .sc-bnav__icon {
+  background: var(--sc-g-in);
+  box-shadow: var(--sc-sh-sm-in);
+}
+
+.sc-bnav__item:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: -2px; }
+.sc-bnav__item:disabled { color: var(--sc-ink-2); opacity: .55; cursor: default; }
+
+/* 通栏里的小徽标跟着图标走 */
+.sc-bnav__icon .sc-badge { top: -4px; right: -6px; }
+
+/* ---- Toast ---- */
+/* 区域是定位容器，不参与视觉；toast 本体才是浮雕件。 */
+.sc-toast-region {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(360px, calc(100vw - 32px));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.sc-toast-region--top {
+  top: 24px;
+  bottom: auto;
+}
+
+/* 底栏在场时把 toast 抬到底栏之上，避免盖住导航 */
+.sc-toast-region--above-bnav { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+
+.sc-toast {
+  /* 组件级可调量，不进物理量层：只控制停留时长，不影响材质 */
+  --sc-toast-hold: 5000ms;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 14px;
+  padding-block: 11px calc(11px + var(--sc-nudge));
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--sc-ink);
+  background: var(--sc-g-out);
+  border-radius: var(--sc-radius);
+  box-shadow: var(--sc-sh-layer2);
+  pointer-events: auto;
+  animation: sc-toast-in 260ms ease-out both;
+}
+
+/* 自动消失：入场 260ms，停留 --sc-toast-hold（默认 5s），退出 240ms。
+   全程 CSS 动画，不引 JS 也能自动收；悬停或聚焦时暂停，读完再走。 */
+.sc-toast--auto {
+  animation:
+    sc-toast-in 260ms ease-out both,
+    sc-toast-out 240ms ease-in var(--sc-toast-hold, 5000ms) forwards;
+}
+
+/* 悬停或聚焦时暂停整条时间线：读完再走，不靠 JS 计时 */
+.sc-toast--auto:hover,
+.sc-toast--auto:focus-within { animation-play-state: paused; }
+
+/* 手动关闭：只留退场动画 */
+.sc-toast--leaving { animation: sc-toast-out 180ms ease-in both; }
+
+.sc-toast__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  margin-top: 1px;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--sc-accent);
+}
+
+/* 语义只改图标颜色，不改材质：toast 的底色永远是底板，
+   语义色一旦铺到整块面上，就变成"彩色浮起"，与按钮的按压规则冲突。 */
+.sc-toast--success .sc-toast__icon { color: var(--sc-success); }
+.sc-toast--warning .sc-toast__icon { color: var(--sc-warning); }
+.sc-toast--danger  .sc-toast__icon { color: var(--sc-danger); }
+
+.sc-toast__body { flex: 1 1 auto; min-width: 0; }
+
+.sc-toast__title {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.sc-toast__text {
+  display: block;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--sc-ink-2);
+}
+
+.sc-toast__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  padding: 0;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--sc-ink-2);
+  background: transparent;
+  border: 0;
+  border-radius: calc(var(--sc-radius) * .4);
+  cursor: pointer;
+}
+
+.sc-toast__close:active { background: var(--sc-g-in); box-shadow: var(--sc-sh-sm-in); }
+.sc-toast__close:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 2px; }
+
+@keyframes sc-toast-in {
+  from { opacity: 0; transform: translateY(8px) scale(.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes sc-toast-out {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(4px); }
+}
+
+/* ==========================================================================
+   7. 密度
+   ========================================================================== */
+
+.sc-compact .sc-button { padding: 0 12px; }
+.sc-compact .sc-input,
+.sc-compact .sc-select__trigger { padding-left: 10px; padding-right: 10px; }
+.sc-compact .sc-card { padding: 14px; }
+.sc-compact .sc-tabs__panel { padding: 12px; }
+.sc-compact .sc-table__row { height: 44px; }
+.sc-compact .sc-list { gap: 6px; }
+.sc-compact .sc-list__item { min-height: 44px; padding: 6px 12px; }
+.sc-compact .sc-appbar { padding: 0 12px; }
+.sc-compact .sc-toast { padding: 8px 12px; padding-block: 8px calc(8px + var(--sc-nudge)); }
+
+/* ==========================================================================
+   8. 降低动效
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-button,
+  .sc-input,
+  .sc-select__trigger,
+  .sc-select__caret,
+  .sc-check__box,
+  .sc-check__box::after,
+  .sc-radio__dot::after,
+  .sc-switch__thumb,
+  .sc-segmented__item,
+  .sc-tabs__tab,
+  .sc-card--link,
+  .sc-table__row,
+  .sc-tip,
+  .sc-progress__fill,
+  .sc-list__item,
+  .sc-appbar__icon,
+  .sc-bnav__item,
+  .sc-bnav__icon,
+  .sc-toast {
+    transition-duration: .01ms !important;
+  }
+  .sc-button:hover,
+  .sc-table__row:hover,
+  .sc-card--link:hover { transform: none; }
+  .sc-progress--indeterminate .sc-progress__fill { animation: none; width: 100%; }
+  .sc-button__spinner { animation-duration: 1.6s; }
+
+  /* Toast 保留淡入淡出与退场时机，只去掉位移与缩放。
+     退场动画沿用同名 sc-toast-out，行为层的 animationend 回收才不会失效。 */
+  .sc-toast { animation: sc-toast-fade-in 200ms linear both; }
+  .sc-toast--auto {
+    animation:
+      sc-toast-fade-in 200ms linear both,
+      sc-toast-out 200ms linear var(--sc-toast-hold, 5000ms) forwards;
+  }
+  .sc-toast--leaving { animation: sc-toast-out 160ms linear both; }
+
+  @keyframes sc-toast-fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes sc-toast-out {
+    from { opacity: 1; transform: none; }
+    to   { opacity: 0; transform: none; }
+  }
+}

@@ -68,6 +68,8 @@
     "settings.language": "Language",
     "settings.theme.Light": "Light",
     "settings.theme.Dark": "Dark",
+    "settings.theme.Smartis": "smartis",
+    "settings.theme.SoftClay": "SoftClay",
     "settings.syncEnabled": "Enable LAN sync (other devices can pull this history)",
     "settings.port": "Port",
     "settings.syncServer": "Server",

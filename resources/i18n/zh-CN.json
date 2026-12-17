@@ -69,6 +69,8 @@
     "settings.language": "语言",
     "settings.theme.Light": "浅色",
     "settings.theme.Dark": "深色",
+    "settings.theme.Smartis": "smartis",
+    "settings.theme.SoftClay": "SoftClay",
     "settings.syncEnabled": "启用局域网同步（其他设备可从本机拉取历史）",
     "settings.port": "端口",
     "settings.syncServer": "服务端",

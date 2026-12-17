@@ -1,5 +1,5 @@
 import { defineStore } from "pinia";
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 
 import { ipc } from "../ipc/commands";
@@ -56,12 +56,17 @@ function palette(entries: Record<string, string>): {
   const windowBg = color("MainWindowBG") ?? oddRows;
   const accent = color("ListBoxSelectedBG") ?? [47, 111, 237];
   const accentText = color("ListBoxSelectedText") ?? [255, 255, 255];
+  // 带 `ThemeStyle` 的主题（如 smartis）用 `Border` 精确指定描边色；旧主题
+  // 没有这个键，继续按文字色推导，观感保持不变。
+  const explicitBorder = (entries.ThemeStyle ?? "").trim() ? color("Border") : null;
 
   const vars: Record<string, string> = {
     "--color-bg": css(windowBg),
     "--color-surface": css(oddRows),
     "--color-surface-alt": css(evenRows),
-    "--color-border": `color-mix(in srgb, ${css(text)} 18%, ${css(oddRows)})`,
+    "--color-border": explicitBorder
+      ? css(explicitBorder)
+      : `color-mix(in srgb, ${css(text)} 18%, ${css(oddRows)})`,
     "--color-text": css(text),
     "--color-text-muted": `color-mix(in srgb, ${css(text)} 60%, ${css(oddRows)})`,
     "--color-accent": css(accent),
@@ -80,6 +85,10 @@ function palette(entries: Record<string, string>): {
 export const useThemeStore = defineStore("theme", () => {
   const available = ref<ThemeInfo[]>([...FALLBACK_THEMES]);
   const current = ref(DEFAULT_THEME);
+  /** 主题文件声明的外观族（`ThemeStyle`），空串表示沿用通用外观。 */
+  const style = ref("");
+  /** 只有 SoftClay 需要渲染官方 `sc-*` 组件，其余主题保持原有 DOM。 */
+  const clay = computed(() => style.value === "softclay");
   const error = ref<string | null>(null);
 
   async function refreshAvailable(): Promise<void> {
@@ -100,6 +109,15 @@ export const useThemeStore = defineStore("theme", () => {
     for (const [property, value] of Object.entries(vars)) {
       root.style.setProperty(property, value);
     }
+    // 主题可以用 `ThemeStyle` 声明外观族（smartis / softclay），前端据此挂上
+    // `data-theme-style`，由对应的样式文件接管组件级外观。
+    const themeStyle = (theme.entries.ThemeStyle ?? "").trim().toLowerCase();
+    if (themeStyle) {
+      root.dataset.themeStyle = themeStyle;
+    } else {
+      delete root.dataset.themeStyle;
+    }
+    style.value = themeStyle;
     root.style.colorScheme = dark ? "dark" : "light";
     // 原生标题栏默认跟随系统深色模式；主题里的 WindowTheme 决定这里用浅色还是深色。
     try {
@@ -137,5 +155,5 @@ export const useThemeStore = defineStore("theme", () => {
     await syncFromSettings();
   }
 
-  return { available, current, error, init, apply, syncFromSettings, refreshAvailable };
+  return { available, current, style, clay, error, init, apply, syncFromSettings, refreshAvailable };
 });

@@ -6,6 +6,9 @@ import { initI18n } from "./i18n";
 import { ipc } from "./ipc/commands";
 import { useThemeStore } from "./stores/theme";
 import "./styles/main.css";
+import "./styles/theme-smartis.css";
+import "./styles/softclay/softclay.css";
+import "./styles/theme-softclay.css";
 
 const pinia = createPinia();
 createApp(App).use(pinia).mount("#app");
