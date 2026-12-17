@@ -45,15 +45,15 @@ jobs:
         with:
           workspaces: '. -> target'
 
+      - uses: pnpm/action-setup@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: npm
-          cache-dependency-path: web/package-lock.json
+          cache: pnpm
 
       - name: Install web dependencies
-        working-directory: web
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Build bundles and create draft release
         uses: tauri-apps/tauri-action@v0

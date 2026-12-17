@@ -6,12 +6,12 @@
   "mainBinaryName": "RDitto",
   "build": {
     "beforeDevCommand": {
-      "script": "npm run dev",
+      "script": "pnpm run dev",
       "cwd": "../web"
     },
     "devUrl": "http://localhost:5183",
     "beforeBuildCommand": {
-      "script": "npm run build",
+      "script": "pnpm run build",
       "cwd": "../web"
     },
     "frontendDist": "../web/dist"

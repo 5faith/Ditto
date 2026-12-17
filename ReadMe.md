@@ -66,8 +66,7 @@ Existing data is migrated once on first start: when `RDitto.db` is missing and a
 ### First-time setup
 
 ```bash
-pnpm install            # Tauri CLI at the repository root
-npm --prefix web ci     # front-end dependencies (lockfile shared with CI)
+pnpm install             # root and web workspace dependencies, including the Tauri CLI
 ```
 
 The Tauri CLI is a dev dependency of the root `package.json`, so no `cargo install tauri-cli` is needed.
@@ -76,7 +75,7 @@ The Tauri CLI is a dev dependency of the root `package.json`, so no `cargo insta
 
 ```bash
 pnpm run tauri dev       # starts Vite on port 5183, compiles Rust and opens the window
-npm --prefix web run dev # UI only in a browser, no Rust backend (IPC calls fail)
+pnpm --dir web run dev   # UI only in a browser, no Rust backend (IPC calls fail)
 ```
 
 Changes under `web/src` hot-reload; Rust changes trigger a rebuild and restart.
@@ -90,7 +89,7 @@ cargo test --workspace                            # 42 tests
 cargo test -p rditto-core                         # core: 25 unit + 5 parity
 cargo test -p rditto-core --test parity           # storage, INI, XML and ciphertext parity only
 cargo test -p rditto-platform                     # platform layer: 12
-npm --prefix web run build                        # vue-tsc type check plus Vite build
+pnpm --dir web run build                          # vue-tsc type check plus Vite build
 ```
 
 ### Debug
@@ -143,12 +142,6 @@ $env:CC = "x86_64-w64-mingw32-gcc"
 $env:RUSTFLAGS = "-C link-arg=-LC:/Users/fidel/tools/mingw-shim"
 Remove-Item Env:RUSTUP_TOOLCHAIN -ErrorAction SilentlyContinue
 
-npm --prefix web exec -- tauri dev
-```
-
-or, with pnpm as the root package manager:
-
-```bash
 pnpm run tauri dev
 ```
 
