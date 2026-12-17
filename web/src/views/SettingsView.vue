@@ -631,11 +631,14 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
 .tabs {
   display: flex;
   flex: 1;
+  min-width: 0;
   gap: 2px;
   padding: 6px;
 }
 
 .tabs button {
+  flex: 1 1 0;
+  min-width: 0;
   background: transparent;
   border-color: transparent;
 }
