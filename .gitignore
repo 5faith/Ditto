@@ -1,33 +1,10 @@
-# Build directories
-/build/
-/build-*/
-/cmake-build-*/
-/dist/
-/stage/
-/out/
-/target/
-/compile_commands.json
-
 # Rust / Node
-**/node_modules/
-/web/dist/
+/target/
 /src-tauri/target/
 /src-tauri/gen/schemas/
-
-# Compiled artifacts
-*.o
-*.obj
-*.a
-*.lib
-*.so
-*.dylib
-*.dll
-*.exe
-*.out
-*.app
-*.pdb
-*.ilk
-*.log
+**/node_modules/
+/web/dist/
+/dist/
 
 # Editor / IDE
 .vs/

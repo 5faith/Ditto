@@ -6,299 +6,63 @@ on:
       - 'v[0-9]+.[0-9]+.[0-9]+'
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: release-${{ github.ref_name }}
   cancel-in-progress: false
 
-permissions:
-  contents: write
-
 env:
-  QT_VERSION: '6.7.2'
+  CARGO_TERM_COLOR: always
 
 jobs:
-  build-linux:
-    name: Linux x64
-    runs-on: ubuntu-22.04
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Compute version
-        run: echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
-
-      - name: Install dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y \
-            libx11-dev libxfixes-dev libxtst-dev \
-            libgl1-mesa-dev libxkbcommon-dev libxkbcommon-x11-0 \
-            libxcb-xinerama0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 \
-            libxcb-keysyms1 libxcb-render-util0 libxcb-shape0 \
-            xvfb xclip xdotool rpm
-
-      - name: Install Qt 6
-        uses: jurplel/install-qt-action@v4
-        with:
-          version: ${{ env.QT_VERSION }}
-          cache: true
-
-      - name: Configure
-        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DDITTO_BUILD_UI=ON -DDITTO_BUILD_TESTS=ON
-
-      - name: Build
-        run: cmake --build build --parallel 4
-
-      - name: Test
-        env:
-          DITTO_PLATFORM: headless
-        run: ctest --test-dir build --output-on-failure
-
-      - name: X11 integration smoke test
-        run: bash tests/x11_smoke.sh "$PWD/build/app/ditto" "$PWD/resources" "$RUNNER_TEMP/ditto-x11"
-
-      - name: Install staging layout
-        run: cmake --install build --prefix stage
-
-      - name: Build DEB and RPM packages
-        run: |
-          QT6_CMAKE_DIR="$(grep '^Qt6_DIR:PATH=' build/CMakeCache.txt | cut -d= -f2)"
-          QT_PREFIX="$(dirname "$(dirname "$(dirname "$QT6_CMAKE_DIR")")")"
-          QT_LIB_DIR="$QT_PREFIX/lib"
-          QT_PLUGIN_DIR="$QT_PREFIX/plugins"
-          PORTABLE_ROOT="$PWD/build-portable"
-          bash packaging/linux/make-portable.sh \
-            "$PWD/stage" "$VERSION" "$PORTABLE_ROOT" "$QT_LIB_DIR" "$QT_PLUGIN_DIR"
-          PORTABLE_DIR="$PORTABLE_ROOT/RDitto-${VERSION}-linux-x64"
-          bash packaging/linux/make-deb.sh "$PORTABLE_DIR" "$VERSION" "$PWD/dist"
-          bash packaging/linux/make-rpm.sh "$PORTABLE_DIR" "$VERSION" "$PWD/dist"
-
-      - name: Build AppImage
-        run: |
-          curl -fsSL -o /tmp/linuxdeploy-x86_64.AppImage \
-            https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage
-          curl -fsSL -o /tmp/linuxdeploy-plugin-qt-x86_64.AppImage \
-            https://github.com/linuxdeploy/linuxdeploy-plugin-qt/releases/download/continuous/linuxdeploy-plugin-qt-x86_64.AppImage
-          chmod +x /tmp/linuxdeploy-x86_64.AppImage /tmp/linuxdeploy-plugin-qt-x86_64.AppImage
-          LINUXDEPLOY=/tmp/linuxdeploy-x86_64.AppImage \
-            bash packaging/linux/make-appimage.sh "$PWD/stage" "$VERSION" "$PWD/dist"
-
-      - name: Upload Linux artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: linux-x64
-          path: dist/*
-
-  build-macos:
-    name: macOS ${{ matrix.arch }}
-    runs-on: macos-latest
+  release:
+    name: Bundle (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: write
     strategy:
       fail-fast: false
       matrix:
-        arch: [arm64, x86_64]
-    env:
-      MACOS_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
-      MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
-      MACOS_SIGN_IDENTITY: ${{ secrets.MACOS_SIGN_IDENTITY }}
-      MACOS_NOTARY_APPLE_ID: ${{ secrets.MACOS_NOTARY_APPLE_ID }}
-      MACOS_NOTARY_TEAM_ID: ${{ secrets.MACOS_NOTARY_TEAM_ID }}
-      MACOS_NOTARY_PASSWORD: ${{ secrets.MACOS_NOTARY_PASSWORD }}
+        include:
+          - os: ubuntu-22.04
+            name: linux-x64
+          - os: macos-latest
+            name: macos
+          - os: windows-latest
+            name: windows-x64
     steps:
       - uses: actions/checkout@v4
 
-      - name: Compute version
-        run: echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+      - name: Install Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev libgtk-3-dev \
+            libayatana-appindicator3-dev librsvg2-dev patchelf
 
-      - name: Install Qt 6
-        uses: jurplel/install-qt-action@v4
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
         with:
-          version: ${{ env.QT_VERSION }}
-          cache: true
+          workspaces: '. -> target'
 
-      - name: Configure
-        run: >-
-          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-          -DDITTO_BUILD_UI=ON -DDITTO_BUILD_TESTS=ON
-          -DCMAKE_OSX_ARCHITECTURES=${{ matrix.arch }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
 
-      - name: Build
-        run: cmake --build build --parallel 4
+      - name: Install web dependencies
+        working-directory: web
+        run: npm ci
 
-      - name: Test
+      - name: Build bundles and create draft release
+        uses: tauri-apps/tauri-action@v0
         env:
-          DITTO_PLATFORM: headless
-        run: ctest --test-dir build --output-on-failure
-
-      - name: Install staging layout
-        run: cmake --install build --prefix stage
-
-      - name: Deploy Qt frameworks into app bundle
-        run: macdeployqt "$PWD/stage/RDitto.app" -always-overwrite
-
-      - name: Package macOS app
-        run: bash packaging/macos/sign-and-package.sh "$PWD/stage" "$VERSION" "${{ matrix.arch }}" "$PWD/dist"
-
-      - name: Upload macOS artifacts
-        uses: actions/upload-artifact@v4
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          name: macos-${{ matrix.arch }}
-          path: dist/*
-
-  build-windows:
-    name: Windows x64
-    runs-on: windows-latest
-    env:
-      SIGNPATH_API_TOKEN: ${{ secrets.SIGNPATH_API_TOKEN }}
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Compute version
-        shell: bash
-        run: echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
-
-      - name: Install Qt 6
-        uses: jurplel/install-qt-action@v4
-        with:
-          version: ${{ env.QT_VERSION }}
-          cache: true
-
-      - name: Configure
-        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DDITTO_BUILD_UI=ON -DDITTO_BUILD_TESTS=ON
-
-      - name: Build
-        run: cmake --build build --config Release --parallel 4
-
-      - name: Test
-        env:
-          DITTO_PLATFORM: headless
-        run: ctest --test-dir build -C Release --output-on-failure
-
-      - name: Install staging layout
-        run: cmake --install build --config Release --prefix stage
-
-      - name: Upload unsigned executable
-        id: upload-unsigned-exe
-        uses: actions/upload-artifact@v4
-        with:
-          name: unsigned-windows-exe
-          retention-days: 1
-          path: stage\RDitto.exe
-
-      - name: Sign executable with SignPath
-        id: sign-exe
-        if: env.SIGNPATH_API_TOKEN != ''
-        uses: signpath/github-action-submit-signing-request@v1.1
-        with:
-          api-token: '${{ secrets.SIGNPATH_API_TOKEN }}'
-          organization-id: 'fcf33ea4-4343-46b3-be50-f8fe64e1a900'
-          project-slug: 'Ditto'
-          artifact-configuration-slug: 'exe'
-          signing-policy-slug: 'release-signing'
-          github-artifact-id: '${{ steps.upload-unsigned-exe.outputs.artifact-id }}'
-          wait-for-completion: true
-          output-artifact-directory: 'stage'
-
-      - name: Create portable ZIP
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Force -Path dist | Out-Null
-          Compress-Archive -Path "stage\*" -DestinationPath "dist\RDitto-v$env:VERSION-windows-x64-portable.zip"
-
-      - name: Build installer
-        shell: pwsh
-        run: |
-          choco install innosetup --no-progress -y
-          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
-          if (Test-Path $iscc) {
-            & $iscc "/DMyAppVersion=$env:VERSION" "packaging\windows\ditto.iss"
-          } else {
-            Write-Warning "ISCC.exe not found; skipping installer"
-          }
-
-      - name: Upload unsigned installer
-        if: env.SIGNPATH_API_TOKEN != ''
-        id: upload-unsigned-installer
-        uses: actions/upload-artifact@v4
-        with:
-          name: unsigned-windows-installer
-          retention-days: 1
-          path: dist/RDitto_${{ env.VERSION }}_x64-setup.exe
-
-      - name: Sign installer with SignPath
-        if: env.SIGNPATH_API_TOKEN != ''
-        uses: signpath/github-action-submit-signing-request@v1.1
-        with:
-          api-token: '${{ secrets.SIGNPATH_API_TOKEN }}'
-          organization-id: 'fcf33ea4-4343-46b3-be50-f8fe64e1a900'
-          project-slug: 'Ditto'
-          artifact-configuration-slug: 'Installer'
-          signing-policy-slug: 'release-signing'
-          github-artifact-id: '${{ steps.upload-unsigned-installer.outputs.artifact-id }}'
-          wait-for-completion: true
-          output-artifact-directory: 'dist'
-
-      - name: Install WiX Toolset
-        shell: pwsh
-        run: choco install wixtoolset --no-progress -y
-
-      - name: Build MSI installer
-        shell: pwsh
-        run: |
-          $wixCandidates = @(
-            "${env:ProgramFiles(x86)}\WiX Toolset v3.14\bin",
-            "${env:ProgramFiles(x86)}\WiX Toolset v3.11\bin"
-          )
-          $wixBin = $wixCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
-          if (-not $wixBin) {
-            $wixBin = (Get-ChildItem "${env:ProgramFiles(x86)}" -Filter "WiX Toolset*" -Directory |
-                       Select-Object -First 1).FullName + "\bin"
-          }
-          $env:PATH = "$wixBin;$env:PATH"
-          New-Item -ItemType Directory -Force -Path build-msi, dist | Out-Null
-          $stage = "$PWD\stage"
-          Push-Location build-msi
-          try {
-            heat dir "$stage\share\ditto" -cg DittoResources -dr DittoShareSubDir `
-              -gg -sfrag -srd -var var.ResourcesDir -out resources.wxs
-            candle -arch x64 -dVersion="$env:VERSION" -dStageDir="$stage" -dResourcesDir="$stage\share\ditto" `
-              ..\packaging\windows\ditto.wxs resources.wxs
-            light -sval -cultures:en-us `
-              -out "..\dist\RDitto_$($env:VERSION)_x64_en-US.msi" `
-              ditto.wixobj resources.wixobj
-          } finally {
-            Pop-Location
-          }
-
-      - name: Upload Windows artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: windows-x64
-          path: dist/*
-
-  release:
-    name: Draft GitHub Release
-    needs: [build-linux, build-macos, build-windows]
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Download artifacts
-        uses: actions/download-artifact@v4
-        with:
-          path: artifacts
-
-      - name: Collect and checksum
-        run: |
-          mkdir -p dist
-          find artifacts -type f -exec cp {} dist/ \;
-          cd dist
-          ls -la
-          find . -maxdepth 1 -type f ! -name SHA256SUMS.txt -printf '%f\n' \
-            | sort | xargs sha256sum > SHA256SUMS.txt
-
-      - name: Create draft release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ github.ref_name }}
-          name: RDitto ${{ github.ref_name }}
-          draft: true
-          generate_release_notes: true
-          files: dist/*
+          projectPath: src-tauri
+          tagName: ${{ github.ref_name }}
+          releaseName: 'RDitto ${{ github.ref_name }}'
+          releaseBody: 'Download the installer for your platform below. Existing Ditto databases and settings are picked up in place.'
+          releaseDraft: true
+          prerelease: false
