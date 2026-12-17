@@ -209,6 +209,8 @@ pub fn capabilities() -> Vec<CapabilityDto> {
 #[serde(rename_all = "camelCase")]
 pub struct StartupStatusDto {
     pub db_path: String,
+    /// 数据目录（数据库、配置、WebView2 数据都在这里）。
+    pub data_dir: String,
     pub warning: Option<String>,
 }
 
@@ -221,6 +223,7 @@ pub fn startup_status(state: State<'_, AppState>) -> StartupStatusDto {
         .and_then(|warning| warning.clone());
     StartupStatusDto {
         db_path: state.db_path.display().to_string(),
+        data_dir: state.data_dir.display().to_string(),
         warning,
     }
 }
@@ -248,6 +251,10 @@ pub fn set_setting(
     if section.trim().is_empty() || key.trim().is_empty() {
         return Err(IpcError::new("invalid-argument", "配置节与键不能为空"));
     }
+    if section.eq_ignore_ascii_case("General") && key.eq_ignore_ascii_case("DataDir") {
+        // 先把现有数据库复制过去，避免切换目录后看起来"丢历史"。
+        crate::prepare_data_dir(&app, &value)?;
+    }
     {
         let mut config = lock_config(&state)?;
         config.set_string(section.trim(), key.trim(), &value);
@@ -262,7 +269,66 @@ pub fn set_setting(
     if section.eq_ignore_ascii_case("Appearance") && key.eq_ignore_ascii_case("Language") {
         crate::retranslate_tray(&app);
     }
+    if section.eq_ignore_ascii_case("Sync") && key.eq_ignore_ascii_case("Enabled") {
+        // 勾选后立即开始监听，取消则停止；端口被占用等错误通过 `sync_status` 回显。
+        let enabled = value == "1" || value.eq_ignore_ascii_case("true");
+        let _ = if enabled {
+            crate::sync::start(&app)
+        } else {
+            crate::sync::stop(&app)
+        };
+    }
+    if section.eq_ignore_ascii_case("Sync") && key.eq_ignore_ascii_case("Port") {
+        // 端口变化时按当前开关重建服务端（未启用时 stop 是空操作）。
+        let enabled = lock_config(&state)?.get_bool("Sync", "Enabled", false);
+        let _ = if enabled {
+            crate::sync::start(&app)
+        } else {
+            crate::sync::stop(&app)
+        };
+    }
+    if section.eq_ignore_ascii_case("Sync")
+        && (key.eq_ignore_ascii_case("AutoEnabled")
+            || key.eq_ignore_ascii_case("Peer")
+            || key.eq_ignore_ascii_case("Interval"))
+    {
+        crate::sync::restart_auto(&app);
+    }
     Ok(())
+}
+
+/// Current state of the LAN sync server and the addresses to connect to.
+#[tauri::command]
+pub fn sync_status(app: AppHandle) -> crate::sync::SyncStatusDto {
+    crate::sync::status(&app)
+}
+
+#[tauri::command]
+pub fn start_sync_server(app: AppHandle) -> IpcResult<crate::sync::SyncStatusDto> {
+    crate::sync::start(&app)
+}
+
+#[tauri::command]
+pub fn stop_sync_server(app: AppHandle) -> IpcResult<crate::sync::SyncStatusDto> {
+    crate::sync::stop(&app)
+}
+
+/// Pulls the whole history from another RDitto instance.
+#[tauri::command]
+pub fn sync_now(app: AppHandle, address: String) -> IpcResult<crate::sync::SyncResultDto> {
+    if address.trim().is_empty() {
+        return Err(IpcError::new(
+            "invalid-argument",
+            "请输入其他设备的 IP:端口",
+        ));
+    }
+    crate::sync::pull(&app, &address)
+}
+
+/// 打开系统文件夹选择器选择数据目录；取消时返回 `None`。
+#[tauri::command]
+pub fn pick_data_dir() -> IpcResult<Option<String>> {
+    Ok(crate::pick_data_folder())
 }
 
 /// Captures the current clipboard content right now (tray menu / manual refresh).
@@ -455,6 +521,17 @@ pub fn list_themes() -> Vec<ThemeInfoDto> {
             label: (*label).to_string(),
         })
         .collect()
+}
+
+/// Resolves an `Appearance/Theme` value into its canonical name and parsed
+/// entries. Unknown names fall back to the first built-in theme so start-up
+/// never fails on a stale INI value.
+pub(crate) fn resolve_theme(name: &str) -> (&'static str, rditto_core::Theme) {
+    let entry = THEME_FILES
+        .iter()
+        .find(|(candidate, _, _)| candidate.eq_ignore_ascii_case(name.trim()))
+        .unwrap_or(&THEME_FILES[0]);
+    (entry.0, rditto_core::Theme::from_xml(entry.2))
 }
 
 #[tauri::command]

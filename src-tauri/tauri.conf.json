@@ -18,6 +18,7 @@
   },
   "app": {
     "withGlobalTauri": false,
+    "appDirectoriesOverride": ".",
     "windows": [
       {
         "label": "main",

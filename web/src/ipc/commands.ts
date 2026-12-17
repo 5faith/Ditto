@@ -17,6 +17,8 @@ import type {
   SearchMode,
   SettingsSnapshot,
   StartupStatus,
+  SyncResult,
+  SyncStatus,
   Theme,
   ThemeInfo,
   UpdateInfo,
@@ -81,6 +83,11 @@ export const ipc = {
   loadTheme: (name: string) => call<Theme>("load_theme", { name }),
   listLanguages: () => call<LanguageInfo[]>("list_languages"),
   loadLanguage: (name: string) => call<LanguageBundle>("load_language", { name }),
+  syncStatus: () => call<SyncStatus>("sync_status"),
+  startSyncServer: () => call<SyncStatus>("start_sync_server"),
+  stopSyncServer: () => call<SyncStatus>("stop_sync_server"),
+  syncNow: (address: string) => call<SyncResult>("sync_now", { address }),
+  pickDataDir: () => call<string | null>("pick_data_dir"),
 };
 
 /** Fires whenever a clip was added, changed or removed. */

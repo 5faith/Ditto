@@ -16,8 +16,14 @@ export interface SettingsForm {
   maxCaptureMb: number;
   language: string;
   theme: string;
+  /** 数据目录；空字符串表示默认（exe 同目录）。 */
+  dataDir: string;
   syncEnabled: boolean;
   syncPort: number;
+  /** 自动（心跳）拉取：勾选后按间隔从对端增量拉取。 */
+  autoSync: boolean;
+  syncPeer: string;
+  syncInterval: number;
 }
 
 const DEFAULTS: SettingsForm = {
@@ -31,8 +37,12 @@ const DEFAULTS: SettingsForm = {
   maxCaptureMb: 0,
   language: "zh-CN",
   theme: "Light",
+  dataDir: "",
   syncEnabled: false,
   syncPort: 8848,
+  autoSync: false,
+  syncPeer: "",
+  syncInterval: 3,
 };
 
 function toInt(value: string | undefined, fallback: number): number {
@@ -78,8 +88,15 @@ export const useSettingsStore = defineStore("settings", () => {
         language: normalizeLocale(values["Appearance/Language"]),
         // 旧版本可能写入了已移除的主题名（如 Classic/System），统一回落到 Light。
         theme: values["Appearance/Theme"] === "Dark" ? "Dark" : DEFAULTS.theme,
+        dataDir: values["General/DataDir"] ?? DEFAULTS.dataDir,
         syncEnabled: toBool(values["Sync/Enabled"], DEFAULTS.syncEnabled),
         syncPort: toInt(values["Sync/Port"], DEFAULTS.syncPort),
+        autoSync: toBool(values["Sync/AutoEnabled"], DEFAULTS.autoSync),
+        syncPeer: values["Sync/Peer"] ?? DEFAULTS.syncPeer,
+        syncInterval: Math.min(
+          Math.max(toInt(values["Sync/Interval"], DEFAULTS.syncInterval), 1),
+          60,
+        ),
       };
       dirtyKeys.value = new Set();
       loaded.value = true;
@@ -97,6 +114,7 @@ export const useSettingsStore = defineStore("settings", () => {
       const writes: Array<[string, string, string]> = [
         ["General", "AutoStart", current.autoStart ? "1" : "0"],
         ["General", "MaxClips", String(current.maxClips)],
+        ["General", "DataDir", current.dataDir.trim()],
         ["General", "CopyBufferCount", String(current.copyBufferCount)],
         ["QuickPaste", "AutoPaste", current.autoPaste ? "1" : "0"],
         ["Capture", "IgnoredFormats", current.ignoredFormats],
@@ -106,6 +124,9 @@ export const useSettingsStore = defineStore("settings", () => {
         ["Appearance", "Theme", current.theme],
         ["Sync", "Enabled", current.syncEnabled ? "1" : "0"],
         ["Sync", "Port", String(current.syncPort)],
+        ["Sync", "AutoEnabled", current.autoSync ? "1" : "0"],
+        ["Sync", "Peer", current.syncPeer.trim()],
+        ["Sync", "Interval", String(current.syncInterval)],
       ];
       for (const [section, key, value] of writes) {
         await ipc.setSetting(section, key, value);

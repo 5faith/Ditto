@@ -26,7 +26,7 @@ pub use hotkey::{
     HotkeyCallback, HotkeyManager, HotkeySpec, MOD_ALT, MOD_CTRL, MOD_META, MOD_SHIFT,
 };
 pub use paste_injector::{PasteInjector, PermissionState};
-pub use paths::{migrate_legacy, AppPaths, Paths};
+pub use paths::{migrate_from_user_profile, migrate_legacy, AppPaths, Paths};
 pub use platform::{Capability, PlatformBackend};
 pub use secret_store::{JsonFileSecretStore, SecretStore};
 pub use tray::{TrayCommandHandler, TrayIcon, TrayMenuItem};

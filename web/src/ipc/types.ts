@@ -63,6 +63,8 @@ export interface SettingsSnapshot {
 
 export interface StartupStatus {
   dbPath: string;
+  /** Data directory: database, config and web view data live here (portable). */
+  dataDir: string;
   /** Non-null when the database fell back to a temporary in-memory store. */
   warning: string | null;
 }
@@ -99,6 +101,27 @@ export interface LanguageBundle {
   label: string;
   /** Flat `key -> text` map; missing keys fall back to the key itself. */
   strings: Record<string, string>;
+}
+
+export interface SyncStatus {
+  running: boolean;
+  port: number;
+  /** `host:port` values another machine can paste into its sync settings. */
+  addresses: string[];
+  /** Last server failure, e.g. the port is already taken. */
+  error: string | null;
+  /** True when the heartbeat pull loop is running. */
+  autoEnabled: boolean;
+  peer: string;
+  intervalSecs: number;
+  /** Time of the last successful pull in epoch milliseconds (0 = never). */
+  lastSync: number;
+}
+
+export interface SyncResult {
+  imported: number;
+  skipped: number;
+  total: number;
 }
 
 export function defaultFilter(): ClipFilter {

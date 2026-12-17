@@ -126,14 +126,6 @@ async function backToRoot(): Promise<void> {
         <input v-model="clips.caseSensitive" type="checkbox" @change="onQueryChanged" />
         {{ t("main.caseSensitive") }}
       </label>
-      <label class="checkbox">
-        <input
-          :checked="status.monitoring"
-          type="checkbox"
-          @change="status.setMonitoring(($event.target as HTMLInputElement).checked)"
-        />
-        {{ t("main.capture") }}
-      </label>
       <button @click="reload">{{ t("common.refresh") }}</button>
       <button class="primary" @click="showSettings = true">{{ t("common.settings") }}</button>
     </header>

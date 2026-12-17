@@ -1,10 +1,12 @@
 //! RDitto application shell: windows, tray, global hotkey, clipboard monitor and
 //! the IPC command layer.
 
+mod base64;
 mod commands;
 mod dto;
 mod i18n;
 mod state;
+mod sync;
 mod thumbnail;
 #[cfg(windows)]
 mod win32;
@@ -18,6 +20,7 @@ use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent}
 use tauri::{AppHandle, Manager, WindowEvent};
 use tauri_plugin_global_shortcut::{GlobalShortcutExt, ShortcutState};
 
+use crate::dto::{IpcError, IpcResult};
 use crate::state::AppState;
 
 pub fn run() {
@@ -41,6 +44,7 @@ pub fn run() {
                 .build(),
         )
         .manage(AppState::load())
+        .manage(sync::SyncState::default())
         .invoke_handler(tauri::generate_handler![
             commands::list_clips,
             commands::search_clips,
@@ -72,14 +76,32 @@ pub fn run() {
             commands::load_theme,
             i18n::list_languages,
             i18n::load_language,
+            commands::sync_status,
+            commands::start_sync_server,
+            commands::stop_sync_server,
+            commands::sync_now,
+            commands::pick_data_dir,
         ])
         .setup(|app| {
             setup_tray(app)?;
             start_clipboard_monitor(app.handle().clone());
             apply_quick_paste_hotkey(app.handle());
             apply_autostart(app.handle());
-            // 启动即显示历史记录窗口；没有任何对话框，关掉窗口就回到托盘。
-            show_main(app.handle());
+            sync::start_if_enabled(app.handle());
+            apply_window_theme(app.handle());
+            // 主窗口由前端在主题应用完后显示（见 web/src/main.ts）；这里只做兜底，
+            // 前端加载失败时窗口仍然能出现。
+            let handle = app.handle().clone();
+            std::thread::spawn(move || {
+                std::thread::sleep(std::time::Duration::from_millis(2500));
+                if handle
+                    .get_webview_window("main")
+                    .and_then(|window| window.is_visible().ok())
+                    == Some(false)
+                {
+                    show_main(&handle);
+                }
+            });
             Ok(())
         })
         .on_window_event(|window, event| match event {
@@ -210,6 +232,51 @@ fn start_clipboard_monitor(app: AppHandle) {
     #[cfg(not(windows))]
     {
         let _ = app;
+    }
+}
+
+/// Pushes the persisted theme onto the native windows before they are shown.
+///
+/// `tauri.conf.json` can only declare a fixed title bar theme, and the web view
+/// paints white until Vue rendered its first frame. Setting both here means the
+/// window comes up fully light or fully dark instead of half themed.
+pub(crate) fn apply_window_theme(app: &AppHandle) {
+    let name = app
+        .state::<AppState>()
+        .config
+        .lock()
+        .map(|config| config.get_string("Appearance", "Theme", "Light"))
+        .unwrap_or_else(|_| "Light".to_string());
+    let (canonical, theme) = commands::resolve_theme(&name);
+    let dark = is_dark_theme(canonical, &theme);
+    let color = if dark {
+        tauri::window::Color(0, 0, 0, 255)
+    } else {
+        tauri::window::Color(255, 255, 255, 255)
+    };
+    let native_theme = if dark {
+        tauri::Theme::Dark
+    } else {
+        tauri::Theme::Light
+    };
+
+    for label in ["main", "quickpaste"] {
+        let Some(window) = app.get_webview_window(label) else {
+            continue;
+        };
+        let _ = window.set_theme(Some(native_theme));
+        let _ = window.set_background_color(Some(color));
+    }
+}
+
+/// Mirrors `web/src/stores/theme.ts`: the theme file's `WindowTheme` wins, and
+/// themes without it fall back to their own name.
+fn is_dark_theme(name: &str, theme: &rditto_core::Theme) -> bool {
+    let declared = theme.get("WindowTheme", "").trim().to_ascii_lowercase();
+    match declared.as_str() {
+        "dark" => true,
+        "light" => false,
+        _ => name.eq_ignore_ascii_case("Dark"),
     }
 }
 
@@ -376,5 +443,69 @@ pub(crate) fn foreground_app() -> String {
     #[cfg(not(windows))]
     {
         String::new()
+    }
+}
+
+/// 打开系统文件夹选择器；`None` 表示用户取消（或当前平台不支持）。
+pub(crate) fn pick_data_folder() -> Option<String> {
+    #[cfg(windows)]
+    {
+        win32::dialog::pick_folder()
+    }
+    #[cfg(not(windows))]
+    {
+        None
+    }
+}
+
+/// 切换数据目录时把现有数据库复制到新位置；新目录已有数据库则不动。
+/// 真正切换发生在下次启动，因为当前进程的数据库已经打开。
+pub(crate) fn prepare_data_dir(app: &AppHandle, value: &str) -> IpcResult<()> {
+    let trimmed = value.trim();
+    if trimmed.is_empty() {
+        return Ok(());
+    }
+    let state = app.state::<AppState>();
+    let target_dir = std::path::PathBuf::from(trimmed);
+    if target_dir == state.data_dir {
+        return Ok(());
+    }
+    std::fs::create_dir_all(&target_dir).map_err(|error| {
+        IpcError::new(
+            "io",
+            format!("无法创建目录 {}：{error}", target_dir.display()),
+        )
+    })?;
+    if target_dir.join("RDitto.db").exists() {
+        return Ok(());
+    }
+
+    // 复制期间持有数据库锁，并先 checkpoint，保证拷出来的是完整快照。
+    let repository = state
+        .repository
+        .lock()
+        .map_err(|_| IpcError::new("state", "数据库状态已损坏，请重启 RDitto"))?;
+    let _ = repository
+        .connection()
+        .execute_batch("PRAGMA wal_checkpoint(TRUNCATE)");
+    for suffix in ["", "-wal", "-shm"] {
+        let from = std::path::PathBuf::from(format!("{}{suffix}", state.db_path.display()));
+        if from.exists() {
+            let _ = std::fs::copy(&from, target_dir.join(format!("RDitto.db{suffix}")));
+        }
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn window_theme_follows_the_theme_file() {
+        for (name, dark) in [("Light", false), ("Dark", true), ("Stale", false)] {
+            let (canonical, theme) = commands::resolve_theme(name);
+            assert_eq!(is_dark_theme(canonical, &theme), dark, "theme {name}");
+        }
     }
 }

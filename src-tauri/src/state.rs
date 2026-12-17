@@ -7,11 +7,13 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Mutex;
 
 use rditto_core::{ClipRepository, ConfigStore};
-use rditto_platform::{migrate_legacy, AppPaths, Paths};
+use rditto_platform::{migrate_from_user_profile, migrate_legacy, AppPaths, Paths};
 
 pub struct AppState {
     pub repository: Mutex<ClipRepository>,
     pub config: Mutex<ConfigStore>,
+    /// 数据目录：默认可执行文件所在目录（便携式）。
+    pub data_dir: PathBuf,
     pub db_path: PathBuf,
     pub monitoring: AtomicBool,
     /// Non-fatal problem from startup (e.g. the database fell back to memory).
@@ -20,11 +22,15 @@ pub struct AppState {
 
 impl AppState {
     pub fn load() -> Self {
-        let paths = AppPaths::platform_default();
+        // 可执行文件旁边就是数据目录（便携式）；不再写入 %APPDATA% / %LOCALAPPDATA%。
+        let paths = AppPaths::current();
         let _ = paths.ensure_dirs();
 
-        // 从旧版 Ditto 目录一次性复制历史数据，避免改名后丢记录。
-        let migration = migrate_legacy(&paths).ok().flatten();
+        // 旧版本把数据放在用户目录：先复制到便携目录，再处理更早的 Ditto 目录。
+        let migrated = migrate_from_user_profile(&paths)
+            .ok()
+            .flatten()
+            .or_else(|| migrate_legacy(&paths).ok().flatten());
 
         let settings_path = paths.settings_path();
         let config = ConfigStore::new(&settings_path);
@@ -36,9 +42,9 @@ impl AppState {
             PathBuf::from(configured.trim())
         };
 
-        let mut warning = migration.map(|legacy_db| {
+        let mut warning = migrated.map(|legacy_db| {
             format!(
-                "已从旧版目录 {} 迁移数据库与配置到 {}（旧文件保留）。",
+                "已从旧目录 {} 迁移数据库与配置到 {}（旧文件保留）。",
                 legacy_db.display(),
                 paths.data_dir.display()
             )
@@ -70,6 +76,7 @@ impl AppState {
         Self {
             repository: Mutex::new(repository),
             config: Mutex::new(config),
+            data_dir: paths.data_dir.clone(),
             db_path,
             monitoring: AtomicBool::new(true),
             startup_warning: Mutex::new(warning),

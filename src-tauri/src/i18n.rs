@@ -22,7 +22,8 @@ use crate::dto::{IpcError, IpcResult};
 include!(concat!(env!("OUT_DIR"), "/locales.rs"));
 
 /// Missing keys fall back to this pack, then to the key itself in the UI.
-const DEFAULT_LOCALE: &str = "en-US";
+/// 默认语言是中文：全新配置（以及语言文件缺失时）都落到这个包。
+const DEFAULT_LOCALE: &str = "zh-CN";
 const MAX_BASE_DEPTH: usize = 4;
 
 #[derive(Debug, Clone, Default, Deserialize)]
@@ -60,7 +61,7 @@ pub struct LanguageDto {
 }
 
 fn user_locale_dir() -> PathBuf {
-    AppPaths::platform_default().data_dir.join("Languages")
+    AppPaths::current().data_dir.join("Languages")
 }
 
 fn parse(text: &str) -> Option<LocaleFile> {

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
 
-import { applyLanguage, languages, t } from "../i18n";
+import { applyLanguage, languages, locale, t } from "../i18n";
 import { ipc } from "../ipc/commands";
-import type { UpdateInfo } from "../ipc/types";
+import type { SyncResult, SyncStatus, UpdateInfo } from "../ipc/types";
 import { useSettingsStore } from "../stores/settings";
 import { useStatusStore } from "../stores/status";
 import { useThemeStore } from "../stores/theme";
@@ -24,8 +24,50 @@ const tabs: TabId[] = ["general", "quickpaste", "capture", "appearance", "sync",
 const themes = computed(() => theme.available);
 
 onMounted(async () => {
-  await Promise.all([settings.load(), status.refresh(), theme.refreshAvailable()]);
+  await Promise.all([
+    settings.load(),
+    status.refresh(),
+    theme.refreshAvailable(),
+    refreshSync(),
+    refreshDataDir(),
+  ]);
 });
+
+/** 数据目录（默认与 RDitto.exe 同目录），可通过系统对话框改到别处。 */
+const dataDir = ref("");
+
+async function refreshDataDir(): Promise<void> {
+  try {
+    dataDir.value = (await ipc.startupStatus()).dataDir;
+  } catch {
+    // 读不到时留空，不影响其它设置。
+  }
+}
+
+async function chooseDataDir(): Promise<void> {
+  try {
+    const picked = await ipc.pickDataDir();
+    if (picked) {
+      settings.form.dataDir = picked;
+      settings.markDirty("dataDir");
+    }
+  } catch (error) {
+    settings.error = messageOf(error);
+  }
+}
+
+/** 开关按钮（开/关）代替复选框。 */
+type ToggleKey = "autoStart" | "autoPaste" | "syncEnabled" | "autoSync";
+
+function toggle(key: ToggleKey): void {
+  settings.form[key] = !settings.form[key];
+  settings.markDirty(key);
+}
+
+/** 「自动记录剪贴板」是运行时开关，立即生效，不写入 RDitto.ini。 */
+function toggleMonitoring(): void {
+  void status.setMonitoring(!status.monitoring);
+}
 
 /** Theme changes apply immediately; persisting still happens on 保存. */
 async function onThemeChanged(): Promise<void> {
@@ -40,7 +82,48 @@ async function onLanguageChanged(): Promise<void> {
 
 async function save(): Promise<void> {
   await settings.save();
-  await status.refresh();
+  await Promise.all([status.refresh(), refreshSync()]);
+}
+
+/**
+ * LAN sync: 服务端跟随 `Sync/Enabled`，心跳拉取跟随 `Sync/AutoEnabled` / `Peer` /
+ * `Interval`，都要保存后才生效，所以写盘后统一刷新状态。
+ */
+const syncStatus = ref<SyncStatus | null>(null);
+const syncRunning = ref(false);
+const syncResult = ref<SyncResult | null>(null);
+const syncError = ref<string | null>(null);
+
+const lastSyncText = computed(() => {
+  const lastSync = syncStatus.value?.lastSync ?? 0;
+  if (!lastSync) {
+    return t("settings.syncNever");
+  }
+  return t("settings.syncLast", {
+    time: new Date(lastSync).toLocaleTimeString(locale.value),
+  });
+});
+
+async function refreshSync(): Promise<void> {
+  try {
+    syncStatus.value = await ipc.syncStatus();
+  } catch {
+    // 状态查询失败不影响设置页其它内容。
+  }
+}
+
+async function runSync(): Promise<void> {
+  syncRunning.value = true;
+  syncResult.value = null;
+  syncError.value = null;
+  try {
+    syncResult.value = await ipc.syncNow(settings.form.syncPeer);
+    await Promise.all([status.refresh(), refreshSync()]);
+  } catch (error) {
+    syncError.value = messageOf(error);
+  } finally {
+    syncRunning.value = false;
+  }
 }
 
 type UpdateState = "idle" | "checking" | "latest" | "available" | "installing";
@@ -163,14 +246,39 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
         <div v-if="settings.error" class="error-banner">{{ settings.error }}</div>
 
         <section v-if="activeTab === 'general'" class="form">
-          <label class="row">
+          <div class="row">
+            <span>{{ t("settings.recordClipboard") }}</span>
+            <button
+              type="button"
+              class="switch"
+              :class="{ on: status.monitoring }"
+              role="switch"
+              :aria-checked="status.monitoring"
+              @click="toggleMonitoring"
+            >
+              <span class="track"><span class="knob" /></span>
+              <span class="switch-label">
+                {{ status.monitoring ? t("common.on") : t("common.off") }}
+              </span>
+            </button>
+          </div>
+          <p class="muted hint">{{ t("settings.recordClipboardHint") }}</p>
+          <div class="row">
             <span>{{ t("settings.autoStart") }}</span>
-            <input
-              v-model="settings.form.autoStart"
-              type="checkbox"
-              @change="settings.markDirty('autoStart')"
-            />
-          </label>
+            <button
+              type="button"
+              class="switch"
+              :class="{ on: settings.form.autoStart }"
+              role="switch"
+              :aria-checked="settings.form.autoStart"
+              @click="toggle('autoStart')"
+            >
+              <span class="track"><span class="knob" /></span>
+              <span class="switch-label">
+                {{ settings.form.autoStart ? t("common.on") : t("common.off") }}
+              </span>
+            </button>
+          </div>
           <label class="row">
             <span>{{ t("settings.maxClips") }}</span>
             <input
@@ -180,6 +288,25 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
               @input="settings.markDirty('maxClips')"
             />
           </label>
+          <div class="row">
+            <span>{{ t("settings.dataDir") }}</span>
+            <div class="path-picker">
+              <input
+                :value="settings.form.dataDir || dataDir"
+                type="text"
+                readonly
+                :title="settings.form.dataDir || dataDir"
+              />
+              <button type="button" @click="chooseDataDir">{{ t("settings.browse") }}</button>
+            </div>
+          </div>
+          <p class="muted hint">{{ t("settings.dataDirHint") }}</p>
+          <p
+            v-if="settings.form.dataDir && settings.form.dataDir !== dataDir"
+            class="muted hint"
+          >
+            {{ t("settings.dataDirRestart") }}
+          </p>
         </section>
 
         <section v-else-if="activeTab === 'quickpaste'" class="form">
@@ -205,14 +332,22 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
               @input="settings.markDirty('copyBufferCount')"
             />
           </label>
-          <label class="row">
+          <div class="row">
             <span>{{ t("settings.autoPaste") }}</span>
-            <input
-              v-model="settings.form.autoPaste"
-              type="checkbox"
-              @change="settings.markDirty('autoPaste')"
-            />
-          </label>
+            <button
+              type="button"
+              class="switch"
+              :class="{ on: settings.form.autoPaste }"
+              role="switch"
+              :aria-checked="settings.form.autoPaste"
+              @click="toggle('autoPaste')"
+            >
+              <span class="track"><span class="knob" /></span>
+              <span class="switch-label">
+                {{ settings.form.autoPaste ? t("common.on") : t("common.off") }}
+              </span>
+            </button>
+          </div>
           <p class="muted hint">
             {{ t("settings.hotkeyHint") }}
             {{
@@ -271,14 +406,22 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
         </section>
 
         <section v-else-if="activeTab === 'sync'" class="form">
-          <label class="row">
+          <div class="row">
             <span>{{ t("settings.syncEnabled") }}</span>
-            <input
-              v-model="settings.form.syncEnabled"
-              type="checkbox"
-              @change="settings.markDirty('syncEnabled')"
-            />
-          </label>
+            <button
+              type="button"
+              class="switch"
+              :class="{ on: settings.form.syncEnabled }"
+              role="switch"
+              :aria-checked="settings.form.syncEnabled"
+              @click="toggle('syncEnabled')"
+            >
+              <span class="track"><span class="knob" /></span>
+              <span class="switch-label">
+                {{ settings.form.syncEnabled ? t("common.on") : t("common.off") }}
+              </span>
+            </button>
+          </div>
           <label class="row">
             <span>{{ t("settings.port") }}</span>
             <input
@@ -289,6 +432,73 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
               @input="settings.markDirty('syncPort')"
             />
           </label>
+
+          <h3>{{ t("settings.syncServer") }}</h3>
+          <p class="muted hint">
+            {{
+              syncStatus?.running
+                ? t("settings.syncRunning", { port: syncStatus.port })
+                : t("settings.syncStopped")
+            }}
+          </p>
+          <p v-if="syncStatus?.running" class="muted hint">
+            {{ t("settings.syncAddressHint", { address: syncStatus.addresses.join(" / ") }) }}
+          </p>
+          <p v-if="syncStatus?.error" class="hint bad">{{ syncStatus.error }}</p>
+
+          <h3>{{ t("settings.syncClient") }}</h3>
+          <div class="row">
+            <span>{{ t("settings.syncAuto") }}</span>
+            <button
+              type="button"
+              class="switch"
+              :class="{ on: settings.form.autoSync }"
+              role="switch"
+              :aria-checked="settings.form.autoSync"
+              @click="toggle('autoSync')"
+            >
+              <span class="track"><span class="knob" /></span>
+              <span class="switch-label">
+                {{ settings.form.autoSync ? t("common.on") : t("common.off") }}
+              </span>
+            </button>
+          </div>
+          <label class="row">
+            <span>{{ t("settings.syncPeer") }}</span>
+            <input
+              v-model="settings.form.syncPeer"
+              type="text"
+              :placeholder="t('settings.syncPeerPlaceholder')"
+              @input="settings.markDirty('syncPeer')"
+            />
+          </label>
+          <label class="row">
+            <span>{{ t("settings.syncInterval") }}</span>
+            <input
+              v-model.number="settings.form.syncInterval"
+              type="number"
+              min="1"
+              max="60"
+              @input="settings.markDirty('syncInterval')"
+            />
+          </label>
+          <p class="muted hint">{{ t("settings.syncAutoHint") }}</p>
+          <p class="muted hint">{{ lastSyncText }}</p>
+
+          <div class="update">
+            <button :disabled="syncRunning || !settings.form.syncPeer.trim()" @click="runSync">
+              {{ syncRunning ? t("settings.syncing") : t("settings.syncNow") }}
+            </button>
+            <span v-if="syncResult" class="muted">
+              {{
+                t("settings.syncResult", {
+                  imported: syncResult.imported,
+                  skipped: syncResult.skipped,
+                })
+              }}
+            </span>
+            <span v-if="syncError" class="bad">{{ syncError }}</span>
+          </div>
         </section>
 
         <section v-else class="diagnostics">
@@ -419,6 +629,71 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
 .hint {
   margin: 0;
   font-size: 12px;
+}
+
+.form h3 {
+  margin: 8px 0 0;
+  font-size: 13px;
+}
+
+.path-picker {
+  display: flex;
+  gap: 6px;
+}
+
+.path-picker input {
+  flex: 1;
+  min-width: 0;
+}
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: start;
+  padding: 3px 10px 3px 6px;
+  border-radius: 999px;
+}
+
+.switch .track {
+  position: relative;
+  width: 32px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--color-border);
+  transition: background 0.15s ease;
+}
+
+.switch .knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  transition: transform 0.15s ease;
+}
+
+.switch.on {
+  border-color: var(--color-accent);
+}
+
+.switch.on .track {
+  background: var(--color-accent);
+}
+
+.switch.on .knob {
+  transform: translateX(16px);
+}
+
+.switch-label {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.switch.on .switch-label {
+  color: var(--color-accent);
 }
 
 .diagnostics h3 {

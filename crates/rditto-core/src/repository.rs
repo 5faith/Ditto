@@ -408,6 +408,87 @@ impl ClipRepository {
         self.add_clip(&clip, dedupe)
     }
 
+    /// Clips newer than `since` (epoch ms), oldest first. Groups are skipped:
+    /// LAN sync only carries the clipboard history, not local organisation.
+    pub fn sync_page(&self, since: i64, offset: u32, limit: u32) -> Result<Vec<Clip>> {
+        let mut stmt = self.conn.prepare(&format!(
+            "SELECT {SELECT_COLUMNS} FROM Main WHERE bIsGroup = 0 AND lDate > ? \
+             ORDER BY lDate ASC, lID ASC LIMIT ? OFFSET ?"
+        ))?;
+        let rows = stmt.query_map(
+            params![since, limit.max(1) as i64, offset as i64],
+            Self::row_to_clip,
+        )?;
+        let mut raw = Vec::new();
+        for row in rows {
+            raw.push(row?);
+        }
+        drop(stmt);
+
+        let mut clips = Vec::with_capacity(raw.len());
+        for clip in raw {
+            clips.push(self.finish_clip(clip)?);
+        }
+        Ok(clips)
+    }
+
+    /// Number of clips `sync_page` would return for `since`.
+    pub fn sync_count(&self, since: i64) -> Result<i64> {
+        Ok(self.conn.query_row(
+            "SELECT COUNT(*) FROM Main WHERE bIsGroup = 0 AND lDate > ?",
+            params![since],
+            |row| row.get(0),
+        )?)
+    }
+
+    /// Inserts a clip received from another device, keeping its original date.
+    /// Returns `None` when an identical clip (same CRC and same formats) is
+    /// already stored, so pulling the same history twice adds nothing.
+    pub fn import_clip(&self, input: &Clip) -> Result<Option<i64>> {
+        if input.is_group {
+            return Ok(None);
+        }
+        let mut clip = input.clone();
+        if clip.date == 0 {
+            clip.date = now_ms();
+        }
+        clip.clip_order = clip.date as f64;
+        clip.clip_group_order = 0.0;
+        clip.parent_id = 0;
+        if clip.crc == 0 {
+            clip.crc = compute_crc(&clip);
+        }
+        if clip.text.is_empty() {
+            clip.text = content_preview(&format_map_to_content(&clip.format_map()));
+        }
+        if clip.quick_paste_text.is_empty() {
+            clip.quick_paste_text = clip.text.clone();
+        }
+
+        let mut stmt = self.conn.prepare(&format!(
+            "SELECT {SELECT_COLUMNS} FROM Main WHERE bIsGroup = 0 AND CRC = ?"
+        ))?;
+        let rows = stmt.query_map(params![clip.crc as i64], Self::row_to_clip)?;
+        let mut existing_rows = Vec::new();
+        for row in rows {
+            existing_rows.push(row?);
+        }
+        drop(stmt);
+        for mut existing in existing_rows {
+            self.load_formats(&mut existing)?;
+            if same_formats(&existing.formats, &clip.formats) {
+                return Ok(None);
+            }
+        }
+
+        let id = self.with_transaction(|| {
+            let id = self.insert_clip_row(&clip)?;
+            self.insert_formats(id, &clip.formats)?;
+            Ok(id)
+        })?;
+        Ok(Some(id))
+    }
+
     pub fn update_clip(&self, clip: &Clip) -> Result<bool> {
         if clip.id <= 0 {
             return Ok(false);
@@ -1268,6 +1349,69 @@ mod tests {
         assert!(repo.clip_by_id(old_pinned).unwrap().is_some());
 
         assert_eq!(repo.prune(0, 0).unwrap(), 0);
+    }
+
+    #[test]
+    fn sync_export_and_import() {
+        let source = ClipRepository::open_in_memory().unwrap();
+        let older = source
+            .add_clip(
+                &Clip {
+                    date: 1_000,
+                    text: "older".into(),
+                    quick_paste_text: "older".into(),
+                    formats: vec![ClipFormat {
+                        name: "CF_UNICODETEXT".into(),
+                        data: vec![1, 2],
+                    }],
+                    ..Clip::default()
+                },
+                false,
+            )
+            .unwrap();
+        let newer = source
+            .add_clip(
+                &Clip {
+                    date: 2_000,
+                    text: "newer".into(),
+                    quick_paste_text: "newer".into(),
+                    formats: vec![ClipFormat {
+                        name: "CF_UNICODETEXT".into(),
+                        data: vec![3, 4],
+                    }],
+                    ..Clip::default()
+                },
+                false,
+            )
+            .unwrap();
+        // 分组不参与同步。
+        source.create_group("group", 0).unwrap();
+
+        assert_eq!(source.sync_count(0).unwrap(), 2);
+        let page = source.sync_page(0, 0, 1).unwrap();
+        assert_eq!(page.len(), 1);
+        assert_eq!(page[0].id, older);
+        let rest = source.sync_page(1_500, 0, 10).unwrap();
+        assert_eq!(rest.len(), 1);
+        assert_eq!(rest[0].id, newer);
+
+        let target = ClipRepository::open_in_memory().unwrap();
+        for clip in source.sync_page(0, 0, 10).unwrap() {
+            assert!(target.import_clip(&clip).unwrap().is_some());
+        }
+        assert_eq!(target.count_clips(false).unwrap(), 2);
+        // 再拉一次全部跳过，而且不会改写本地时间。
+        for clip in source.sync_page(0, 0, 10).unwrap() {
+            assert!(target.import_clip(&clip).unwrap().is_none());
+        }
+        assert_eq!(target.count_clips(false).unwrap(), 2);
+        let dates: Vec<i64> = target
+            .clips(&ClipFilter::default())
+            .unwrap()
+            .iter()
+            .map(|clip| clip.date)
+            .collect();
+        assert_eq!(dates, vec![2_000, 1_000]);
     }
 
     #[test]

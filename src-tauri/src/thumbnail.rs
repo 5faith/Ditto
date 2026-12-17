@@ -37,10 +37,16 @@ pub fn data_url(formats: &[ClipFormat], max_bytes: usize) -> Option<String> {
         if format.name.eq_ignore_ascii_case(FORMAT_PNG)
             || format.name.eq_ignore_ascii_case("image/png")
         {
-            return Some(format!("data:image/png;base64,{}", base64(&format.data)));
+            return Some(format!(
+                "data:image/png;base64,{}",
+                crate::base64::encode(&format.data)
+            ));
         }
         if let Some(bmp) = dib_to_bmp(&format.data) {
-            return Some(format!("data:image/bmp;base64,{}", base64(&bmp)));
+            return Some(format!(
+                "data:image/bmp;base64,{}",
+                crate::base64::encode(&bmp)
+            ));
         }
     }
     None
@@ -123,32 +129,6 @@ fn dib_to_bmp(dib: &[u8]) -> Option<Vec<u8>> {
     Some(bmp)
 }
 
-const BASE64_ALPHABET: &[u8; 64] =
-    b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-
-fn base64(data: &[u8]) -> String {
-    let mut out = String::with_capacity(data.len().div_ceil(3) * 4);
-    for chunk in data.chunks(3) {
-        let b0 = chunk[0] as u32;
-        let b1 = chunk.get(1).copied().unwrap_or(0) as u32;
-        let b2 = chunk.get(2).copied().unwrap_or(0) as u32;
-        let triple = (b0 << 16) | (b1 << 8) | b2;
-        out.push(BASE64_ALPHABET[(triple >> 18) as usize & 0x3F] as char);
-        out.push(BASE64_ALPHABET[(triple >> 12) as usize & 0x3F] as char);
-        out.push(if chunk.len() > 1 {
-            BASE64_ALPHABET[(triple >> 6) as usize & 0x3F] as char
-        } else {
-            '='
-        });
-        out.push(if chunk.len() > 2 {
-            BASE64_ALPHABET[triple as usize & 0x3F] as char
-        } else {
-            '='
-        });
-    }
-    out
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -198,13 +178,5 @@ mod tests {
         assert_eq!(u32_at(&bmp, 10).unwrap(), 54); // 14 + 40 byte header
         assert_eq!(bmp.len(), 14 + 40 + 16);
         assert_eq!(u32_at(&bmp, 30).unwrap(), 0); // BI_RGB in the new header
-    }
-
-    #[test]
-    fn base64_matches_known_values() {
-        assert_eq!(base64(b""), "");
-        assert_eq!(base64(b"M"), "TQ==");
-        assert_eq!(base64(b"Ma"), "TWE=");
-        assert_eq!(base64(b"Man"), "TWFu");
     }
 }
