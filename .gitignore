@@ -13,6 +13,10 @@
 *.user
 *.swp
 
+# Agent tooling
+.tree/
+.agents/
+
 # Local data
 *.db
 *.db-wal
