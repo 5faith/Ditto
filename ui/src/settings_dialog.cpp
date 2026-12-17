@@ -95,7 +95,7 @@ SettingsDialog::SettingsDialog(AppService& service, QWidget* parent)
     auto* aboutLayout = new QVBoxLayout(about);
     aboutLayout->addWidget(new QLabel(
         QStringLiteral("Ditto cross-platform\nLocal-first clipboard manager"), about));
-    aboutLayout->addWidget(new QLabel(QStringLiteral("Version 4.0.0"), about));
+    aboutLayout->addWidget(new QLabel(QStringLiteral("Version 4.0.2"), about));
     aboutLayout->addStretch(1);
     tabs->addTab(about, QStringLiteral("About"));
 

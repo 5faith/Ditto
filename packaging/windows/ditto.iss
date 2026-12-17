@@ -1,6 +1,6 @@
 ; Inno Setup script for the cross-platform Ditto build.
 #ifndef MyAppVersion
-#define MyAppVersion "4.0.0"
+#define MyAppVersion "4.0.2"
 #endif
 
 [Setup]
