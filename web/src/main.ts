@@ -7,6 +7,7 @@ import { ipc } from "./ipc/commands";
 import { useThemeStore } from "./stores/theme";
 import "./styles/main.css";
 import "./styles/theme-smartis.css";
+import "./styles/smartisan/smartisan.css";
 import "./styles/softclay/softclay.css";
 import "./styles/theme-softclay.css";
 

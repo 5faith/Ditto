@@ -34,6 +34,16 @@ function onCheckboxChange(event: Event): void {
     <span class="sc-switch__track"><span class="sc-switch__thumb" /></span>
     <span class="clay-switch-text">{{ props.text }}</span>
   </label>
+  <label v-else-if="theme.smartis" class="smartis-switch">
+    <input
+      type="checkbox"
+      class="s-switch"
+      :checked="props.checked"
+      :aria-label="props.label"
+      @change="onCheckboxChange"
+    />
+    <span class="smartis-switch__text">{{ props.text }}</span>
+  </label>
   <button
     v-else
     type="button"
@@ -58,6 +68,21 @@ function onCheckboxChange(event: Event): void {
 
 .sc-switch {
   justify-self: start;
+}
+
+/* smartis：官方 s-switch 是裸 input，文字用行内 span 承载 */
+.smartis-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: start;
+  cursor: pointer;
+}
+
+.smartis-switch__text {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--s-text-secondary);
 }
 
 .switch {

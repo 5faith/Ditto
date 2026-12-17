@@ -24,6 +24,10 @@ function onChange(event: Event): void {
     <span class="sc-check__box" />
     <span class="sc-check__text">{{ props.label }}</span>
   </label>
+  <label v-else-if="theme.smartis" class="smartis-check">
+    <input type="checkbox" class="s-check" :checked="props.checked" @change="onChange" />
+    <span class="smartis-check__text">{{ props.label }}</span>
+  </label>
   <label v-else class="checkbox">
     <input type="checkbox" :checked="props.checked" @change="onChange" />
     {{ props.label }}
@@ -37,5 +41,18 @@ function onChange(event: Event): void {
   gap: 4px;
   color: var(--color-text-muted);
   white-space: nowrap;
+}
+
+.smartis-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.smartis-check__text {
+  font-size: 12px;
+  color: var(--s-text-secondary);
 }
 </style>

@@ -26,8 +26,12 @@ const tabs: TabId[] = ["general", "quickpaste", "capture", "appearance", "sync",
 
 const themes = computed(() => theme.available);
 
-/** 外观族只在 SoftClay 下换成官方 `sc-*` 组件，其余主题保持原标记。 */
+/** 外观族只在 SoftClay / smartis 下换成官方组件，其余主题保持原标记。 */
 const clay = computed(() => theme.clay);
+const smartis = computed(() => theme.smartis);
+
+/** 单行输入框的主题类。 */
+const fieldClass = computed(() => ({ "sc-input": clay.value, "s-textfield": smartis.value }));
 
 const themeOptions = computed(() =>
   themes.value.map((item) => ({
@@ -260,6 +264,18 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
             <span class="sc-segmented__item">{{ t(`settings.tab.${tab}`) }}</span>
           </label>
         </div>
+        <div v-else-if="smartis" class="s-tabs smartis-tabs" role="tablist">
+          <button
+            v-for="tab in tabs"
+            :key="tab"
+            type="button"
+            role="tab"
+            :aria-selected="activeTab === tab"
+            @click="activeTab = tab"
+          >
+            {{ t(`settings.tab.${tab}`) }}
+          </button>
+        </div>
         <nav v-else class="tabs">
           <button
             v-for="tab in tabs"
@@ -271,9 +287,9 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
           </button>
         </nav>
         <AppButton
-          v-if="clay"
+          v-if="clay || smartis"
           small
-          class="clay-close"
+          class="dialog-close"
           :aria-label="t('common.close')"
           @click="emit('close')"
         >
@@ -311,7 +327,7 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
               v-model.number="settings.form.maxClips"
               type="number"
               min="1"
-              :class="{ 'sc-input': clay }"
+              :class="fieldClass"
               @input="settings.markDirty('maxClips')"
             />
           </label>
@@ -323,7 +339,7 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
                 type="text"
                 readonly
                 :title="settings.form.dataDir || dataDir"
-                :class="{ 'sc-input': clay }"
+                :class="fieldClass"
               />
               <AppButton small @click="chooseDataDir">{{ t("settings.browse") }}</AppButton>
             </div>
@@ -358,7 +374,7 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
               type="number"
               min="1"
               max="9"
-              :class="{ 'sc-input': clay }"
+              :class="fieldClass"
               @input="settings.markDirty('copyBufferCount')"
             />
           </label>
@@ -387,7 +403,7 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
             <input
               v-model="settings.form.ignoredFormats"
               type="text"
-              :class="{ 'sc-input': clay }"
+              :class="fieldClass"
               @input="settings.markDirty('ignoredFormats')"
             />
           </label>
@@ -396,7 +412,7 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
             <input
               v-model="settings.form.ignoredApps"
               type="text"
-              :class="{ 'sc-input': clay }"
+              :class="fieldClass"
               @input="settings.markDirty('ignoredApps')"
             />
           </label>
@@ -406,7 +422,7 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
               v-model.number="settings.form.maxCaptureMb"
               type="number"
               min="0"
-              :class="{ 'sc-input': clay }"
+              :class="fieldClass"
               @input="settings.markDirty('maxCaptureMb')"
             />
           </label>
@@ -450,7 +466,7 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
               type="number"
               min="1"
               max="65535"
-              :class="{ 'sc-input': clay }"
+              :class="fieldClass"
               @input="settings.markDirty('syncPort')"
             />
           </label>
@@ -484,7 +500,7 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
               v-model="settings.form.syncPeer"
               type="text"
               :placeholder="t('settings.syncPeerPlaceholder')"
-              :class="{ 'sc-input': clay }"
+              :class="fieldClass"
               @input="settings.markDirty('syncPeer')"
             />
           </label>
@@ -495,7 +511,7 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
               type="number"
               min="1"
               max="60"
-              :class="{ 'sc-input': clay }"
+              :class="fieldClass"
               @input="settings.markDirty('syncInterval')"
             />
           </label>
@@ -722,7 +738,20 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
   overflow-x: auto;
 }
 
-.clay-close {
+.smartis-tabs {
+  flex: 1;
+  min-width: 0;
+  margin: 8px;
+}
+
+/* s-tabs 的段宽固定 60px，长标签（英文）按内容放宽，避免文字溢出 */
+.smartis-tabs :deep(button) {
+  width: auto;
+  min-width: 60px;
+  padding: 0 6px;
+}
+
+.dialog-close {
   flex: 0 0 auto;
   margin: 6px 8px 6px 0;
 }

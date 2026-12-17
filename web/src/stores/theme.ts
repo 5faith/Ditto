@@ -89,6 +89,8 @@ export const useThemeStore = defineStore("theme", () => {
   const style = ref("");
   /** 只有 SoftClay 需要渲染官方 `sc-*` 组件，其余主题保持原有 DOM。 */
   const clay = computed(() => style.value === "softclay");
+  /** smartis 用 smartisan-ui skill 的官方 `s-*` 组件。 */
+  const smartis = computed(() => style.value === "smartis");
   const error = ref<string | null>(null);
 
   async function refreshAvailable(): Promise<void> {
@@ -155,5 +157,16 @@ export const useThemeStore = defineStore("theme", () => {
     await syncFromSettings();
   }
 
-  return { available, current, style, clay, error, init, apply, syncFromSettings, refreshAvailable };
+  return {
+    available,
+    current,
+    style,
+    clay,
+    smartis,
+    error,
+    init,
+    apply,
+    syncFromSettings,
+    refreshAvailable,
+  };
 });

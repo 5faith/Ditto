@@ -97,7 +97,17 @@ function previewOf(clip: ClipSummary): string {
 
 <template>
   <div class="quick-paste" @keydown="onKeydown">
+    <div v-if="theme.smartis" class="s-search-field quick-search">
+      <input
+        ref="searchInput"
+        v-model="clips.query"
+        type="search"
+        :placeholder="t('quick.searchPlaceholder')"
+        @input="refresh"
+      />
+    </div>
     <input
+      v-else
       ref="searchInput"
       v-model="clips.query"
       class="quick-search"
@@ -126,6 +136,30 @@ function previewOf(clip: ClipSummary): string {
         </span>
         <span v-if="clip.isGroup" class="sc-list__trailing">
           <span class="sc-tag">{{ t("main.badge.group") }}</span>
+        </span>
+      </li>
+    </ul>
+    <ul v-else-if="theme.smartis" class="s-list quick-smartis-list">
+      <li
+        v-for="(clip, index) in clips.items"
+        :key="clip.id"
+        class="s-list-item"
+        :aria-selected="index === activeIndex"
+        data-pressable
+        @mouseenter="activeIndex = index"
+        @click="clips.paste(clip.id, false)"
+      >
+        <span class="s-list-item__text">
+          <span class="s-list-item__title">{{ previewOf(clip) || t("main.noTextPreview") }}</span>
+        </span>
+        <!-- 图片只在当前选中项上预览，避免一次拉取整页缩略图 -->
+        <ClipThumbnail
+          v-if="clip.hasImage && index === activeIndex"
+          :id="clip.id"
+          class="quick-thumb"
+        />
+        <span v-if="clip.isGroup" class="s-list-item__detail">
+          {{ t("main.badge.group") }}
         </span>
       </li>
     </ul>
@@ -166,13 +200,22 @@ function previewOf(clip: ClipSummary): string {
 }
 
 .quick-search {
+  flex: none;
   margin: 8px;
   width: auto;
 }
 
 .clay-quick-list {
   flex: 1;
+  min-height: 0;
   padding: 6px;
+  overflow-y: auto;
+}
+
+.quick-smartis-list {
+  flex: 1;
+  min-height: 0;
+  margin: 8px;
   overflow-y: auto;
 }
 

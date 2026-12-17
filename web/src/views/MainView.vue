@@ -123,17 +123,28 @@ async function backToRoot(): Promise<void> {
 
 <template>
   <div class="main-view">
-    <header v-if="theme.clay" class="toolbar">
+    <header class="toolbar">
+      <div v-if="theme.smartis" class="s-search-field search">
+        <input
+          ref="searchInput"
+          v-model="clips.query"
+          type="search"
+          :placeholder="t('main.searchPlaceholder')"
+          @input="onQueryChanged"
+        />
+      </div>
       <input
+        v-else
         ref="searchInput"
         v-model="clips.query"
-        class="search sc-input"
+        class="search"
+        :class="{ 'sc-input': theme.clay }"
         type="search"
         :placeholder="t('main.searchPlaceholder')"
         @input="onQueryChanged"
       />
       <AppSelect
-        class="mode-select"
+        :class="{ 'mode-select': theme.clay, 'smartis-mode': theme.smartis }"
         :model-value="clips.mode"
         :options="modes"
         :aria-label="t('main.searchPlaceholder')"
@@ -148,28 +159,6 @@ async function backToRoot(): Promise<void> {
       <AppButton small variant="primary" @click="showSettings = true">
         {{ t("common.settings") }}
       </AppButton>
-    </header>
-
-    <header v-else class="toolbar">
-      <input
-        ref="searchInput"
-        v-model="clips.query"
-        class="search"
-        type="search"
-        :placeholder="t('main.searchPlaceholder')"
-        @input="onQueryChanged"
-      />
-      <select v-model="clips.mode" @change="onQueryChanged">
-        <option v-for="mode in modes" :key="mode.value" :value="mode.value">
-          {{ mode.label }}
-        </option>
-      </select>
-      <label class="checkbox">
-        <input v-model="clips.caseSensitive" type="checkbox" @change="onQueryChanged" />
-        {{ t("main.caseSensitive") }}
-      </label>
-      <button @click="reload">{{ t("common.refresh") }}</button>
-      <button class="primary" @click="showSettings = true">{{ t("common.settings") }}</button>
     </header>
 
     <div v-if="startupWarning" class="error-banner">{{ startupWarning }}</div>
@@ -198,6 +187,32 @@ async function backToRoot(): Promise<void> {
             </span>
           </li>
         </ul>
+      </aside>
+      <aside v-else-if="theme.smartis" class="groups panel">
+        <div class="s-list smartis-groups">
+          <div
+            class="s-list-item"
+            :aria-selected="clips.parentId === -1"
+            data-pressable
+            @click="backToRoot"
+          >
+            <span class="s-list-item__text">
+              <span class="s-list-item__title">{{ t("main.groups.all") }}</span>
+            </span>
+          </div>
+          <div
+            v-for="group in clips.groups.filter((item) => item.isGroup)"
+            :key="group.id"
+            class="s-list-item"
+            :aria-selected="clips.parentId === group.id"
+            data-pressable
+            @click="clips.enterGroup(group.id)"
+          >
+            <span class="s-list-item__text">
+              <span class="s-list-item__title">{{ group.text }}</span>
+            </span>
+          </div>
+        </div>
       </aside>
       <aside v-else class="groups panel">
         <button class="group-item" :class="{ active: clips.parentId === -1 }" @click="backToRoot">
@@ -238,6 +253,34 @@ async function backToRoot(): Promise<void> {
             </span>
             <span
               class="sc-list__meta"
+              :title="clip.pinned ? t('main.pin.on') : t('main.pin.off')"
+            >
+              {{ clip.pinned ? "★" : "☆" }}
+            </span>
+          </li>
+        </ul>
+        <ul v-else-if="theme.smartis" class="s-list smartis-clips">
+          <li
+            v-for="clip in clips.items"
+            :key="clip.id"
+            class="s-list-item"
+            :aria-selected="clip.id === clips.selectedId"
+            data-pressable
+            tabindex="0"
+            @click="clips.select(clip.id)"
+            @keydown="onListKeydown($event, clip)"
+          >
+            <span class="s-list-item__text">
+              <span class="s-list-item__title">
+                {{ firstLine(clip.text) || (clip.hasImage ? "" : t("main.noTextPreview")) }}
+              </span>
+              <span class="s-list-item__subtitle">
+                {{ dateText(clip.date) }}
+                <template v-if="clip.isGroup"> · {{ t("main.badge.group") }}</template>
+              </span>
+            </span>
+            <span
+              class="s-list-item__detail"
               :title="clip.pinned ? t('main.pin.on') : t('main.pin.off')"
             >
               {{ clip.pinned ? "★" : "☆" }}
@@ -359,6 +402,20 @@ async function backToRoot(): Promise<void> {
 .mode-select {
   flex: 0 0 auto;
   width: 132px;
+}
+
+/* smartis：官方 s-* 组件的布局适配 */
+.smartis-mode {
+  flex: 0 0 auto;
+  width: 132px;
+}
+
+.smartis-groups {
+  gap: 0;
+}
+
+.smartis-clips {
+  overflow-y: auto;
 }
 
 .body {
