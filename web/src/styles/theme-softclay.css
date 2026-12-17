@@ -115,3 +115,105 @@ html[data-theme-style="softclay"] .preview-text {
   background: var(--sc-g-in);
   box-shadow: var(--sc-sh-groove);
 }
+
+/* ── 统一几何：控件长宽与浅色/深色基准一致 ──────────────────────────────
+   基准（main.css + 视图）＝ 正文 13px、按钮/输入框高 26px、内边距 4×10 / 4×8、
+   开关 32×16、列表行由内容决定。官方组件是移动端的 36/44，这里按基准收紧，
+   保证切换主题时工具栏、表单、列表的行高不跳动。 */
+
+html[data-theme-style="softclay"] .sc-button,
+html[data-theme-style="softclay"] .sc-select__trigger {
+  height: 26px;
+  min-width: 0;
+  padding: 0 10px;
+  font-size: 13px;
+  border-radius: 8px;
+}
+
+html[data-theme-style="softclay"] .sc-button--sm {
+  height: 24px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+html[data-theme-style="softclay"] .sc-input {
+  height: 26px;
+  padding: 0 8px;
+  font-size: 13px;
+  border-radius: 8px;
+}
+
+/* 开关 44×24 → 32×16 */
+html[data-theme-style="softclay"] .sc-switch input,
+html[data-theme-style="softclay"] .sc-switch__track {
+  width: 32px;
+  height: 16px;
+}
+
+html[data-theme-style="softclay"] .sc-switch__track {
+  padding: 1px;
+}
+
+html[data-theme-style="softclay"] .sc-switch__thumb {
+  width: 14px;
+  height: 14px;
+}
+
+html[data-theme-style="softclay"] .sc-switch input:checked + .sc-switch__track .sc-switch__thumb {
+  transform: translateX(16px);
+}
+
+/* 复选 18 → 15 */
+html[data-theme-style="softclay"] .sc-check__box {
+  width: 15px;
+  height: 15px;
+  margin-top: 1px;
+}
+
+html[data-theme-style="softclay"] .sc-check__box::after {
+  width: 3px;
+  height: 6px;
+}
+
+/* 分段页签 */
+html[data-theme-style="softclay"] .sc-segmented__item {
+  height: 24px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+/* 列表行：高度交给内容，行内间距对齐基准 */
+html[data-theme-style="softclay"] .sc-list__item {
+  min-height: 0;
+  padding: 6px 10px;
+  gap: 8px;
+}
+
+/* 标题与副标题上下叠，和基准的两行行高一致 */
+html[data-theme-style="softclay"] .sc-list__main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+html[data-theme-style="softclay"] .sc-list__title {
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+html[data-theme-style="softclay"] .sc-list__desc {
+  font-size: 12px;
+  line-height: 1.35;
+  -webkit-line-clamp: 1;
+}
+
+/* 下拉面板与标签 */
+html[data-theme-style="softclay"] .sc-select__option {
+  padding: 5px 10px 5px 12px;
+  font-size: 13px;
+}
+
+html[data-theme-style="softclay"] .sc-tag {
+  height: 18px;
+  font-size: 11px;
+}

@@ -30,7 +30,6 @@ html[data-theme-style="smartis"] .toolbar {
   background: linear-gradient(#ffffff, #fcfcfc);
   border-bottom: 0;
   box-shadow: 0 6px 10px -8px rgba(0, 0, 0, 0.35);
-  padding: 7px 12px;
 }
 
 html[data-theme-style="smartis"] .status-bar {
@@ -116,4 +115,103 @@ html[data-theme-style="smartis"] .error-banner {
   border: 0.8px solid #f3d5d2;
   border-radius: 6px;
   color: #cd3f3a;
+}
+
+/* ── 统一几何：控件长宽与浅色/深色基准一致 ──────────────────────────────
+   基准（main.css + 视图）＝ 正文 13px、按钮/输入框高 26px、开关 32×16、
+   列表行由内容决定。官方 s-* 是 432dp 手机尺寸（按钮 60、行 60、输入 34），
+   这里统一收窄，保证切换主题时工具栏、表单、列表的行高不跳动。 */
+
+html[data-theme-style="smartis"] .s-btn,
+html[data-theme-style="smartis"] .s-btn--sm {
+  height: 26px;
+  min-width: 0;
+  padding: 0 10px;
+  font-size: 13px;
+  border-radius: 8px;
+}
+
+html[data-theme-style="smartis"] .s-btn--sm {
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+html[data-theme-style="smartis"] .s-textfield,
+html[data-theme-style="smartis"] .s-search-field {
+  height: 26px;
+  padding: 0 8px;
+  font-size: 13px;
+  border-radius: 8px;
+}
+
+/* 分段页签 28.8 → 26 */
+html[data-theme-style="smartis"] .s-tabs {
+  height: 26px;
+  border-radius: 8px;
+}
+
+html[data-theme-style="smartis"] .s-tabs > button {
+  height: 25px;
+  min-width: 56px;
+  font-size: 12px;
+  line-height: 25px;
+}
+
+/* 开关 52×24 → 32×16 */
+html[data-theme-style="smartis"] .s-switch {
+  width: 32px;
+  height: 16px;
+}
+
+html[data-theme-style="smartis"] .s-switch::before {
+  width: 16px;
+  height: 16px;
+  top: -0.5px;
+  left: calc(-0.5px + var(--pos, 0) * (100% - 16.4px));
+}
+
+html[data-theme-style="smartis"] .s-switch::after {
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  left: 24px;
+}
+
+html[data-theme-style="smartis"] .s-switch:checked::after {
+  left: 5px;
+}
+
+/* 复选 22 → 15 */
+html[data-theme-style="smartis"] .s-check {
+  width: 15px;
+  height: 15px;
+}
+
+/* 列表行：高度交给内容 */
+html[data-theme-style="smartis"] .s-list-item {
+  min-height: 0;
+  padding: 6px 10px;
+  gap: 8px;
+}
+
+/* 标题与副标题上下叠，和基准的两行行高一致 */
+html[data-theme-style="smartis"] .s-list-item__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+html[data-theme-style="smartis"] .s-list-item__title {
+  font-size: 13px;
+}
+
+html[data-theme-style="smartis"] .s-list-item__subtitle {
+  font-size: 12px;
+}
+
+/* 下拉菜单项 43 → 26 */
+html[data-theme-style="smartis"] .s-menu > button {
+  height: 26px;
+  padding: 0 10px;
+  font-size: 13px;
 }
