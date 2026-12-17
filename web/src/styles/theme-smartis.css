@@ -189,9 +189,11 @@ html[data-theme-style="smartis"] .s-check {
 
 /* 列表行：高度交给内容 */
 html[data-theme-style="smartis"] .s-list-item {
-  min-height: 0;
-  padding: 6px 10px;
-  gap: 8px;
+  flex: none;
+  height: auto;
+  min-height: 44px;
+  padding: 7px 12px;
+  gap: 10px;
 }
 
 /* 标题与副标题上下叠，和基准的两行行高一致 */
