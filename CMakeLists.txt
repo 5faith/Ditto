@@ -1,5 +1,8 @@
 cmake_minimum_required(VERSION 3.24)
-project(Ditto VERSION 4.0.2 LANGUAGES C CXX)
+# LEGACY: 该 C++17 + Qt 6 实现已进入冻结期，只接受严重缺陷与安全修复。
+# 新实现为 Tauri 2 + Vue 3（Cargo workspace：crates/ditto-core、crates/ditto-platform、src-tauri、web）。
+# 下线计划见 docs/adr/0005-retire-cpp-qt.md 与 .scratch/cpp-retirement/spec.md。
+project(RDitto VERSION 4.0.2 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)

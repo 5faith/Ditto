@@ -1,6 +1,6 @@
-# Ditto - Cross-Platform Clipboard Manager
+# RDitto - Cross-Platform Clipboard Manager
 
-Ditto is a local-first clipboard manager. It saves everything placed on the clipboard — text, images, HTML, RTF, file lists and custom formats — and lets you search and re-paste any previous item later.
+RDitto is a local-first clipboard manager. It saves everything placed on the clipboard — text, images, HTML, RTF, file lists and custom formats — and lets you search and re-paste any previous item later.
 
 Now built with a shared C++17 core, a platform abstraction layer and a Qt 6 Widgets UI, supporting:
 

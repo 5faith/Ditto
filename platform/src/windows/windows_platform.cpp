@@ -418,7 +418,7 @@ private:
         data.uFlags = NIF_MESSAGE | NIF_TIP | NIF_ICON;
         data.uCallbackMessage = WM_APP + 10;
         data.hIcon = LoadIconW(nullptr, IDI_APPLICATION);
-        std::wstring tip = toWide(tooltip_.empty() ? "Ditto" : tooltip_);
+        std::wstring tip = toWide(tooltip_.empty() ? "RDitto" : tooltip_);
         wcsncpy(data.szTip, tip.c_str(), tip.size() < 127 ? tip.size() : 127);
         return Shell_NotifyIconW(add ? NIM_ADD : NIM_DELETE, &data) != FALSE;
     }

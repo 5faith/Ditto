@@ -67,7 +67,7 @@ jobs:
           PORTABLE_ROOT="$PWD/build-portable"
           bash packaging/linux/make-portable.sh \
             "$PWD/stage" "$VERSION" "$PORTABLE_ROOT" "$QT_LIB_DIR" "$QT_PLUGIN_DIR"
-          PORTABLE_DIR="$PORTABLE_ROOT/Ditto-${VERSION}-linux-x64"
+          PORTABLE_DIR="$PORTABLE_ROOT/RDitto-${VERSION}-linux-x64"
           bash packaging/linux/make-deb.sh "$PORTABLE_DIR" "$VERSION" "$PWD/dist"
           bash packaging/linux/make-rpm.sh "$PORTABLE_DIR" "$VERSION" "$PWD/dist"
 
@@ -131,7 +131,7 @@ jobs:
         run: cmake --install build --prefix stage
 
       - name: Deploy Qt frameworks into app bundle
-        run: macdeployqt "$PWD/stage/Ditto.app" -always-overwrite
+        run: macdeployqt "$PWD/stage/RDitto.app" -always-overwrite
 
       - name: Package macOS app
         run: bash packaging/macos/sign-and-package.sh "$PWD/stage" "$VERSION" "${{ matrix.arch }}" "$PWD/dist"
@@ -180,7 +180,7 @@ jobs:
         with:
           name: unsigned-windows-exe
           retention-days: 1
-          path: stage\Ditto.exe
+          path: stage\RDitto.exe
 
       - name: Sign executable with SignPath
         id: sign-exe
@@ -200,7 +200,7 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path dist | Out-Null
-          Compress-Archive -Path "stage\*" -DestinationPath "dist\Ditto-v$env:VERSION-windows-x64-portable.zip"
+          Compress-Archive -Path "stage\*" -DestinationPath "dist\RDitto-v$env:VERSION-windows-x64-portable.zip"
 
       - name: Build installer
         shell: pwsh
@@ -220,7 +220,7 @@ jobs:
         with:
           name: unsigned-windows-installer
           retention-days: 1
-          path: dist/Ditto_${{ env.VERSION }}_x64-setup.exe
+          path: dist/RDitto_${{ env.VERSION }}_x64-setup.exe
 
       - name: Sign installer with SignPath
         if: env.SIGNPATH_API_TOKEN != ''
@@ -261,7 +261,7 @@ jobs:
             candle -arch x64 -dVersion="$env:VERSION" -dStageDir="$stage" -dResourcesDir="$stage\share\ditto" `
               ..\packaging\windows\ditto.wxs resources.wxs
             light -sval -cultures:en-us `
-              -out "..\dist\Ditto_$($env:VERSION)_x64_en-US.msi" `
+              -out "..\dist\RDitto_$($env:VERSION)_x64_en-US.msi" `
               ditto.wixobj resources.wixobj
           } finally {
             Pop-Location
@@ -298,7 +298,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
-          name: Ditto ${{ github.ref_name }}
+          name: RDitto ${{ github.ref_name }}
           draft: true
           generate_release_notes: true
           files: dist/*

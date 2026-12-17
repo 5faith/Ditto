@@ -65,7 +65,7 @@ bool AppService::initialize(const std::string& resourceDir) {
     auto& tray = *backend_->tray;
     if (tray.isSupported()) {
         std::vector<platform::TrayMenuItem> items = {
-            {"open", language_.translate("Ditto")},
+            {"open", QStringLiteral("RDitto")},
             {"quickpaste", language_.translate("Quick Paste")},
             {"settings", language_.translate("Options")},
             platform::TrayMenuItem::sep(),
@@ -84,7 +84,7 @@ bool AppService::initialize(const std::string& resourceDir) {
                 }
             }, Qt::QueuedConnection);
         });
-        tray.setTooltip("Ditto");
+        tray.setTooltip("RDitto");
         if (!tray.show()) {
             emit statusMessage(QStringLiteral("Tray icon unavailable: ") +
                                QString::fromStdString(tray.capabilityNote()));

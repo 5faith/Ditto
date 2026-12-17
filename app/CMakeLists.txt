@@ -6,12 +6,13 @@ target_compile_definitions(ditto PRIVATE
 target_include_directories(ditto PRIVATE ../platform/include)
 
 if(WIN32)
-    set_target_properties(ditto PROPERTIES WIN32_EXECUTABLE TRUE OUTPUT_NAME "Ditto")
+    set_target_properties(ditto PROPERTIES WIN32_EXECUTABLE TRUE OUTPUT_NAME "RDitto")
 elseif(APPLE)
     set_target_properties(ditto PROPERTIES
+        OUTPUT_NAME "RDitto"
         MACOSX_BUNDLE TRUE
-        MACOSX_BUNDLE_BUNDLE_NAME "Ditto"
-        MACOSX_BUNDLE_GUI_IDENTIFIER "com.ditto.app"
+        MACOSX_BUNDLE_BUNDLE_NAME "RDitto"
+        MACOSX_BUNDLE_GUI_IDENTIFIER "com.rditto.app"
         MACOSX_BUNDLE_BUNDLE_VERSION "${PROJECT_VERSION}"
         MACOSX_BUNDLE_SHORT_VERSION_STRING "${PROJECT_VERSION}"
     )

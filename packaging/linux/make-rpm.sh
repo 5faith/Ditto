@@ -44,13 +44,13 @@ cat >"$SPEC" <<EOF
 Name:           ditto
 Version:        ${VERSION}
 Release:        1
-Summary:        Ditto cross-platform clipboard manager
+Summary:        RDitto cross-platform clipboard manager
 License:        GPL-3.0
 BuildArch:      ${ARCH}
 AutoReqProv:    no
 
 %description
-Ditto is a local-first clipboard manager that saves text, images, HTML, RTF,
+RDitto is a local-first clipboard manager that saves text, images, HTML, RTF,
 file lists and custom formats. It supports search, quick paste via global
 hotkey, copy buffers, themes, language packs, encryption and optional LAN sync.
 
@@ -89,6 +89,6 @@ if [ -z "$RPM_BUILT" ]; then
     exit 1
 fi
 mkdir -p "$OUT_DIR"
-OUT_FILE="$OUT_DIR/Ditto-${VERSION}-1.${ARCH}.rpm"
+OUT_FILE="$OUT_DIR/RDitto-${VERSION}-1.${ARCH}.rpm"
 cp "$RPM_BUILT" "$OUT_FILE"
 echo "$OUT_FILE"

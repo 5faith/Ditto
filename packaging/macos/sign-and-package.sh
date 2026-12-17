@@ -9,7 +9,7 @@ VERSION="${2:?version required}"
 ARCH="${3:?arch required}"
 OUT_DIR="${4:?output dir required}"
 
-APP="$STAGE_DIR/Ditto.app"
+APP="$STAGE_DIR/RDitto.app"
 if [ ! -d "$APP" ]; then
     echo "App bundle not found at $APP" >&2
     exit 1
@@ -43,11 +43,11 @@ case "$ARCH" in
     *) ARCH_LABEL="$ARCH" ;;
 esac
 
-APP_TAR="$OUT_DIR/Ditto_${VERSION}_${ARCH_LABEL}.app.tar.gz"
-DMG="$OUT_DIR/Ditto_${VERSION}_${ARCH_LABEL}.dmg"
-tar -czf "$APP_TAR" -C "$STAGE_DIR" Ditto.app
+APP_TAR="$OUT_DIR/RDitto_${VERSION}_${ARCH_LABEL}.app.tar.gz"
+DMG="$OUT_DIR/RDitto_${VERSION}_${ARCH_LABEL}.dmg"
+tar -czf "$APP_TAR" -C "$STAGE_DIR" RDitto.app
 rm -f "$DMG"
-hdiutil create -volname "Ditto" -srcfolder "$APP" -ov -format UDZO "$DMG"
+hdiutil create -volname "RDitto" -srcfolder "$APP" -ov -format UDZO "$DMG"
 
 if [ -n "${MACOS_NOTARY_APPLE_ID:-}" ] && [ -n "${MACOS_NOTARY_TEAM_ID:-}" ] && \
    [ -n "${MACOS_NOTARY_PASSWORD:-}" ]; then

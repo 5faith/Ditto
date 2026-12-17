@@ -80,14 +80,14 @@ Architecture: ${ARCH}
 Maintainer: 5faith <supzachi@foxmail.com>
 Installed-Size: ${INSTALLED_KB}
 Depends: libc6 (>= 2.34)
-Description: Ditto cross-platform clipboard manager
- Ditto is a local-first clipboard manager that saves text, images,
+Description: RDitto cross-platform clipboard manager
+ RDitto is a local-first clipboard manager that saves text, images,
  HTML, RTF, file lists and custom formats. It supports search,
  quick paste via global hotkey, copy buffers, themes, language packs,
  encryption and optional LAN sync.
 EOF
 
 mkdir -p "$OUT_DIR"
-OUT_FILE="$OUT_DIR/Ditto_${VERSION}_${ARCH}.deb"
+OUT_FILE="$OUT_DIR/RDitto_${VERSION}_${ARCH}.deb"
 dpkg-deb --root-owner-group --build "$DEB_ROOT" "$OUT_FILE" >/dev/null
 echo "$OUT_FILE"

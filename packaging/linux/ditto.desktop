@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=Ditto
+Name=RDitto
 Comment=Local-first clipboard manager
 Exec=ditto
 Icon=ditto

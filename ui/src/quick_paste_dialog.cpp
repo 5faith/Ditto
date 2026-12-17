@@ -19,7 +19,7 @@ namespace ditto::ui {
 QuickPasteDialog::QuickPasteDialog(AppService& service, QWidget* parent)
     : QDialog(parent, Qt::Tool | Qt::FramelessWindowHint | Qt::WindowStaysOnTopHint),
       service_(service) {
-    setWindowTitle(QStringLiteral("Ditto Quick Paste"));
+    setWindowTitle(QStringLiteral("RDitto Quick Paste"));
     resize(520, 360);
 
     auto* layout = new QVBoxLayout(this);

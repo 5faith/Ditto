@@ -17,7 +17,7 @@ namespace ditto::ui {
 
 SettingsDialog::SettingsDialog(AppService& service, QWidget* parent)
     : QDialog(parent), service_(service) {
-    setWindowTitle(QStringLiteral("Ditto Options"));
+    setWindowTitle(QStringLiteral("RDitto Options"));
     resize(480, 360);
 
     auto* layout = new QVBoxLayout(this);
@@ -26,7 +26,7 @@ SettingsDialog::SettingsDialog(AppService& service, QWidget* parent)
     // General tab.
     auto* general = new QWidget(this);
     auto* generalForm = new QFormLayout(general);
-    autoStart_ = new QCheckBox(QStringLiteral("Start Ditto on login"), general);
+    autoStart_ = new QCheckBox(QStringLiteral("Start RDitto on login"), general);
     autoPaste_ = new QCheckBox(QStringLiteral("Paste automatically after selection"), general);
     maxClips_ = new QSpinBox(general);
     maxClips_->setRange(0, 100000);
@@ -94,7 +94,7 @@ SettingsDialog::SettingsDialog(AppService& service, QWidget* parent)
     auto* about = new QWidget(this);
     auto* aboutLayout = new QVBoxLayout(about);
     aboutLayout->addWidget(new QLabel(
-        QStringLiteral("Ditto cross-platform\nLocal-first clipboard manager"), about));
+        QStringLiteral("RDitto cross-platform\nLocal-first clipboard manager"), about));
     aboutLayout->addWidget(new QLabel(QStringLiteral("Version 4.0.2"), about));
     aboutLayout->addStretch(1);
     tabs->addTab(about, QStringLiteral("About"));

@@ -9,7 +9,7 @@ OUT_DIR="${3:?output dir required}"
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
 WORK_DIR="$(mktemp -d)"
-APPDIR="$WORK_DIR/Ditto.AppDir"
+APPDIR="$WORK_DIR/RDitto.AppDir"
 mkdir -p "$APPDIR/usr/bin" "$APPDIR/usr/share/ditto" \
          "$APPDIR/usr/share/applications" "$APPDIR/usr/share/icons/hicolor/256x256/apps"
 
@@ -35,4 +35,4 @@ cd "$WORK_DIR"
     --desktop-file "$APPDIR/usr/share/applications/ditto.desktop" \
     --icon-file "$APPDIR/ditto.png" \
     --output appimage
-mv Ditto*.AppImage "$OUT_DIR/Ditto_${VERSION}_amd64.AppImage"
+mv RDitto*.AppImage "$OUT_DIR/RDitto_${VERSION}_amd64.AppImage"

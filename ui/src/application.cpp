@@ -89,9 +89,9 @@ void Application::setupFallbackTray() {
         return;
     }
     fallbackTray_ = new QSystemTrayIcon(makeAppIcon(), this);
-    fallbackTray_->setToolTip(QStringLiteral("Ditto"));
+    fallbackTray_->setToolTip(QStringLiteral("RDitto"));
     auto* menu = new QMenu();
-    auto* openAction = menu->addAction(QStringLiteral("Open Ditto"));
+    auto* openAction = menu->addAction(QStringLiteral("Open RDitto"));
     auto* quickAction = menu->addAction(QStringLiteral("Quick Paste"));
     auto* settingsAction = menu->addAction(QStringLiteral("Options"));
     menu->addSeparator();
@@ -151,7 +151,7 @@ void Application::onStatusMessage(const QString& message) {
         mainWindow_->statusBar()->showMessage(message, 6000);
     }
     if (fallbackTray_) {
-        fallbackTray_->showMessage(QStringLiteral("Ditto"), message, QSystemTrayIcon::Information, 4000);
+        fallbackTray_->showMessage(QStringLiteral("RDitto"), message, QSystemTrayIcon::Information, 4000);
     }
 }
 

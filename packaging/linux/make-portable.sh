@@ -24,7 +24,7 @@ if [ ! -d "$QT_LIB_DIR" ] || [ ! -d "$QT_PLUGIN_DIR" ]; then
     exit 1
 fi
 
-APP_DIR="$OUT_PARENT/Ditto-${VERSION}-linux-x64"
+APP_DIR="$OUT_PARENT/RDitto-${VERSION}-linux-x64"
 rm -rf "$APP_DIR"
 mkdir -p "$APP_DIR/share/ditto" "$APP_DIR/lib"
 install -m 0755 "$STAGE_DIR/ditto" "$APP_DIR/ditto"
@@ -66,7 +66,7 @@ for name, path in sorted(libs.items()):
 print(f'Bundled {len(libs)} shared libraries')
 PY
 
-cat >"$APP_DIR/Ditto.sh" <<'SH'
+cat >"$APP_DIR/RDitto.sh" <<'SH'
 #!/usr/bin/env bash
 set -e
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -78,7 +78,7 @@ if [ -z "${DITTO_PLATFORM:-}" ] && [ -n "${DISPLAY:-}" ]; then
 fi
 exec "$DIR/ditto" "$@"
 SH
-chmod 0755 "$APP_DIR/Ditto.sh"
+chmod 0755 "$APP_DIR/RDitto.sh"
 
 [ -f "$ROOT_DIR/LICENSE" ] && cp "$ROOT_DIR/LICENSE" "$APP_DIR/"
 [ -f "$ROOT_DIR/ReadMe.md" ] && cp "$ROOT_DIR/ReadMe.md" "$APP_DIR/"

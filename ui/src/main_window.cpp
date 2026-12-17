@@ -36,7 +36,7 @@ namespace ditto::ui {
 
 MainWindow::MainWindow(AppService& service, QWidget* parent)
     : QMainWindow(parent), service_(service) {
-    setWindowTitle(QStringLiteral("Ditto"));
+    setWindowTitle(QStringLiteral("RDitto"));
     resize(720, 520);
 
     auto* central = new QWidget(this);
@@ -302,7 +302,7 @@ void MainWindow::assignBuffer() {
 void MainWindow::importClips() {
     const QString path = QFileDialog::getOpenFileName(
         this, QStringLiteral("Import Clips"), QString(),
-        QStringLiteral("Ditto export (*.xml);;All files (*)"));
+        QStringLiteral("RDitto export (*.xml);;All files (*)"));
     if (path.isEmpty()) return;
     int imported = service_.importFromFile(path.toStdString());
     if (imported >= 0) {
@@ -314,8 +314,8 @@ void MainWindow::importClips() {
 
 void MainWindow::exportClips() {
     const QString path = QFileDialog::getSaveFileName(
-        this, QStringLiteral("Export Clips"), QStringLiteral("Ditto-export.xml"),
-        QStringLiteral("Ditto export (*.xml);;All files (*)"));
+        this, QStringLiteral("Export Clips"), QStringLiteral("RDitto-export.xml"),
+        QStringLiteral("RDitto export (*.xml);;All files (*)"));
     if (path.isEmpty()) return;
     int count = service_.exportToFile(path.toStdString());
     if (count >= 0) {
@@ -381,7 +381,7 @@ void MainWindow::sendByEmail() {
     auto clip = service_.repository().clipById(id);
     if (!clip || clip->text.empty()) return;
     const QString body = QString::fromLatin1(QUrl::toPercentEncoding(QString::fromStdString(clip->text)));
-    QDesktopServices::openUrl(QUrl(QStringLiteral("mailto:?subject=Ditto%20clip&body=") + body));
+    QDesktopServices::openUrl(QUrl(QStringLiteral("mailto:?subject=RDitto%20clip&body=") + body));
 }
 
 void MainWindow::closeEvent(QCloseEvent* event) {

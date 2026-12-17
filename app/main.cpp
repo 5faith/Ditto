@@ -40,8 +40,8 @@ std::string resolveResourceDir() {
 
 int main(int argc, char* argv[]) {
     QApplication app(argc, argv);
-    app.setApplicationName(QStringLiteral("Ditto"));
-    app.setOrganizationName(QStringLiteral("Ditto"));
+    app.setApplicationName(QStringLiteral("RDitto"));
+    app.setOrganizationName(QStringLiteral("RDitto"));
     app.setQuitOnLastWindowClosed(false);
 
     auto backend = ditto::platform::createPlatformBackend();
