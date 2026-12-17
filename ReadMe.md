@@ -2,7 +2,7 @@
 
 RDitto is a local-first clipboard manager. It saves everything placed on the clipboard — text, images, HTML, RTF, file lists and custom formats — and lets you search and re-paste any previous item later.
 
-The application was rewritten from C++17 + Qt 6 to a Rust stack:
+The application is built on a Rust stack:
 
 | Layer | Implementation |
 | --- | --- |
@@ -24,23 +24,16 @@ Supported platforms:
 - Global hotkey quick-paste window (default `Ctrl+\``)
 - Paste into the previous application
 - Multiple copy buffers
-- AES-256 encryption of stored clips, byte compatible with ciphertext written by the former C++ build
-- Themes and language packs, read from the same XML files the C++ build shipped
+- AES-256 encryption of stored clips, compatible with ciphertext from earlier releases
+- Themes and language packs read from XML files
 - Tray icon and login autostart
 - Local first: no login, no cloud, no telemetry
 
-Not included in this release (deferred, see [ADR-0005](docs/adr/0005-retire-cpp-qt.md)): LAN sync and script hooks.
+Not included in this release: LAN sync and script hooks.
 
 ## Status
 
-The Rust + Vue rewrite has replaced the C++/Qt implementation. The C++ sources, CMake build and Qt packaging are deleted; `v4.0.2-cpp-legacy` is the last C++ tag and serves as the rollback anchor.
-
-| Former C++ layout | Now |
-| --- | --- |
-| `core/` (clip model, repository, crypto, search, config, theme, language) | `crates/rditto-core` |
-| `platform/` (PAL interfaces, Windows backend) | `crates/rditto-platform` traits, Windows specifics in `src-tauri/src/win32` |
-| `ui/` (Qt Widgets) | `web/` (Vue 3) |
-| `app/` (Qt entry, tray, hotkey) | `src-tauri/` (Tauri 2) |
+This repository contains a single implementation: a Rust workspace with a Tauri 2 desktop shell and a Vue 3 front end. Every build, test and release path targets it, and no other runtime or build system is kept around.
 
 ## Repository layout
 
@@ -58,13 +51,13 @@ The Rust + Vue rewrite has replaced the C++/Qt implementation. The C++ sources, 
 
 Runtime data lives in `%APPDATA%\RDitto` on Windows (`~/Library/Application Support/RDitto` on macOS, `$XDG_DATA_HOME/RDitto` on Linux): `RDitto.db` for clips and `RDitto.ini` for settings.
 
-Existing data is migrated once on first start: when `RDitto.db` is missing and the legacy `Ditto.db` exists, the database (including `-wal`/`-shm`) and `Ditto.ini` are copied into the new location. The legacy files are left in place.
+Existing data is migrated once on first start: when `RDitto.db` is missing and an earlier release left a `Ditto.db` in `%APPDATA%\Ditto`, that database (including `-wal`/`-shm`) and `Ditto.ini` are copied into the new location. The old files are left in place.
 
 ## Requirements
 
 - Rust 1.77+ (stable)
 - Node.js 22+
-- Windows: either the MSVC toolchain (Visual Studio Build Tools with "Desktop development with C++") or `rustup target add x86_64-pc-windows-gnu` with a MinGW-w64 GCC/LLVM-MinGW toolchain on `PATH`
+- Windows: Visual Studio Build Tools with the MSVC desktop workload, or `rustup target add x86_64-pc-windows-gnu` with a MinGW-w64 GCC/LLVM-MinGW toolchain on `PATH`
 - Linux: `libwebkit2gtk-4.1-dev`, `libgtk-3-dev`, `libayatana-appindicator3-dev`, `librsvg2-dev`
 - macOS: Xcode command line tools
 
@@ -112,7 +105,7 @@ Push a semantic version tag (`vX.Y.Z`) to trigger `.github/workflows/build-and-r
 
 - Requirements analysis: [docs/跨平台改造需求分析-Rust-Vue.md](docs/跨平台改造需求分析-Rust-Vue.md)
 - Architecture decisions: [docs/adr/](docs/adr/)
-- C++ retirement plan and spec: [.scratch/cpp-retirement/spec.md](.scratch/cpp-retirement/spec.md)
+- Issue tracker and specs: [.scratch/](.scratch/)
 
 ## Windows Code-Signing Policy
 
