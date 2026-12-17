@@ -314,23 +314,20 @@ async function backToRoot(): Promise<void> {
 
       <section class="preview panel">
         <template v-if="clips.detail">
-          <div
-            class="preview-actions"
-            :class="{ 'preview-actions--wrap': theme.clay || theme.smartis }"
-          >
-            <AppButton small variant="primary" @click="clips.paste(clips.detail.id, false)">
+          <div class="preview-actions" :class="{ 'preview-actions--dense': theme.clay }">
+            <AppButton small dense variant="primary" @click="clips.paste(clips.detail.id, false)">
               {{ t("main.preview.paste") }}
             </AppButton>
-            <AppButton small @click="clips.paste(clips.detail.id, true)">
+            <AppButton small dense @click="clips.paste(clips.detail.id, true)">
               {{ t("main.preview.pastePlain") }}
             </AppButton>
-            <AppButton small @click="clips.copy(clips.detail.id)">
+            <AppButton small dense @click="clips.copy(clips.detail.id)">
               {{ t("main.preview.copy") }}
             </AppButton>
-            <AppButton small @click="clips.togglePinned(clips.detail)">
+            <AppButton small dense @click="clips.togglePinned(clips.detail)">
               {{ t("main.preview.togglePin") }}
             </AppButton>
-            <AppButton small variant="danger" @click="clips.remove(clips.detail.id)">
+            <AppButton small dense variant="danger" @click="clips.remove(clips.detail.id)">
               {{ t("common.delete") }}
             </AppButton>
           </div>
@@ -546,11 +543,9 @@ async function backToRoot(): Promise<void> {
   white-space: nowrap;
 }
 
-/* 官方按钮比原来的裸按钮宽，放不下时换行而不是横向截断 */
-.preview-actions--wrap {
-  flex-wrap: wrap;
-  overflow-x: visible;
-  row-gap: 6px;
+/* 官方按钮比原来的裸按钮宽，小号一排也放不下时收窄间距，不换行 */
+.preview-actions--dense {
+  gap: 4px;
 }
 
 .preview-text {

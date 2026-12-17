@@ -10,17 +10,21 @@ import { useThemeStore } from "../stores/theme";
  */
 const props = defineProps<{
   variant?: "primary" | "danger";
+  /** smartis 下用小号 `s-btn--sm`。 */
   small?: boolean;
+  /** SoftClay 下用小号 `sc-button--sm`（28px），用于放不下一排默认尺寸的窄行。 */
+  dense?: boolean;
 }>();
 
 const theme = useThemeStore();
 
 const classes = computed(() => {
   if (theme.clay) {
-    // SoftClay 的 --sm 是 28px 小尺度，按官方约束只用对称影（不带方向），
-    // 抬起感会丢掉；桌面端统一用默认 36px，和官方按钮示例一致。
+    // 默认 36px：--sm 是 28px 小尺度，按官方约束只用对称影，抬起感会丢。
+    // 只有显式 dense 的窄行才切小号。
     return [
       "sc-button",
+      props.dense ? "sc-button--sm" : "",
       props.variant === "primary" ? "sc-button--accent" : "",
       props.variant === "danger" ? "sc-button--danger" : "",
     ];
