@@ -1,30 +1,47 @@
 <script setup lang="ts">
+import { tv } from "tailwind-variants";
 import { computed } from "vue";
 
 import { useThemeStore } from "../stores/theme";
 
 /**
- * 按钮壳：SoftClay 主题下渲染官方 `sc-button`，smartis 主题下渲染 smartisan-ui 的
- * `s-btn`，其余主题保持原来的裸 `<button>`。
- * 三种形态的根元素都是 `<button>`，因此 `class` / `@click` / `disabled` 照常透传。
+ * 按钮壳：
+ * - SoftClay → 官方 `sc-button`，smartis → 官方 `s-btn`（外观保持不变）；
+ * - 其余主题 → 本文件里用 tailwind-variants 定义的变体（尺寸来自 geometry.css）。
  */
 const props = defineProps<{
   variant?: "primary" | "danger";
-  /** smartis 下用小号 `s-btn--sm`。 */
+  /** 小号按钮：三套外观统一用 --ctl-h-sm 这一档高度。 */
   small?: boolean;
-  /** SoftClay 下用小号 `sc-button--sm`（28px），用于放不下一排默认尺寸的窄行。 */
+  /** 早期为 SoftClay 追加的参数，等同于 `small`。 */
   dense?: boolean;
 }>();
 
 const theme = useThemeStore();
 
+/** 深浅主题的按钮变体：尺寸与皮肤都由 token / 颜色别名给出。 */
+const variants = tv({
+  base: "inline-flex items-center justify-center gap-1.5 whitespace-nowrap",
+  variants: {
+    variant: {
+      default: "",
+      primary: "border-app-accent bg-app-accent text-app-accent-text",
+      danger: "text-app-danger",
+    },
+    size: {
+      md: "h-ctl px-ctl-px text-body",
+      sm: "h-ctl-sm px-ctl-px-sm text-meta",
+    },
+  },
+  defaultVariants: { variant: "default", size: "md" },
+});
+
 const classes = computed(() => {
+  const small = props.small || props.dense;
   if (theme.clay) {
-    // 默认 36px：--sm 是 28px 小尺度，按官方约束只用对称影，抬起感会丢。
-    // 只有显式 dense 的窄行才切小号。
     return [
       "sc-button",
-      props.dense ? "sc-button--sm" : "",
+      small ? "sc-button--sm" : "",
       props.variant === "primary" ? "sc-button--accent" : "",
       props.variant === "danger" ? "sc-button--danger" : "",
     ];
@@ -32,11 +49,11 @@ const classes = computed(() => {
   if (theme.smartis) {
     return [
       "s-btn",
-      props.small ? "s-btn--sm" : "",
+      small ? "s-btn--sm" : "",
       props.variant === "primary" ? "" : props.variant === "danger" ? "s-btn--danger" : "s-btn--outline",
     ];
   }
-  return props.variant ? [props.variant] : [];
+  return variants({ variant: props.variant ?? "default", size: small ? "sm" : "md" });
 });
 </script>
 

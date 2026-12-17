@@ -21,16 +21,10 @@ watch(() => props.id, load);
 </script>
 
 <template>
-  <img v-if="source" :src="source" alt="" />
+  <img
+    v-if="source"
+    :src="source"
+    alt=""
+    class="block max-w-full rounded-sm border border-app-border bg-app-surface-alt object-contain"
+  />
 </template>
-
-<style scoped>
-img {
-  display: block;
-  max-width: 100%;
-  object-fit: contain;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface-alt);
-}
-</style>

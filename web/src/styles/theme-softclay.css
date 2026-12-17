@@ -19,10 +19,9 @@ html[data-theme-style="softclay"] {
   /* 语义色按钮的文字：官方 token 是深蓝字，示例里是白字 */
   --sc-accent-text: hsl(0 0% 100%);
 
-  /* 通用变量：主题 XML 不提供 danger / 圆角 / 字体，这里接到官方 token 上 */
+  /* 通用变量：主题 XML 不提供 danger / 字体，这里接到官方 token 上。
+     圆角与尺寸属于 geometry.css，不在这里覆写。 */
   --color-danger: var(--sc-danger);
-  --radius-sm: 8px;
-  --radius-md: 12px;
   --font-ui: "Inter", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
 }
 
@@ -55,7 +54,6 @@ html[data-theme-style="softclay"] .overlay {
 html[data-theme-style="softclay"] .dialog {
   background: var(--sc-g-out);
   border: 0;
-  border-radius: calc(var(--sc-radius) * 1.5);
   box-shadow: var(--sc-sh-layer2);
 }
 
@@ -79,11 +77,6 @@ html[data-theme-style="softclay"] .preview {
   box-shadow: none;
 }
 
-/* 侧栏需要留出行的沟槽间距，否则首行会贴住容器边缘 */
-html[data-theme-style="softclay"] .groups {
-  padding: 6px;
-}
-
 html[data-theme-style="softclay"] .quick-paste {
   background: var(--sc-g-flat);
   border: 0;
@@ -102,7 +95,6 @@ html[data-theme-style="softclay"] .quick-hint {
 html[data-theme-style="softclay"] .error-banner {
   background: var(--sc-g-in);
   border: 0;
-  border-radius: calc(var(--sc-radius) * 0.7);
   box-shadow: inset 0 0 0 1px var(--sc-danger-lit), var(--sc-sh-sm-in);
   color: var(--sc-danger);
 }
@@ -110,117 +102,6 @@ html[data-theme-style="softclay"] .error-banner {
 /* ── 预览区：正文用凹陷槽承载，视觉上压进底板 ───────────────────────── */
 
 html[data-theme-style="softclay"] .preview-text {
-  padding: 10px 12px;
-  border-radius: var(--sc-radius);
   background: var(--sc-g-in);
   box-shadow: var(--sc-sh-groove);
-}
-
-/* ── 统一几何：控件长宽与浅色/深色基准一致 ──────────────────────────────
-   基准（main.css + 视图）＝ 正文 13px、按钮/输入框高 26px、内边距 4×10 / 4×8、
-   开关 32×16、列表行由内容决定。官方组件是移动端的 36/44，这里按基准收紧，
-   保证切换主题时工具栏、表单、列表的行高不跳动。 */
-
-html[data-theme-style="softclay"] .sc-button,
-html[data-theme-style="softclay"] .sc-select__trigger {
-  height: 30px;
-  min-width: 0;
-  padding: 0 12px;
-  font-size: 13.5px;
-  border-radius: 9px;
-}
-
-html[data-theme-style="softclay"] .sc-button--sm {
-  height: 26px;
-  padding: 0 10px;
-  font-size: 12.5px;
-}
-
-html[data-theme-style="softclay"] .sc-input {
-  height: 30px;
-  padding: 0 10px;
-  font-size: 13.5px;
-  border-radius: 9px;
-}
-
-/* 开关 44×24 → 32×16 */
-html[data-theme-style="softclay"] .sc-switch input,
-html[data-theme-style="softclay"] .sc-switch__track {
-  width: 36px;
-  height: 18px;
-}
-
-html[data-theme-style="softclay"] .sc-switch__track {
-  padding: 1px;
-}
-
-html[data-theme-style="softclay"] .sc-switch__thumb {
-  width: 16px;
-  height: 16px;
-}
-
-html[data-theme-style="softclay"] .sc-switch input:checked + .sc-switch__track .sc-switch__thumb {
-  transform: translateX(18px);
-}
-
-/* 复选 18 → 17 */
-html[data-theme-style="softclay"] .sc-check__box {
-  width: 17px;
-  height: 17px;
-  margin-top: 2px;
-}
-
-html[data-theme-style="softclay"] .sc-check__box::after {
-  width: 4px;
-  height: 7px;
-}
-
-/* 分段页签 */
-html[data-theme-style="softclay"] .sc-segmented__item {
-  height: 26px;
-  padding: 0 12px;
-  font-size: 12.5px;
-}
-
-/* 列表行：高度交给内容，行内间距对齐基准 */
-html[data-theme-style="softclay"] .sc-list__item {
-  /* 列表是纵向 flex 容器，行必须禁止收缩，否则行高被压扁、两行文字重叠 */
-  flex: none;
-  height: auto;
-  min-height: 44px;
-  padding: 8px 12px;
-  gap: 10px;
-}
-
-/* 标题与副标题上下叠，和基准的两行行高一致 */
-html[data-theme-style="softclay"] .sc-list__main {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
-html[data-theme-style="softclay"] .sc-list__title {
-  display: block;
-  font-size: 13.5px;
-  line-height: 1.4;
-}
-
-html[data-theme-style="softclay"] .sc-list__desc {
-  display: block;
-  font-size: 12px;
-  line-height: 1.3;
-  -webkit-line-clamp: 1;
-}
-
-/* 下拉面板与标签 */
-html[data-theme-style="softclay"] .sc-select__option {
-  padding: 7px 12px 7px 14px;
-  font-size: 13.5px;
-}
-
-html[data-theme-style="softclay"] .sc-tag {
-  height: 20px;
-  font-size: 11.5px;
 }

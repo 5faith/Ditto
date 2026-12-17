@@ -1,3 +1,15 @@
+@import "tailwindcss";
+@import "./geometry.css";
+
+/*
+ * 皮肤层：颜色、边框、阴影等题材相关的值。
+ * 尺寸与间距一律来自 `geometry.css`，这里只引用它的变量。
+ *
+ * 基础样式放在 `@layer base`、容器类放在 `@layer components`，
+ * 这样模板里的 Tailwind 工具类（位于 `@layer utilities`）始终能覆盖它们；
+ * 主题文件（theme-*.css）不进 layer，用于最终覆盖皮肤。
+ */
+
 :root {
   --color-bg: #f5f6f8;
   --color-surface: #ffffff;
@@ -8,8 +20,6 @@
   --color-accent: #2f6fed;
   --color-accent-contrast: #ffffff;
   --color-danger: #c0392b;
-  --radius-sm: 4px;
-  --radius-md: 8px;
   --shadow-panel: 0 1px 2px rgba(16, 24, 40, 0.08);
   --font-ui: "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
   --font-mono: "Cascadia Mono", Consolas, monospace;
@@ -30,106 +40,143 @@
   }
 }
 
-* {
-  box-sizing: border-box;
+/* Tailwind 颜色别名：模板里写 bg-app-surface / text-app-muted 这类工具类。
+   `inline` 让工具类直接输出 var(--color-*)，主题切换时即时生效。 */
+@theme inline {
+  --color-app-bg: var(--color-bg);
+  --color-app-surface: var(--color-surface);
+  --color-app-surface-alt: var(--color-surface-alt);
+  --color-app-border: var(--color-border);
+  --color-app-text: var(--color-text);
+  --color-app-muted: var(--color-text-muted);
+  --color-app-accent: var(--color-accent);
+  --color-app-accent-text: var(--color-accent-contrast);
+  --color-app-danger: var(--color-danger);
 }
 
-html,
-body,
-#app {
-  height: 100%;
-  margin: 0;
+@layer base {
+  html,
+  body,
+  #app {
+    height: 100%;
+    margin: 0;
+  }
+
+  body {
+    font-family: var(--font-ui);
+    font-size: var(--font-body-size);
+    color: var(--color-text);
+    background: var(--color-bg);
+    overflow: hidden;
+  }
+
+  /* 基础控件：只负责皮肤，长宽来自 geometry.css 的 token */
+  button {
+    font: inherit;
+    font-size: var(--font-body-size);
+    height: var(--ctl-h);
+    padding: 0 var(--ctl-pad-x);
+    color: inherit;
+    background: var(--color-surface-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--ctl-radius);
+    cursor: pointer;
+  }
+
+  button:hover:not(:disabled) {
+    border-color: var(--color-accent);
+  }
+
+  button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  button.primary {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+  }
+
+  button.danger {
+    color: var(--color-danger);
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]),
+  select {
+    font: inherit;
+    font-size: var(--font-body-size);
+    height: var(--ctl-h);
+    padding: 0 var(--ctl-pad-x-sm);
+    color: inherit;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--ctl-radius);
+  }
+
+  textarea {
+    font: inherit;
+    font-size: var(--font-body-size);
+    padding: 4px var(--ctl-pad-x-sm);
+    color: inherit;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--ctl-radius);
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    width: var(--check-size);
+    height: var(--check-size);
+    margin: 0;
+    accent-color: var(--color-accent);
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+  }
 }
 
-body {
-  font-family: var(--font-ui);
-  font-size: 13px;
-  color: var(--color-text);
-  background: var(--color-bg);
-  overflow: hidden;
-}
+@layer components {
+  .panel {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--panel-radius);
+    box-shadow: var(--shadow-panel);
+  }
 
-button {
-  font: inherit;
-  color: inherit;
-  background: var(--color-surface-alt);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  padding: 4px 10px;
-  cursor: pointer;
-}
+  .muted {
+    color: var(--color-text-muted);
+  }
 
-button:hover:not(:disabled) {
-  border-color: var(--color-accent);
-}
+  .clip-text {
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
 
-button:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 100%;
+    color: var(--color-text-muted);
+  }
 
-button.primary {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  color: var(--color-accent-contrast);
-}
-
-button.danger {
-  color: var(--color-danger);
-}
-
-input,
-select,
-textarea {
-  font: inherit;
-  color: inherit;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  padding: 4px 8px;
-}
-
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 1px;
-}
-
-.panel {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-panel);
-}
-
-.muted {
-  color: var(--color-text-muted);
-}
-
-.clip-text {
-  white-space: pre-wrap;
-  word-break: break-word;
-}
-
-.empty-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  height: 100%;
-  color: var(--color-text-muted);
-}
-
-.status-bar {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 4px 10px;
-  border-top: 1px solid var(--color-border);
-  background: var(--color-surface-alt);
-  color: var(--color-text-muted);
-  font-size: 12px;
+  .status-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: var(--ctl-h);
+    padding: 0 10px;
+    border-top: 1px solid var(--color-border);
+    background: var(--color-surface-alt);
+    color: var(--color-text-muted);
+    font-size: var(--font-meta-size);
+  }
 }

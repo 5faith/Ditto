@@ -1,8 +1,14 @@
 <script setup lang="ts">
+import { Check } from "@lucide/vue";
+import { CheckboxIndicator, CheckboxRoot } from "reka-ui";
+
 import { useThemeStore } from "../stores/theme";
 
 /**
- * 复选框：SoftClay 主题下用官方 `sc-check`，其余主题保持原来的裸 checkbox。
+ * 复选框：
+ * - SoftClay → 官方 `sc-check`，smartis → 官方 `s-check`（外观保持不变）；
+ * - 其余主题 → Reka UI 的无样式复选框 + Lucide 勾选图标。
+ * 复选尺寸由 geometry.css 的 --check-size 统一。
  */
 const props = defineProps<{
   checked: boolean;
@@ -24,35 +30,23 @@ function onChange(event: Event): void {
     <span class="sc-check__box" />
     <span class="sc-check__text">{{ props.label }}</span>
   </label>
-  <label v-else-if="theme.smartis" class="smartis-check">
+  <label
+    v-else-if="theme.smartis"
+    class="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap"
+  >
     <input type="checkbox" class="s-check" :checked="props.checked" @change="onChange" />
-    <span class="smartis-check__text">{{ props.label }}</span>
+    <span class="text-meta text-[var(--s-text-secondary)]">{{ props.label }}</span>
   </label>
-  <label v-else class="checkbox">
-    <input type="checkbox" :checked="props.checked" @change="onChange" />
+  <label v-else class="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap text-app-muted">
+    <CheckboxRoot
+      :model-value="props.checked"
+      class="grid h-check w-check shrink-0 place-items-center rounded-[3px] border border-app-border bg-app-surface transition-colors data-[state=checked]:border-app-accent data-[state=checked]:bg-app-accent"
+      @update:model-value="(value) => emit('change', value === true)"
+    >
+      <CheckboxIndicator class="text-app-accent-text">
+        <Check :size="12" :stroke-width="3" />
+      </CheckboxIndicator>
+    </CheckboxRoot>
     {{ props.label }}
   </label>
 </template>
-
-<style scoped>
-.checkbox {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  color: var(--color-text-muted);
-  white-space: nowrap;
-}
-
-.smartis-check {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.smartis-check__text {
-  font-size: 12px;
-  color: var(--s-text-secondary);
-}
-</style>

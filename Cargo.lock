@@ -2946,7 +2946,7 @@ checksum = "20675572f6f24e9e76ef639bc5552774ed45f1c30e2951e1e99c59888861c539"
 
 [[package]]
 name = "rditto"
-version = "4.1.0"
+version = "4.2.0"
 dependencies = [
  "rditto-core",
  "rditto-platform",
@@ -2965,7 +2965,7 @@ dependencies = [
 
 [[package]]
 name = "rditto-core"
-version = "4.1.0"
+version = "4.2.0"
 dependencies = [
  "aes",
  "cbc",
@@ -2983,7 +2983,7 @@ dependencies = [
 
 [[package]]
 name = "rditto-platform"
-version = "4.1.0"
+version = "4.2.0"
 dependencies = [
  "rditto-core",
  "serde",

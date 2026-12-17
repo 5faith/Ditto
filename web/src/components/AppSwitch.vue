@@ -1,9 +1,13 @@
 <script setup lang="ts">
+import { SwitchRoot, SwitchThumb } from "reka-ui";
+
 import { useThemeStore } from "../stores/theme";
 
 /**
- * 开关：SoftClay 主题下用官方 `sc-switch`（原生 checkbox + role="switch"），
- * 其余主题保持原来的按钮式开关。两种形态的 DOM 不同，所以根元素由 `v-if` 决定。
+ * 开关：
+ * - SoftClay → 官方 `sc-switch`；smartis → 官方 `s-switch`（两者外观保持不变）；
+ * - 其余主题 → Reka UI 的无样式开关，皮肤由 Tailwind 工具类给出。
+ * 三种形态的长宽都来自 geometry.css 的 --switch-*，切换主题时尺寸不跳动。
  */
 const props = defineProps<{
   checked: boolean;
@@ -23,7 +27,7 @@ function onCheckboxChange(event: Event): void {
 </script>
 
 <template>
-  <label v-if="theme.clay" class="sc-switch">
+  <label v-if="theme.clay" class="sc-switch justify-self-start">
     <input
       type="checkbox"
       role="switch"
@@ -32,9 +36,12 @@ function onCheckboxChange(event: Event): void {
       @change="onCheckboxChange"
     />
     <span class="sc-switch__track"><span class="sc-switch__thumb" /></span>
-    <span class="clay-switch-text">{{ props.text }}</span>
+    <span class="ml-2 text-meta font-medium text-[var(--sc-ink-2)]">{{ props.text }}</span>
   </label>
-  <label v-else-if="theme.smartis" class="smartis-switch">
+  <label
+    v-else-if="theme.smartis"
+    class="inline-flex cursor-pointer items-center gap-2 justify-self-start"
+  >
     <input
       type="checkbox"
       class="s-switch"
@@ -42,96 +49,19 @@ function onCheckboxChange(event: Event): void {
       :aria-label="props.label"
       @change="onCheckboxChange"
     />
-    <span class="smartis-switch__text">{{ props.text }}</span>
+    <span class="text-meta font-semibold text-[var(--s-text-secondary)]">{{ props.text }}</span>
   </label>
-  <button
-    v-else
-    type="button"
-    class="switch"
-    :class="{ on: props.checked }"
-    role="switch"
-    :aria-checked="props.checked"
-    @click="emit('change', !props.checked)"
-  >
-    <span class="track"><span class="knob" /></span>
-    <span class="switch-label">{{ props.text }}</span>
-  </button>
+  <label v-else class="inline-flex cursor-pointer items-center gap-2 justify-self-start">
+    <SwitchRoot
+      :model-value="props.checked"
+      :aria-label="props.label"
+      class="relative h-switch-h w-switch-w shrink-0 rounded-full bg-app-border transition-colors data-[state=checked]:bg-app-accent"
+      @update:model-value="(value) => emit('change', Boolean(value))"
+    >
+      <SwitchThumb
+        class="block h-switch-knob w-switch-knob translate-x-[var(--switch-pad)] rounded-full bg-app-surface shadow-sm transition-transform data-[state=checked]:translate-x-[var(--switch-travel)]"
+      />
+    </SwitchRoot>
+    <span class="text-meta text-app-muted">{{ props.text }}</span>
+  </label>
 </template>
-
-<style scoped>
-.clay-switch-text {
-  margin-left: 8px;
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--sc-ink-2);
-}
-
-.sc-switch {
-  justify-self: start;
-}
-
-/* smartis：官方 s-switch 是裸 input，文字用行内 span 承载 */
-.smartis-switch {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  justify-self: start;
-  cursor: pointer;
-}
-
-.smartis-switch__text {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--s-text-secondary);
-}
-
-.switch {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  justify-self: start;
-  padding: 3px 10px 3px 6px;
-  border-radius: 999px;
-}
-
-.switch .track {
-  position: relative;
-  width: 32px;
-  height: 16px;
-  border-radius: 999px;
-  background: var(--color-border);
-  transition: background 0.15s ease;
-}
-
-.switch .knob {
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--color-surface);
-  transition: transform 0.15s ease;
-}
-
-.switch.on {
-  border-color: var(--color-accent);
-}
-
-.switch.on .track {
-  background: var(--color-accent);
-}
-
-.switch.on .knob {
-  transform: translateX(16px);
-}
-
-.switch-label {
-  font-size: 12px;
-  color: var(--color-text-muted);
-}
-
-.switch.on .switch-label {
-  color: var(--color-accent);
-}
-</style>

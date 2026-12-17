@@ -96,8 +96,11 @@ function previewOf(clip: ClipSummary): string {
 </script>
 
 <template>
-  <div class="quick-paste" @keydown="onKeydown">
-    <div v-if="theme.smartis" class="s-search-field quick-search">
+  <div
+    class="quick-paste flex h-full flex-col overflow-hidden rounded-panel border border-app-border bg-app-surface"
+    @keydown="onKeydown"
+  >
+    <div v-if="theme.smartis" class="s-search-field m-2 shrink-0">
       <input
         ref="searchInput"
         v-model="clips.query"
@@ -110,13 +113,16 @@ function previewOf(clip: ClipSummary): string {
       v-else
       ref="searchInput"
       v-model="clips.query"
-      class="quick-search"
+      class="m-2 w-auto shrink-0"
       :class="{ 'sc-input': theme.clay }"
       type="search"
       :placeholder="t('quick.searchPlaceholder')"
       @input="refresh"
     />
-    <ul v-if="theme.clay" class="clay-quick-list sc-list sc-list--interactive">
+    <ul
+      v-if="theme.clay"
+      class="clay-quick-list sc-list sc-list--interactive min-h-0 flex-1 overflow-y-auto p-1.5"
+    >
       <li
         v-for="(clip, index) in clips.items"
         :key="clip.id"
@@ -131,7 +137,7 @@ function previewOf(clip: ClipSummary): string {
           <ClipThumbnail
             v-if="clip.hasImage && index === activeIndex"
             :id="clip.id"
-            class="quick-thumb"
+            class="max-h-24 self-start"
           />
         </span>
         <span v-if="clip.isGroup" class="sc-list__trailing">
@@ -139,7 +145,10 @@ function previewOf(clip: ClipSummary): string {
         </span>
       </li>
     </ul>
-    <ul v-else-if="theme.smartis" class="s-list quick-smartis-list">
+    <ul
+      v-else-if="theme.smartis"
+      class="s-list quick-smartis-list m-2 min-h-0 flex-1 overflow-y-auto"
+    >
       <li
         v-for="(clip, index) in clips.items"
         :key="clip.id"
@@ -156,124 +165,52 @@ function previewOf(clip: ClipSummary): string {
         <ClipThumbnail
           v-if="clip.hasImage && index === activeIndex"
           :id="clip.id"
-          class="quick-thumb"
+          class="max-h-24 self-start"
         />
         <span v-if="clip.isGroup" class="s-list-item__detail">
           {{ t("main.badge.group") }}
         </span>
       </li>
     </ul>
-    <ul v-else class="quick-list">
+    <ul v-else class="m-0 min-h-0 flex-1 list-none overflow-y-auto p-0">
       <li
         v-for="(clip, index) in clips.items"
         :key="clip.id"
+        class="quick-row flex flex-col gap-1 overflow-hidden px-3 py-1.5"
         :class="{ active: index === activeIndex }"
         @mouseenter="activeIndex = index"
         @click="clips.paste(clip.id, false)"
       >
-        <div class="row">
-          <span v-if="clip.isGroup" class="badge">{{ t("main.badge.group") }}</span>
-          <span class="text">{{ previewOf(clip) || t("main.noTextPreview") }}</span>
+        <div class="flex items-center gap-1.5 overflow-hidden whitespace-nowrap">
+          <span
+            v-if="clip.isGroup"
+            class="rounded-sm bg-app-surface-alt px-1 text-tiny text-app-muted"
+          >
+            {{ t("main.badge.group") }}
+          </span>
+          <span class="truncate">{{ previewOf(clip) || t("main.noTextPreview") }}</span>
         </div>
         <!-- 图片只在当前选中项上预览，避免一次拉取整页缩略图 -->
         <ClipThumbnail
           v-if="clip.hasImage && index === activeIndex"
           :id="clip.id"
-          class="quick-thumb"
+          class="max-h-24 self-start"
         />
       </li>
     </ul>
-    <div v-if="clips.items.length === 0" class="empty-state small">{{ t("quick.empty") }}</div>
-    <footer class="quick-hint muted">{{ t("quick.hint") }}</footer>
+    <div v-if="clips.items.length === 0" class="empty-state h-auto p-3">{{ t("quick.empty") }}</div>
+    <footer class="quick-hint muted border-t border-app-border px-2.5 py-1 text-meta">
+      {{ t("quick.hint") }}
+    </footer>
   </div>
 </template>
 
 <style scoped>
-.quick-paste {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-}
+/* 让 scoped 样式里的 @apply 能读到 main.css 里的 @theme token */
+@reference "../styles/main.css";
 
-.quick-search {
-  flex: none;
-  margin: 8px;
-  width: auto;
-}
-
-.clay-quick-list {
-  flex: 1;
-  min-height: 0;
-  padding: 6px;
-  overflow-y: auto;
-}
-
-.quick-smartis-list {
-  flex: 1;
-  min-height: 0;
-  margin: 8px;
-  overflow-y: auto;
-}
-
-.quick-list {
-  flex: 1;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  overflow-y: auto;
-}
-
-.quick-list li {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 5px 10px;
-  overflow: hidden;
-}
-
-.quick-list li .row {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  white-space: nowrap;
-  overflow: hidden;
-}
-
-.quick-thumb {
-  max-height: 96px;
-  align-self: flex-start;
-}
-
-.quick-list li.active {
-  background: var(--color-accent);
-  color: var(--color-accent-contrast);
-}
-
-.badge {
-  font-size: 11px;
-  padding: 0 4px;
-  border-radius: var(--radius-sm);
-  background: var(--color-surface-alt);
-  color: var(--color-text-muted);
-}
-
-.text {
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.quick-hint {
-  padding: 4px 10px;
-  border-top: 1px solid var(--color-border);
-  font-size: 12px;
-}
-
-.empty-state.small {
-  padding: 12px;
-  height: auto;
+/* 选中行只换皮肤，行高与内边距来自模板里的工具类 */
+.quick-row.active {
+  @apply bg-app-accent text-app-accent-text;
 }
 </style>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Star } from "@lucide/vue";
 import { computed, onMounted, onUnmounted, ref } from "vue";
 
 import { t } from "../i18n";
@@ -121,9 +122,9 @@ async function backToRoot(): Promise<void> {
 </script>
 
 <template>
-  <div class="main-view">
-    <header class="toolbar">
-      <div v-if="theme.smartis" class="s-search-field search">
+  <div class="flex h-full flex-col">
+    <header class="toolbar flex items-center gap-2 border-b border-app-border bg-app-surface px-2.5 py-2">
+      <div v-if="theme.smartis" class="s-search-field min-w-40 flex-1">
         <input
           ref="searchInput"
           v-model="clips.query"
@@ -136,34 +137,40 @@ async function backToRoot(): Promise<void> {
         v-else
         ref="searchInput"
         v-model="clips.query"
-        class="search"
+        class="min-w-40 flex-1"
         :class="{ 'sc-input': theme.clay }"
         type="search"
         :placeholder="t('main.searchPlaceholder')"
         @input="onQueryChanged"
       />
-      <AppSelect
-        :class="{ 'mode-select': theme.clay, 'smartis-mode': theme.smartis }"
-        :model-value="clips.mode"
-        :options="modes"
-        :aria-label="t('main.searchPlaceholder')"
-        @select="onModeSelected"
-      />
+      <div class="w-[132px] shrink-0">
+        <AppSelect
+          :model-value="clips.mode"
+          :options="modes"
+          :aria-label="t('main.searchPlaceholder')"
+          @select="onModeSelected"
+        />
+      </div>
       <AppCheckbox
         :checked="clips.caseSensitive"
         :label="t('main.caseSensitive')"
         @change="onCaseSensitiveChanged"
       />
-      <AppButton small @click="reload">{{ t("common.refresh") }}</AppButton>
-      <AppButton small variant="primary" @click="showSettings = true">
+      <AppButton @click="reload">{{ t("common.refresh") }}</AppButton>
+      <AppButton variant="primary" @click="showSettings = true">
         {{ t("common.settings") }}
       </AppButton>
     </header>
 
-    <div v-if="startupWarning" class="error-banner">{{ startupWarning }}</div>
+    <div
+      v-if="startupWarning"
+      class="error-banner mx-2.5 mt-2.5 rounded-sm bg-app-danger/10 px-2 py-1.5 text-app-danger"
+    >
+      {{ startupWarning }}
+    </div>
 
-    <div class="body">
-      <aside v-if="theme.clay" class="groups panel">
+    <div class="grid min-h-0 flex-1 grid-cols-[180px_minmax(240px,1fr)_minmax(260px,1.1fr)] gap-2.5 p-2.5">
+      <aside v-if="theme.clay" class="groups panel flex flex-col gap-0.5 overflow-y-auto p-1.5">
         <ul class="sc-list sc-list--interactive">
           <li
             class="sc-list__item"
@@ -187,7 +194,10 @@ async function backToRoot(): Promise<void> {
           </li>
         </ul>
       </aside>
-      <aside v-else-if="theme.smartis" class="groups panel">
+      <aside
+        v-else-if="theme.smartis"
+        class="groups panel flex flex-col gap-0 overflow-y-auto p-1.5"
+      >
         <div class="s-list smartis-groups">
           <div
             class="s-list-item"
@@ -213,7 +223,7 @@ async function backToRoot(): Promise<void> {
           </div>
         </div>
       </aside>
-      <aside v-else class="groups panel">
+      <aside v-else class="groups panel flex flex-col gap-0.5 overflow-y-auto p-1.5">
         <button class="group-item" :class="{ active: clips.parentId === -1 }" @click="backToRoot">
           {{ t("main.groups.all") }}
         </button>
@@ -228,10 +238,15 @@ async function backToRoot(): Promise<void> {
         </button>
       </aside>
 
-      <section class="list panel" @keydown.esc="searchInput?.focus()">
-        <div v-if="clips.error" class="error-banner">{{ clips.error }}</div>
-        <div v-if="clips.loading" class="muted loading">{{ t("common.loading") }}</div>
-        <ul v-else-if="theme.clay" class="clay-clip-list sc-list sc-list--interactive">
+      <section class="list panel relative flex min-h-0 flex-col overflow-hidden" @keydown.esc="searchInput?.focus()">
+        <div
+          v-if="clips.error"
+          class="error-banner mx-2.5 mt-2.5 rounded-sm bg-app-danger/10 px-2 py-1.5 text-app-danger"
+        >
+          {{ clips.error }}
+        </div>
+        <div v-if="clips.loading" class="muted p-3">{{ t("common.loading") }}</div>
+        <ul v-else-if="theme.clay" class="clay-clip-list sc-list sc-list--interactive overflow-y-auto p-1.5">
           <li
             v-for="clip in clips.items"
             :key="clip.id"
@@ -252,13 +267,14 @@ async function backToRoot(): Promise<void> {
             </span>
             <span
               class="sc-list__meta"
+              :class="{ 'text-app-accent': clip.pinned }"
               :title="clip.pinned ? t('main.pin.on') : t('main.pin.off')"
             >
-              {{ clip.pinned ? "★" : "☆" }}
+              <Star :size="14" :fill="clip.pinned ? 'currentColor' : 'none'" />
             </span>
           </li>
         </ul>
-        <ul v-else-if="theme.smartis" class="s-list smartis-clips">
+        <ul v-else-if="theme.smartis" class="s-list smartis-clips overflow-y-auto">
           <li
             v-for="clip in clips.items"
             :key="clip.id"
@@ -280,29 +296,35 @@ async function backToRoot(): Promise<void> {
             </span>
             <span
               class="s-list-item__detail"
+              :class="{ 'text-app-accent': clip.pinned }"
               :title="clip.pinned ? t('main.pin.on') : t('main.pin.off')"
             >
-              {{ clip.pinned ? "★" : "☆" }}
+              <Star :size="14" :fill="clip.pinned ? 'currentColor' : 'none'" />
             </span>
           </li>
         </ul>
-        <ul v-else class="clip-list">
+        <ul v-else class="clip-list m-0 list-none overflow-y-auto p-0">
           <li
             v-for="clip in clips.items"
             :key="clip.id"
+            class="clip-row"
             :class="{ active: clip.id === clips.selectedId, pinned: clip.pinned }"
             tabindex="0"
             @click="clips.select(clip.id)"
             @keydown="onListKeydown($event, clip)"
           >
-            <div class="clip-head">
-              <span class="pin" :title="clip.pinned ? t('main.pin.on') : t('main.pin.off')">
-                {{ clip.pinned ? "★" : "☆" }}
+            <div class="clip-head flex items-center gap-2 text-meta">
+              <span class="pin flex items-center" :title="clip.pinned ? t('main.pin.on') : t('main.pin.off')">
+                <Star :size="13" :fill="clip.pinned ? 'currentColor' : 'none'" />
               </span>
               <span class="muted">{{ dateText(clip.date) }}</span>
-              <span v-if="clip.isGroup" class="badge">{{ t("main.badge.group") }}</span>
+              <span v-if="clip.isGroup" class="badge rounded-sm bg-app-surface-alt px-1">
+                {{ t("main.badge.group") }}
+              </span>
             </div>
-            <div class="clip-text">{{ firstLine(clip.text) || (clip.hasImage ? "" : t("main.noTextPreview")) }}</div>
+            <div class="clip-text mt-0.5 line-clamp-3">
+              {{ firstLine(clip.text) || (clip.hasImage ? "" : t("main.noTextPreview")) }}
+            </div>
           </li>
         </ul>
         <div v-if="!clips.loading && clips.items.length === 0" class="empty-state">
@@ -311,9 +333,9 @@ async function backToRoot(): Promise<void> {
         </div>
       </section>
 
-      <section class="preview panel">
+      <section class="preview panel flex min-h-0 flex-col gap-2.5 overflow-hidden p-2.5">
         <template v-if="clips.detail">
-          <div class="preview-actions" :class="{ 'preview-actions--dense': theme.clay }">
+          <div class="preview-actions flex flex-nowrap gap-1.5 overflow-x-auto">
             <AppButton small dense variant="primary" @click="clips.paste(clips.detail.id, false)">
               {{ t("main.preview.paste") }}
             </AppButton>
@@ -330,11 +352,17 @@ async function backToRoot(): Promise<void> {
               {{ t("common.delete") }}
             </AppButton>
           </div>
-          <div class="clip-text preview-text">{{ previewText }}</div>
-          <div class="formats">
+          <div class="clip-text preview-text flex-1 overflow-auto rounded-ctl p-2.5 font-mono">
+            {{ previewText }}
+          </div>
+          <div>
             <div class="muted">{{ t("main.preview.formats", { count: formatSummary.length }) }}</div>
-            <ul>
-              <li v-for="format in formatSummary" :key="format.name">
+            <ul class="mt-1 max-h-[120px] list-none overflow-y-auto p-0">
+              <li
+                v-for="format in formatSummary"
+                :key="format.name"
+                class="flex justify-between gap-3 text-meta"
+              >
                 <span>{{ format.name }}</span>
                 <span class="muted">{{ sizeText(format.size) }}</span>
               </li>
@@ -372,200 +400,40 @@ async function backToRoot(): Promise<void> {
 </template>
 
 <style scoped>
-.main-view {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
+/* 让 scoped 样式里的 @apply 能读到 main.css 里的 @theme token */
+@reference "../styles/main.css";
 
-.toolbar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
-  border-bottom: 1px solid var(--color-border);
-  background: var(--color-surface);
-}
-
-.search {
-  flex: 1;
-  width: auto;
-  min-width: 160px;
-}
-
-.mode-select {
-  flex: 0 0 auto;
-  width: 132px;
-}
-
-/* smartis：官方 s-* 组件的布局适配 */
-.smartis-mode {
-  flex: 0 0 auto;
-  width: 132px;
-}
-
-.smartis-groups {
-  gap: 0;
-}
-
-.smartis-clips {
-  overflow-y: auto;
-}
-
-.body {
-  flex: 1;
-  display: grid;
-  grid-template-columns: 180px minmax(240px, 1fr) minmax(260px, 1.1fr);
-  gap: 10px;
-  padding: 10px;
-  min-height: 0;
-}
-
-.groups {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 6px;
-  overflow-y: auto;
-}
+/* 状态类无法用工具类表达（父级状态 + 子元素），这里用 @apply 保持同一套刻度 */
 
 .group-item {
-  text-align: left;
-  background: transparent;
-  border-color: transparent;
-  padding: 6px 8px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  @apply truncate border-transparent bg-transparent text-left;
 }
 
 .group-item.active {
-  background: var(--color-surface-alt);
-  border-color: var(--color-accent);
+  @apply border-app-accent bg-app-surface-alt;
 }
 
-.list {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-  overflow: hidden;
-  position: relative;
+.clip-row {
+  @apply min-h-row border-b border-app-border px-3 py-1.5;
 }
 
-.loading {
-  padding: 12px;
+.clip-row:nth-child(even) {
+  @apply bg-app-surface-alt;
 }
 
-.clip-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  overflow-y: auto;
+.clip-row.active {
+  @apply bg-app-accent text-app-accent-text;
 }
 
-.clip-list li {
-  padding: 6px 10px;
-  border-bottom: 1px solid var(--color-border);
-  cursor: default;
+.clip-row.active .muted {
+  @apply text-inherit opacity-85;
 }
 
-/* SoftClay：官方 sc-list 自己带行影与间距，只补滚动与外层留白 */
-.clay-clip-list {
-  padding: 6px;
-  overflow-y: auto;
-}
-
-.clip-list li:nth-child(even) {
-  background: var(--color-surface-alt);
-}
-
-.clip-list li.active {
-  background: var(--color-accent);
-  color: var(--color-accent-contrast);
-}
-
-.clip-list li.active .muted {
-  color: inherit;
-  opacity: 0.85;
-}
-
-.clip-list li.pinned .pin {
-  color: var(--color-accent);
-}
-
-.clip-head {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-}
-
-.badge {
-  background: var(--color-surface-alt);
-  border-radius: var(--radius-sm);
-  padding: 0 4px;
-}
-
-.clip-text {
-  margin-top: 2px;
-  max-height: 3.6em;
-  overflow: hidden;
-}
-
-.preview {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 10px;
-  min-height: 0;
-  overflow: hidden;
-}
-
-.preview-actions {
-  display: flex;
-  flex-wrap: nowrap;
-  gap: 6px;
-  overflow-x: auto;
+.clip-row.pinned .pin {
+  @apply text-app-accent;
 }
 
 .preview-actions button {
-  white-space: nowrap;
-}
-
-/* 官方按钮比原来的裸按钮宽，小号一排也放不下时收窄间距，不换行 */
-.preview-actions--dense {
-  gap: 4px;
-}
-
-.preview-text {
-  flex: 1;
-  overflow: auto;
-  font-family: var(--font-mono);
-  white-space: pre-wrap;
-  word-break: break-word;
-  user-select: text;
-}
-
-.formats ul {
-  margin: 4px 0 0;
-  padding: 0;
-  list-style: none;
-  max-height: 120px;
-  overflow-y: auto;
-}
-
-.formats li {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 12px;
-}
-
-.error-banner {
-  margin: 8px;
-  padding: 6px 8px;
-  border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--color-danger) 12%, transparent);
-  color: var(--color-danger);
+  @apply whitespace-nowrap;
 }
 </style>

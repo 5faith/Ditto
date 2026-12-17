@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
 
+import { X } from "@lucide/vue";
+import { DialogContent, DialogDescription, DialogOverlay, DialogPortal, DialogRoot, DialogTitle } from "reka-ui";
+
 import AppButton from "../components/AppButton.vue";
 import AppSelect from "../components/AppSelect.vue";
 import AppSwitch from "../components/AppSwitch.vue";
@@ -12,6 +15,13 @@ import { useStatusStore } from "../stores/status";
 import { useThemeStore } from "../stores/theme";
 
 const emit = defineEmits<{ (event: "close"): void }>();
+
+/** Reka 负责 ESC / 遮罩点击 / 焦点陷阱，关闭时交回父组件。 */
+function onOpenChange(open: boolean): void {
+  if (!open) {
+    emit("close");
+  }
+}
 
 const settings = useSettingsStore();
 const status = useStatusStore();
@@ -249,10 +259,16 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
 </script>
 
 <template>
-  <div class="overlay" role="dialog" aria-modal="true" :aria-label="t('common.settings')">
-    <div class="dialog panel">
-      <header class="dialog-header">
-        <div v-if="clay" class="sc-segmented sc-segmented--block clay-tabs">
+  <DialogRoot :open="true" @update:open="onOpenChange">
+    <DialogPortal>
+      <DialogOverlay class="overlay fixed inset-0 z-20 bg-[rgba(12,16,22,0.45)]" />
+      <DialogContent
+        class="dialog panel fixed left-1/2 top-1/2 z-30 flex h-[min(560px,88vh)] w-[min(760px,92vw)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden"
+      >
+        <DialogTitle class="sr-only">{{ t("common.settings") }}</DialogTitle>
+        <DialogDescription class="sr-only">{{ t("common.settings") }}</DialogDescription>
+      <header class="dialog-header flex items-center border-b border-app-border">
+        <div v-if="clay" class="sc-segmented sc-segmented--block clay-tabs m-2 min-w-0 flex-1 overflow-x-auto">
           <label v-for="tab in tabs" :key="tab">
             <input
               type="radio"
@@ -264,7 +280,7 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
             <span class="sc-segmented__item">{{ t(`settings.tab.${tab}`) }}</span>
           </label>
         </div>
-        <div v-else-if="smartis" class="s-tabs smartis-tabs" role="tablist">
+        <div v-else-if="smartis" class="s-tabs smartis-tabs m-2 min-w-0 flex-1" role="tablist">
           <button
             v-for="tab in tabs"
             :key="tab"
@@ -276,10 +292,11 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
             {{ t(`settings.tab.${tab}`) }}
           </button>
         </div>
-        <nav v-else class="tabs">
+        <nav v-else class="flex min-w-0 flex-1 gap-1 p-2">
           <button
             v-for="tab in tabs"
             :key="tab"
+            class="h-ctl flex-1 border-transparent bg-transparent"
             :class="{ active: activeTab === tab }"
             @click="activeTab = tab"
           >
@@ -288,21 +305,27 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
         </nav>
         <AppButton
           v-if="clay || smartis"
-          small
-          class="dialog-close"
+          class="dialog-close m-2 ml-0 shrink-0"
           :aria-label="t('common.close')"
           @click="emit('close')"
         >
-          ✕
+          <X :size="15" />
         </AppButton>
-        <button v-else class="close" :aria-label="t('common.close')" @click="emit('close')">✕</button>
+        <button
+          v-else
+          class="close m-1.5 grid shrink-0 place-items-center border-transparent bg-transparent"
+          :aria-label="t('common.close')"
+          @click="emit('close')"
+        >
+          <X :size="15" />
+        </button>
       </header>
 
-      <div class="dialog-body">
-        <div v-if="settings.error" class="error-banner">{{ settings.error }}</div>
+      <div class="dialog-body flex-1 overflow-y-auto px-4 py-3.5">
+        <div v-if="settings.error" class="error-banner mb-2.5 rounded-sm bg-app-danger/10 px-2 py-1.5 text-app-danger">{{ settings.error }}</div>
 
-        <section v-if="activeTab === 'general'" class="form">
-          <div class="row">
+        <section v-if="activeTab === 'general'" class="form flex flex-col gap-2.5">
+          <div class="row grid grid-cols-[1fr_220px] items-center gap-2.5">
             <span>{{ t("settings.recordClipboard") }}</span>
             <AppSwitch
               :checked="status.monitoring"
@@ -311,8 +334,8 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
               @change="setMonitoring"
             />
           </div>
-          <p class="muted hint">{{ t("settings.recordClipboardHint") }}</p>
-          <div class="row">
+          <p class="muted hint m-0 text-meta">{{ t("settings.recordClipboardHint") }}</p>
+          <div class="row grid grid-cols-[1fr_220px] items-center gap-2.5">
             <span>{{ t("settings.autoStart") }}</span>
             <AppSwitch
               :checked="settings.form.autoStart"
@@ -321,7 +344,7 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
               @change="(value) => setToggle('autoStart', value)"
             />
           </div>
-          <label class="row">
+          <label class="row grid grid-cols-[1fr_220px] items-center gap-2.5">
             <span>{{ t("settings.maxClips") }}</span>
             <input
               v-model.number="settings.form.maxClips"
@@ -331,33 +354,33 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
               @input="settings.markDirty('maxClips')"
             />
           </label>
-          <div class="row">
+          <div class="row grid grid-cols-[1fr_220px] items-center gap-2.5">
             <span>{{ t("settings.dataDir") }}</span>
-            <div class="path-picker">
+            <div class="flex gap-1.5">
               <input
                 :value="settings.form.dataDir || dataDir"
                 type="text"
                 readonly
                 :title="settings.form.dataDir || dataDir"
+                class="min-w-0 flex-1"
                 :class="fieldClass"
               />
-              <AppButton small @click="chooseDataDir">{{ t("settings.browse") }}</AppButton>
+              <AppButton @click="chooseDataDir">{{ t("settings.browse") }}</AppButton>
             </div>
           </div>
-          <p class="muted hint">{{ t("settings.dataDirHint") }}</p>
+          <p class="muted hint m-0 text-meta">{{ t("settings.dataDirHint") }}</p>
           <p
             v-if="settings.form.dataDir && settings.form.dataDir !== dataDir"
-            class="muted hint"
+            class="muted hint m-0 text-meta"
           >
             {{ t("settings.dataDirRestart") }}
           </p>
         </section>
 
-        <section v-else-if="activeTab === 'quickpaste'" class="form">
-          <div class="row">
+        <section v-else-if="activeTab === 'quickpaste'" class="form flex flex-col gap-2.5">
+          <div class="row grid grid-cols-[1fr_220px] items-center gap-2.5">
             <span>{{ t("settings.hotkey") }}</span>
             <AppButton
-              small
               class="hotkey"
               :class="{ recording: recordingHotkey }"
               @click="startHotkeyRecording"
@@ -367,7 +390,7 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
               {{ recordingHotkey ? t("settings.hotkeyRecording") : settings.form.quickPasteHotkey }}
             </AppButton>
           </div>
-          <label class="row">
+          <label class="row grid grid-cols-[1fr_220px] items-center gap-2.5">
             <span>{{ t("settings.copyBufferCount") }}</span>
             <input
               v-model.number="settings.form.copyBufferCount"
@@ -378,7 +401,7 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
               @input="settings.markDirty('copyBufferCount')"
             />
           </label>
-          <div class="row">
+          <div class="row grid grid-cols-[1fr_220px] items-center gap-2.5">
             <span>{{ t("settings.autoPaste") }}</span>
             <AppSwitch
               :checked="settings.form.autoPaste"
@@ -387,7 +410,7 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
               @change="(value) => setToggle('autoPaste', value)"
             />
           </div>
-          <p class="muted hint">
+          <p class="muted hint m-0 text-meta">
             {{ t("settings.hotkeyHint") }}
             {{
               status.isSupported("hotkey")
@@ -397,8 +420,8 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
           </p>
         </section>
 
-        <section v-else-if="activeTab === 'capture'" class="form">
-          <label class="row">
+        <section v-else-if="activeTab === 'capture'" class="form flex flex-col gap-2.5">
+          <label class="row grid grid-cols-[1fr_220px] items-center gap-2.5">
             <span>{{ t("settings.ignoredFormats") }}</span>
             <input
               v-model="settings.form.ignoredFormats"
@@ -407,7 +430,7 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
               @input="settings.markDirty('ignoredFormats')"
             />
           </label>
-          <label class="row">
+          <label class="row grid grid-cols-[1fr_220px] items-center gap-2.5">
             <span>{{ t("settings.ignoredApps") }}</span>
             <input
               v-model="settings.form.ignoredApps"
@@ -416,7 +439,7 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
               @input="settings.markDirty('ignoredApps')"
             />
           </label>
-          <label class="row">
+          <label class="row grid grid-cols-[1fr_220px] items-center gap-2.5">
             <span>{{ t("settings.maxCaptureMb") }}</span>
             <input
               v-model.number="settings.form.maxCaptureMb"
@@ -428,8 +451,8 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
           </label>
         </section>
 
-        <section v-else-if="activeTab === 'appearance'" class="form">
-          <component :is="clay ? 'div' : 'label'" class="row">
+        <section v-else-if="activeTab === 'appearance'" class="form flex flex-col gap-2.5">
+          <component :is="clay ? 'div' : 'label'" class="row grid grid-cols-[1fr_220px] items-center gap-2.5">
             <span>{{ t("settings.theme") }}</span>
             <AppSelect
               :model-value="settings.form.theme"
@@ -438,7 +461,7 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
               @select="onThemeSelected"
             />
           </component>
-          <component :is="clay ? 'div' : 'label'" class="row">
+          <component :is="clay ? 'div' : 'label'" class="row grid grid-cols-[1fr_220px] items-center gap-2.5">
             <span>{{ t("settings.language") }}</span>
             <AppSelect
               :model-value="settings.form.language"
@@ -449,8 +472,8 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
           </component>
         </section>
 
-        <section v-else-if="activeTab === 'sync'" class="form">
-          <div class="row">
+        <section v-else-if="activeTab === 'sync'" class="form flex flex-col gap-2.5">
+          <div class="row grid grid-cols-[1fr_220px] items-center gap-2.5">
             <span>{{ t("settings.syncEnabled") }}</span>
             <AppSwitch
               :checked="settings.form.syncEnabled"
@@ -459,7 +482,7 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
               @change="(value) => setToggle('syncEnabled', value)"
             />
           </div>
-          <label class="row">
+          <label class="row grid grid-cols-[1fr_220px] items-center gap-2.5">
             <span>{{ t("settings.port") }}</span>
             <input
               v-model.number="settings.form.syncPort"
@@ -472,20 +495,20 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
           </label>
 
           <h3>{{ t("settings.syncServer") }}</h3>
-          <p class="muted hint">
+          <p class="muted hint m-0 text-meta">
             {{
               syncStatus?.running
                 ? t("settings.syncRunning", { port: syncStatus.port })
                 : t("settings.syncStopped")
             }}
           </p>
-          <p v-if="syncStatus?.running" class="muted hint">
+          <p v-if="syncStatus?.running" class="muted hint m-0 text-meta">
             {{ t("settings.syncAddressHint", { address: syncStatus.addresses.join(" / ") }) }}
           </p>
-          <p v-if="syncStatus?.error" class="hint bad">{{ syncStatus.error }}</p>
+          <p v-if="syncStatus?.error" class="hint bad m-0 text-meta">{{ syncStatus.error }}</p>
 
           <h3>{{ t("settings.syncClient") }}</h3>
-          <div class="row">
+          <div class="row grid grid-cols-[1fr_220px] items-center gap-2.5">
             <span>{{ t("settings.syncAuto") }}</span>
             <AppSwitch
               :checked="settings.form.autoSync"
@@ -494,7 +517,7 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
               @change="(value) => setToggle('autoSync', value)"
             />
           </div>
-          <label class="row">
+          <label class="row grid grid-cols-[1fr_220px] items-center gap-2.5">
             <span>{{ t("settings.syncPeer") }}</span>
             <input
               v-model="settings.form.syncPeer"
@@ -504,7 +527,7 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
               @input="settings.markDirty('syncPeer')"
             />
           </label>
-          <label class="row">
+          <label class="row grid grid-cols-[1fr_220px] items-center gap-2.5">
             <span>{{ t("settings.syncInterval") }}</span>
             <input
               v-model.number="settings.form.syncInterval"
@@ -515,12 +538,11 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
               @input="settings.markDirty('syncInterval')"
             />
           </label>
-          <p class="muted hint">{{ t("settings.syncAutoHint") }}</p>
-          <p class="muted hint">{{ lastSyncText }}</p>
+          <p class="muted hint m-0 text-meta">{{ t("settings.syncAutoHint") }}</p>
+          <p class="muted hint m-0 text-meta">{{ lastSyncText }}</p>
 
-          <div class="update">
+          <div class="flex flex-wrap items-center gap-2">
             <AppButton
-              small
               :disabled="syncRunning || !settings.form.syncPeer.trim()"
               @click="runSync"
             >
@@ -559,9 +581,8 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
           <p v-else class="muted">{{ t("common.notLoaded") }}</p>
 
           <h3>{{ t("settings.updates") }}</h3>
-          <div class="update">
+          <div class="flex flex-wrap items-center gap-2">
             <AppButton
-              small
               :disabled="updateState === 'checking' || updateState === 'installing'"
               @click="checkUpdate"
             >
@@ -571,7 +592,6 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
             <template v-else-if="updateInfo">
               <span>{{ t("settings.newVersion", { version: updateInfo.version }) }}</span>
               <AppButton
-                small
                 variant="primary"
                 :disabled="updateState === 'installing'"
                 @click="installUpdate"
@@ -584,14 +604,13 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
         </section>
       </div>
 
-      <footer class="dialog-footer">
+      <footer class="dialog-footer flex items-center gap-2 border-t border-app-border bg-app-surface-alt px-3 py-2">
         <span class="muted">
           {{ settings.isDirty ? t("settings.dirty") : t("settings.synced") }}
         </span>
-        <span class="spacer" />
-        <AppButton small @click="emit('close')">{{ t("common.close") }}</AppButton>
+        <span class="flex-1" />
+        <AppButton @click="emit('close')">{{ t("common.close") }}</AppButton>
         <AppButton
-          small
           variant="primary"
           :disabled="settings.saving || !settings.isDirty"
           @click="save"
@@ -599,152 +618,18 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
           {{ t("common.save") }}
         </AppButton>
       </footer>
-    </div>
-  </div>
+      </DialogContent>
+    </DialogPortal>
+  </DialogRoot>
 </template>
 
 <style scoped>
-.overlay {
-  position: fixed;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(12, 16, 22, 0.45);
-  z-index: 20;
-}
+/* 让 scoped 样式里的 @apply 能读到 main.css 里的 @theme token */
+@reference "../styles/main.css";
 
-.dialog {
-  display: flex;
-  flex-direction: column;
-  width: min(760px, 92vw);
-  height: min(560px, 88vh);
-  overflow: hidden;
-}
-
-.dialog-header {
-  display: flex;
-  align-items: center;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.tabs {
-  display: flex;
-  flex: 1;
-  min-width: 0;
-  gap: 2px;
-  padding: 6px;
-}
-
-.tabs button {
-  flex: 1 1 0;
-  min-width: 0;
-  background: transparent;
-  border-color: transparent;
-}
-
-.tabs button.active {
-  background: var(--color-surface-alt);
-  border-color: var(--color-accent);
-}
-
-.close {
-  margin: 6px;
-  background: transparent;
-  border-color: transparent;
-}
-
-.dialog-body {
-  flex: 1;
-  overflow-y: auto;
-  padding: 14px 16px;
-}
-
-.form {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.row {
-  display: grid;
-  grid-template-columns: 1fr 220px;
-  align-items: center;
-  gap: 10px;
-}
-
-.hint {
-  margin: 0;
-  font-size: 12px;
-}
-
-.form h3 {
-  margin: 8px 0 0;
-  font-size: 13px;
-}
-
-.path-picker {
-  display: flex;
-  gap: 6px;
-}
-
-.path-picker input {
-  flex: 1;
-  min-width: 0;
-}
-
-.diagnostics h3 {
-  margin: 10px 0 6px;
-  font-size: 13px;
-}
-
-.diagnostics ul {
-  margin: 0;
-  padding-left: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.ok {
-  color: var(--color-accent);
-  margin: 0 6px;
-}
-
-.bad {
-  color: var(--color-danger);
-  margin: 0 6px;
-}
-
-.update {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.hotkey {
-  font-family: var(--font-mono, monospace);
-}
-
-.hotkey.recording {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
-}
-
-/* ── SoftClay：官方 sc-* 组件的布局适配 ─────────────────────────────── */
-
-.clay-tabs {
-  flex: 1;
-  min-width: 0;
-  margin: 8px;
-  overflow-x: auto;
-}
-
-.smartis-tabs {
-  flex: 1;
-  min-width: 0;
-  margin: 8px;
+/* 状态类与结构选择器用 @apply，数值同样来自 geometry.css */
+.tab-item.active {
+  @apply border-app-accent bg-app-surface-alt;
 }
 
 /* s-tabs 的段宽固定 60px，长标签（英文）按内容放宽，避免文字溢出 */
@@ -754,29 +639,31 @@ async function onHotkeyKeydown(event: KeyboardEvent): Promise<void> {
   padding: 0 6px;
 }
 
-.dialog-close {
-  flex: 0 0 auto;
-  margin: 6px 8px 6px 0;
+.hotkey {
+  @apply font-mono;
 }
 
-.dialog-footer {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
-  border-top: 1px solid var(--color-border);
-  background: var(--color-surface-alt);
+.hotkey.recording {
+  @apply border-app-accent text-app-accent;
 }
 
-.spacer {
-  flex: 1;
+.form h3 {
+  @apply mt-2 text-body;
 }
 
-.error-banner {
-  margin-bottom: 10px;
-  padding: 6px 8px;
-  border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--color-danger) 12%, transparent);
-  color: var(--color-danger);
+.diagnostics h3 {
+  @apply mb-1.5 mt-2.5 text-body;
+}
+
+.diagnostics ul {
+  @apply m-0 flex list-disc flex-col gap-1 pl-[18px];
+}
+
+.ok {
+  @apply mx-1.5 text-app-accent;
+}
+
+.bad {
+  @apply mx-1.5 text-app-danger;
 }
 </style>

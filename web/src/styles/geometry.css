@@ -1,0 +1,275 @@
+/*
+ * 全应用唯一的尺寸层（长宽 / 间距 / 圆角 / 字号）。
+ *
+ * 约定：
+ *   1. 控件高度、控件内边距、圆角、字号、列表行高、开关与复选尺寸只在这里定义；
+ *   2. 主题文件（theme-*.css）只改颜色、阴影、材质，尺寸一律引用这里的变量，
+ *      不再写死数字，因此切换主题时工具栏、表单、列表、开关的尺寸完全一致；
+ *   3. 模板用 Tailwind 工具类消费同一批变量（h-ctl / px-ctl / rounded-ctl /
+ *      text-body / min-h-row），布局缝隙用 Tailwind 内置刻度（6/8/10/12px）。
+ * 官方组件（SoftClay 的 sc-*、smartis 的 s-*）是移动端尺寸，也在本文件末尾
+ * 统一归一，只引用下面的 token。
+ */
+
+:root {
+  /* 控件：按钮 / 输入框 / 下拉触发器 */
+  --ctl-h: 28px;
+  --ctl-h-sm: 24px;
+  --ctl-pad-x: 12px;
+  --ctl-pad-x-sm: 9px;
+  --ctl-radius: 8px;
+
+  /* 字体：正文与两档辅助文字 */
+  --font-body-size: 13px;
+  --font-meta-size: 12px;
+  --font-tiny-size: 11px;
+
+  /* 容器 */
+  --panel-radius: 10px;
+
+  /* 列表行 */
+  --row-min-h: 44px;
+
+  /* 开关 / 复选 / 标签 */
+  --switch-w: 36px;
+  --switch-h: 18px;
+  --switch-knob: 16px;
+  --switch-pad: 1px;
+  --switch-travel: 18px;
+  --switch-dot: 8px;
+  --check-size: 16px;
+  --tag-h: 20px;
+
+  /* 圆角别名：旧的 --radius-sm/md 继续可用，数值由上面推导 */
+  --radius-sm: 6px;
+  --radius-md: var(--panel-radius);
+}
+
+/* Tailwind 别名：让工具类直接消费上面的数值，模板里不出现魔法数字 */
+@theme {
+  --spacing-ctl: var(--ctl-h);
+  --spacing-ctl-sm: var(--ctl-h-sm);
+  --spacing-ctl-px: var(--ctl-pad-x);
+  --spacing-ctl-px-sm: var(--ctl-pad-x-sm);
+  --spacing-row: var(--row-min-h);
+  --spacing-switch-w: var(--switch-w);
+  --spacing-switch-h: var(--switch-h);
+  --spacing-switch-knob: var(--switch-knob);
+  --spacing-check: var(--check-size);
+
+  --radius-ctl: var(--ctl-radius);
+  --radius-panel: var(--panel-radius);
+
+  --text-body: var(--font-body-size);
+  --text-meta: var(--font-meta-size);
+  --text-tiny: var(--font-tiny-size);
+}
+
+/* ── 官方组件归一：SoftClay ─────────────────────────────────────────── */
+
+html[data-theme-style="softclay"] .sc-button,
+html[data-theme-style="softclay"] .sc-select__trigger {
+  height: var(--ctl-h);
+  min-width: 0;
+  padding: 0 var(--ctl-pad-x);
+  font-size: var(--font-body-size);
+  border-radius: var(--ctl-radius);
+}
+
+html[data-theme-style="softclay"] .sc-button--sm {
+  height: var(--ctl-h-sm);
+  padding: 0 var(--ctl-pad-x-sm);
+  font-size: var(--font-meta-size);
+}
+
+html[data-theme-style="softclay"] .sc-input {
+  height: var(--ctl-h);
+  padding: 0 var(--ctl-pad-x-sm);
+  font-size: var(--font-body-size);
+  border-radius: var(--ctl-radius);
+}
+
+html[data-theme-style="softclay"] .sc-switch input,
+html[data-theme-style="softclay"] .sc-switch__track {
+  width: var(--switch-w);
+  height: var(--switch-h);
+}
+
+html[data-theme-style="softclay"] .sc-switch__track {
+  padding: var(--switch-pad);
+}
+
+html[data-theme-style="softclay"] .sc-switch__thumb {
+  width: var(--switch-knob);
+  height: var(--switch-knob);
+}
+
+html[data-theme-style="softclay"] .sc-switch input:checked + .sc-switch__track .sc-switch__thumb {
+  transform: translateX(var(--switch-travel));
+}
+
+html[data-theme-style="softclay"] .sc-check__box {
+  width: var(--check-size);
+  height: var(--check-size);
+  margin-top: 2px;
+}
+
+html[data-theme-style="softclay"] .sc-check__box::after {
+  width: 4px;
+  height: 7px;
+}
+
+html[data-theme-style="softclay"] .sc-segmented__item {
+  height: var(--ctl-h);
+  padding: 0 var(--ctl-pad-x);
+  font-size: var(--font-meta-size);
+}
+
+/* 列表行：列表是纵向 flex 容器，行必须禁止收缩，否则行高被压扁 */
+html[data-theme-style="softclay"] .sc-list__item {
+  flex: none;
+  height: auto;
+  min-height: var(--row-min-h);
+  padding: 6px var(--ctl-pad-x);
+  gap: 10px;
+}
+
+html[data-theme-style="softclay"] .sc-list__main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+html[data-theme-style="softclay"] .sc-list__title {
+  display: block;
+  font-size: var(--font-body-size);
+  line-height: 1.4;
+}
+
+html[data-theme-style="softclay"] .sc-list__desc {
+  display: block;
+  font-size: var(--font-meta-size);
+  line-height: 1.3;
+  -webkit-line-clamp: 1;
+}
+
+html[data-theme-style="softclay"] .sc-select__option {
+  padding: 6px 12px 6px 14px;
+  font-size: var(--font-body-size);
+}
+
+html[data-theme-style="softclay"] .sc-tag {
+  height: var(--tag-h);
+  font-size: var(--font-tiny-size);
+}
+
+/* ── 官方组件归一：smartis ──────────────────────────────────────────── */
+
+html[data-theme-style="smartis"] .s-btn,
+html[data-theme-style="smartis"] .s-btn--sm {
+  height: var(--ctl-h);
+  min-width: 0;
+  padding: 0 var(--ctl-pad-x);
+  font-size: var(--font-body-size);
+  border-radius: var(--ctl-radius);
+}
+
+html[data-theme-style="smartis"] .s-btn--sm {
+  height: var(--ctl-h-sm);
+  padding: 0 var(--ctl-pad-x-sm);
+  font-size: var(--font-meta-size);
+}
+
+html[data-theme-style="smartis"] .s-textfield,
+html[data-theme-style="smartis"] .s-search-field {
+  height: var(--ctl-h);
+  padding: 0 var(--ctl-pad-x-sm);
+  font-size: var(--font-body-size);
+  border-radius: var(--ctl-radius);
+}
+
+/* 页签：铺满一行、等分 */
+html[data-theme-style="smartis"] .s-tabs {
+  display: flex;
+  width: 100%;
+  height: var(--ctl-h);
+  border-radius: var(--ctl-radius);
+}
+
+html[data-theme-style="smartis"] .s-tabs > button {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  height: 100%;
+  font-size: var(--font-body-size);
+  line-height: var(--ctl-h);
+}
+
+html[data-theme-style="smartis"] .s-switch {
+  width: var(--switch-w);
+  height: var(--switch-h);
+}
+
+html[data-theme-style="smartis"] .s-switch::before {
+  width: var(--switch-knob);
+  height: var(--switch-knob);
+  top: var(--switch-pad);
+  left: calc(var(--switch-pad) + var(--pos, 0) * var(--switch-travel));
+}
+
+html[data-theme-style="smartis"] .s-switch::after {
+  width: var(--switch-dot);
+  height: var(--switch-dot);
+  margin-top: calc(var(--switch-dot) / -2);
+  left: calc(var(--switch-w) - var(--switch-dot) - 6px);
+  border: 0;
+  background: #d9d9d9;
+}
+
+html[data-theme-style="smartis"] .s-switch:checked::after {
+  left: 6px;
+  background: #6f9bfd;
+}
+
+html[data-theme-style="smartis"] .s-check {
+  width: var(--check-size);
+  height: var(--check-size);
+}
+
+html[data-theme-style="smartis"] .s-list-item {
+  flex: none;
+  height: auto;
+  min-height: var(--row-min-h);
+  padding: 6px var(--ctl-pad-x);
+  gap: 10px;
+}
+
+html[data-theme-style="smartis"] .s-list-item__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+html[data-theme-style="smartis"] .s-list-item__title {
+  font-size: var(--font-body-size);
+  line-height: 1.4;
+}
+
+html[data-theme-style="smartis"] .s-list-item__subtitle {
+  font-size: var(--font-meta-size);
+  line-height: 1.3;
+}
+
+html[data-theme-style="smartis"] .s-menu > button {
+  height: var(--ctl-h-sm);
+  padding: 0 var(--ctl-pad-x-sm);
+  font-size: var(--font-body-size);
+}
+
+html[data-theme-style="smartis"] .s-tag {
+  height: var(--tag-h);
+  font-size: var(--font-tiny-size);
+}
