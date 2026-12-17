@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<Ditto_Language_File Version = "1" Author = "Kiss Dénes László" Notes = "2018. 09. 12.; https://fuszerez.hu" LanguageCode = "hun">
-	<Ditto_Right_Click_Menu>
+<RDitto_Language_File Version = "1" Author = "Kiss Dénes László" Notes = "2018. 09. 12.; https://fuszerez.hu" LanguageCode = "hun">
+	<RDitto_Right_Click_Menu>
 		<Item English_Text = "Groups" ID = "-1">Csoportok</Item>
 		<Item English_Text = "New Group	Ctrl-F7" ID = "32811">Új csoport CTRL+F7</Item>
 		<Item English_Text = "New Group Selection	F7" ID = "32812">Új csoport kiválasztása F7</Item>
@@ -127,8 +127,8 @@
 		<Item English_Text = "Save Current Clipboard" ID = "32905">A jelenlegi vágólap mentése</Item>	
 		<Item English_Text = "Import" ID = "">Import</Item>	
 		
-	</Ditto_Right_Click_Menu>
-	<Ditto_Clip_Properties>
+	</RDitto_Right_Click_Menu>
+	<RDitto_Clip_Properties>
 		<Item English_Text = "Hot Key" ID = "2039">Gyorsbillentyű</Item>
 		<Item English_Text = "Date" ID = "2040">Dátum</Item>
 		<Item English_Text = "Never Auto Delete" ID = "1025">Soha automatikus törlés</Item>
@@ -145,9 +145,9 @@
 		<Item English_Text = "Last Used" ID = "2043">Utoljára használt</Item>
 		<Item English_Text = "Quick Paste Text" ID = "2125">Szöveg gyors beillesztése</Item>
 				
-	</Ditto_Clip_Properties>
-	<Ditto_Options_General>
-		<Item English_Text = "Start Ditto on System Startup" ID = "2004">Indítás a rendszer indításakor</Item>
+	</RDitto_Clip_Properties>
+	<RDitto_Options_General>
+		<Item English_Text = "Start RDitto on System Startup" ID = "2004">Indítás a rendszer indításakor</Item>
 		<Item English_Text = "Display Icon in System Tray" ID = "2003">Az ikon megjelenítése az értesítési területen</Item>
 		<Item English_Text = "Maximum Number of Saved Copies" ID = "2008">A mentett másolatok maximális száma</Item>
 		<Item English_Text = "Paste Entries Expire after" ID = "2009">Az adatok beillesztése lejár</Item>
@@ -157,7 +157,7 @@
 		<Item English_Text = "Allow Duplicates" ID = "1037">Duplikátumok engedélyezése</Item>
 		<Item English_Text = "Update Clip Order On Paste" ID = "1038">Duplázási bejegyzések engedélyezése</Item>
 		<Item English_Text = "Save Multi-Pastes" ID = "1039">Több bejegyzés beillesztése új bejegyzésként</Item>
-		<Item English_Text = "Hide Ditto on Hot Key if Ditto is Visible" ID = "1040">Csökkentse a lista nézetet a billentyűparancs segítségével</Item>
+		<Item English_Text = "Hide RDitto on Hot Key if RDitto is Visible" ID = "1040">Csökkentse a lista nézetet a billentyűparancs segítségével</Item>
 		<Item English_Text = "Amount of text to save for description" ID = "2044">A szöveg rövid tartalma</Item>
 		<Item English_Text = "On copy play the sound" ID = "2045">A másolásnál játssza le a hangot</Item>
 		<Item English_Text = "Play" ID = "2034">Lejátszás</Item>
@@ -168,7 +168,7 @@
 		<Item English_Text = "Language" ID = "2069">Nyelv</Item>
 		<Item English_Text = "Ignore copies that occur X milliseconds from the last copy (1000 ms = 1 sec)" ID = "2072">Az utolsó (1000 ms=1 s) után eltelt, X ms után készített másolatok figyelmen kívül hagyása</Item>
 		<Item English_Text = "About Language" ID = "2073">A nyelvről</Item>
-		<Item English_Text = "Ensure Ditto is always connected to the clipboard" ID = "1042">Ellenőrizze, hogy a Ditto mindig csatlakoztatva van-e a Vágólaphoz</Item>
+		<Item English_Text = "Ensure RDitto is always connected to the clipboard" ID = "1042">Ellenőrizze, hogy a RDitto mindig csatlakoztatva van-e a Vágólaphoz</Item>
 		<Item English_Text = "General" ID = "-1" PropertyPage = "true">Általános</Item>
 		<Item English_Text = "Multi-Paste clip separator ([LF] = line feed)" ID = "2090">Elválasztó több bejegyzés beillesztésekor ([LF] = line break)</Item>
 		
@@ -177,8 +177,8 @@
 		<Item English_Text = "Include" ID = "2095">Beleértve</Item>
 		<Item English_Text = "Exclude" ID = "2096">Kizárva</Item>
 		
-	</Ditto_Options_General>
-	<Ditto_Options_Supported_Types>
+	</RDitto_Options_General>
+	<RDitto_Options_Supported_Types>
 		<Item English_Text = "Add" ID = "1015">Hozzáad</Item>
 		<Item English_Text = "Delete" ID = "1016">Töröl</Item>
 		<Item English_Text = "Supported Types" ID = "-1" PropertyPage = "true">Támogatott típusok</Item>
@@ -188,9 +188,9 @@
 		<Item English_Text = "Primary Clipboard Types" ID = "2145">Az elsődleges vágólap típusai</Item>
 		<Item English_Text = "Custom Clipboard Type" ID = "2130">Az egyéni vágólap típus</Item>
 		
-	</Ditto_Options_Supported_Types>
-	<Ditto_Options_Shortcuts>
-		<Item English_Text = "Activate Ditto" ID = "2048">Aktiválja a Ditto-t</Item>
+	</RDitto_Options_Supported_Types>
+	<RDitto_Options_Shortcuts>
+		<Item English_Text = "Activate RDitto" ID = "2048">Aktiválja a RDitto-t</Item>
 		<Item English_Text = "Win" ID = "2035">Win</Item>
 		<Item English_Text = "Named Copy" ID = "2049">Nevesített másolat</Item>
 		<Item English_Text = "Win" ID = "2036">Win</Item>
@@ -226,18 +226,18 @@
 		<Item English_Text = "Move clips to the top of the list on paste" ID = "1043">Mozgassa a kivágásokat a beillesztett lista tetejére</Item>
 		
 		//Added 12/17/16
-		<Item English_Text = "Aktiválja a Ditto-t" ID = "2064"></Item>
-		<Item English_Text = "Aktiválja a Ditto-t" ID = "2066"></Item>
+		<Item English_Text = "Aktiválja a RDitto-t" ID = "2064"></Item>
+		<Item English_Text = "Aktiválja a RDitto-t" ID = "2066"></Item>
 		
 		<Item English_Text = "Win" ID = "2063">WIN</Item>
 		<Item English_Text = "Win" ID = "2065">WIN</Item>
 		<Item English_Text = "Save Current Clipboard" ID = "2062">A jelenlegi Vágólap mentése</Item>
 		<Item English_Text = "Win" ID = "2047">WIN</Item>
 		
-		<Item English_Text = "Use currently selected group in Ditto's UI for last ten copies" ID = "1044">Használja a kiválasztott csoportot a Ditto legutóbbi 10 másolatkezelő felhasználói felületén</Item>
+		<Item English_Text = "Use currently selected group in RDitto's UI for last ten copies" ID = "1044">Használja a kiválasztott csoportot a RDitto legutóbbi 10 másolatkezelő felhasználói felületén</Item>
 		
-	</Ditto_Options_Shortcuts>
-	<Ditto_Options_Quick_Paste>
+	</RDitto_Options_Shortcuts>
+	<RDitto_Options_Quick_Paste>
 		<Item English_Text = "History Starts at the Top of the list (vs. Bottom)" ID = "1042">A történet a lista tetején kezdődik (alulról helyett)</Item>
 		<Item English_Text = "Use Ctrl - Num for first ten copy hot keys" ID = "1033">Használja a Ctrl+Num billentyűt az első tíz másolás gyorsbillentyűhöz rendelésére</Item>
 		<Item English_Text = "Show text for first ten copy hot keys" ID = "1034">Az első tíz másolás gyorsbillentyűjének szöveges megjelenítése</Item>
@@ -276,8 +276,8 @@
 		<Item English_Text = "Show indicator a clip has been pasted" ID = "2043">Jelölje meg a mellékelt kivágást</Item>
 		
 		
-	</Ditto_Options_Quick_Paste>	
-	<Ditto_Options_Friends>
+	</RDitto_Options_Quick_Paste>	
+	<RDitto_Options_Friends>
 		<Item English_Text = "When you receive a sent copy if their ip or computer name is in this list then it will be put on the clipboard.  Otherwise it will be in the saved clips to use at a later time." ID = "2052">Ha a kivágást IP-címről vagy egy olyan számítógépről küldi, amelynek neve szerepel ebben a listában, akkor a kivágás a vágólapra kerül. Ellenkező esetben a későbbi felhasználásra tárolódik.</Item>
 		<Item English_Text = "IP/Computer Names seperated by commas" ID = "2053">IP-címek/számítógép nevek pontosvesszővel elválasztva (;)</Item>
 		<Item English_Text = "Disable Receiving Clips" ID = "2026">A bejegyzések beérkezésének letiltása</Item>
@@ -294,14 +294,14 @@
 		<Item English_Text = "Request using Host Name" ID = "2129">Kérje a gazdagép nevét</Item>
 		<Item English_Text = "Remote Files" ID = "2128">Távoli fájlok</Item>
 			
-	</Ditto_Options_Friends>
-	<Ditto_Options_Friends_Detail>
+	</RDitto_Options_Friends>
+	<RDitto_Options_Friends_Detail>
 		<Item English_Text = "Send All Copies to this friend" ID = "1015">Küldje el az összes példányt ennek az ismerősnek</Item>
 		<Item English_Text = "IP/Name" ID = "2052">IP/Név</Item>
 		<Item English_Text = "Description" ID = "2053">Leírás</Item>
 		<Item English_Text = "Friend Details" ID = "-1">Ismerős adatai</Item>
-	</Ditto_Options_Friends_Detail>
-	<Ditto_Options_Stats>
+	</RDitto_Options_Friends_Detail>
+	<RDitto_Options_Stats>
 		<Item English_Text = "Odometer" ID = "2052">Távolságmérő</Item>
 		<Item English_Text = "Trip Odometer" ID = "2053">Utazásmérő</Item>
 		<Item English_Text = "Copies" ID = "2054">Másolatok</Item>
@@ -318,8 +318,8 @@
 		<Item English_Text = "Clips received" ID = "2067">Kivágás fogadása</Item>
 		<Item English_Text = "Since Last Start" ID = "2068">Az utolsó indítás óta</Item>
 		<Item English_Text = "Stats" ID = "-1" PropertyPage = "true">Statisztikák</Item>
-	</Ditto_Options_Stats>
-	<Ditto_Options_Supported_Types_Add>
+	</RDitto_Options_Stats>
+	<RDitto_Options_Supported_Types_Add>
 		<Item English_Text = "Main Types" ID = "2052">Fő típusok</Item>
 		<Item English_Text = "Custom Type" ID = "2053">Egyéni típus</Item>
 		<Item English_Text = "Add" ID = "1020">Hozzá ad</Item>
@@ -328,34 +328,34 @@
 		<Item English_Text = "Add" ID = "1021">Hozzá ad</Item>
 		<Item English_Text = "Cancel" ID = "2">Mégse</Item>
 		<Item English_Text = "Add Supported Type" ID = "-1"></Item>
-	</Ditto_Options_Supported_Types_Add>
-	<Ditto_Move_To_Groups>
+	</RDitto_Options_Supported_Types_Add>
+	<RDitto_Move_To_Groups>
 		<Item English_Text = "New Group" ID = "1040">Új csoport</Item>
 		<Item English_Text = "OK" ID = "1">OK</Item>
 		<Item English_Text = "Cancel" ID = "2">Mégse</Item>
 		<Item English_Text = "Move to Group" ID = "-1">Áthelyezés a csoportba</Item>
-	</Ditto_Move_To_Groups>
-	<Ditto_String_Table>
+	</RDitto_Move_To_Groups>
+	<RDitto_String_Table>
 		<Item English_Text = "General" ID = "GeneralTitle">Általános</Item>
 		<Item English_Text = "Supported Types" ID = "SupportedTypesTitle">Támogatott típusok</Item>
 		<Item English_Text = "Stats" ID = "StatsTitle">Statisztikák</Item>
 		<Item English_Text = "Friends" ID = "FriendsTitle">Ismerősök</Item>
 		<Item English_Text = "Quick Paste" ID = "QuickPasteTitle">Gyors beillesztés</Item>
 		<Item English_Text = "Keyboard Shortcuts" ID = "KeyboardShortcutsTitle">Gyorsbillentyűk</Item>
-		<Item English_Text = "About Ditto" ID = "AboutTitle">Ditto-ról</Item>
+		<Item English_Text = "About RDitto" ID = "AboutTitle">RDitto-ról</Item>
 		<Item English_Text = "Error Opening Database." ID = "Error_Opening_Database">Hiba az adatbázis megnyitása közben.</Item>
-		<Item English_Text = "Unable to initialize DAO/Jet db engine.\nSelect YES to download DAO from http://ditto-cp.sourceforge.net/dao_setup.exe\n\nRestart Ditto after installation of DAO." ID = "Error_Init_Dao">DAO/Jet adatbázis inicializálás sikertelen\n Kattintson az Igen gombra a DAO letöltéséhez a http://ditto-cp.sourceforge.net/dao_setup.exe helyről.\n\n A DAO telepítése után indítsa újra a Ditto-t.</Item>
+		<Item English_Text = "Unable to initialize DAO/Jet db engine.\nSelect YES to download DAO from http://rditto-cp.sourceforge.net/dao_setup.exe\n\nRestart RDitto after installation of DAO." ID = "Error_Init_Dao">DAO/Jet adatbázis inicializálás sikertelen\n Kattintson az Igen gombra a DAO letöltéséhez a http://rditto-cp.sourceforge.net/dao_setup.exe helyről.\n\n A DAO telepítése után indítsa újra a RDitto-t.</Item>
 		<Item English_Text = "Unrecognized Database Format" ID = "Database_Format">Ismeretlen adatbázis formátum</Item>
 		<Item English_Text = "the file will be renamed" ID = "File_Renamed">a fájl át lesz nevezve</Item>
 		<Item English_Text = "and a new database will be created" ID = "New_Database">és létrehoz egy új adatbázist</Item>
-		<Item English_Text = "Updates available for Ditto.\nVisit ditto-cp.sourceforge.net for details\n\nRunning Version" ID = "Updates_Available">A Ditto új verziója elérhető.\n Részletek a ditto-cp.sourceforge.net\n\nA telepített verzió jelenleg</Item>
+		<Item English_Text = "Updates available for RDitto.\nVisit rditto-cp.sourceforge.net for details\n\nRunning Version" ID = "Updates_Available">A RDitto új verziója elérhető.\n Részletek a rditto-cp.sourceforge.net\n\nA telepített verzió jelenleg</Item>
 		<Item English_Text = "Update Version" ID = "Update_Version">Frissítse a verziót</Item>
 		<Item English_Text = "Download updated version?" ID = "Download_Update">Frissített verzió letöltése</Item>			
 		<Item English_Text = "No updates available" ID = "No_Updates">Nincs frissítés</Item>			
 		<Item English_Text = "This will remove all Copy Entries!\n\nContinue?" ID = "Remove_All">Ez eltávolítja az összes másolási bejegyzést!\n\nFolytatja?</Item>
 		<Item English_Text = "Disconnect from Clipboard" ID = "Disconnect_Clipboard">Kilépés a vágólapról</Item>
 		<Item English_Text = "Connect to Clipboard" ID = "Connect_Clipboard">Csatlakozás a vágólaphoz</Item>
-		<Item English_Text = "Unable to initialize DAO/Jet db engine.  DAO will now be installed.\n\nRestart Ditto after installation of DAO." ID = "Error_Init_Dao_Intall">A DAO/Jet adatbázis-motor inicializálása sikertelen.\nDAO telepítésre kerül.\n\n A DAO telepítése után a Ditto-t újra kell indítani.</Item>
+		<Item English_Text = "Unable to initialize DAO/Jet db engine.  DAO will now be installed.\n\nRestart RDitto after installation of DAO." ID = "Error_Init_Dao_Intall">A DAO/Jet adatbázis-motor inicializálása sikertelen.\nDAO telepítésre kerül.\n\n A DAO telepítése után a RDitto-t újra kell indítani.</Item>
 		<Item English_Text = "NO TARGET" ID = "No_Target">NINCS CÉLPONT</Item>
 		
 		//New strings added in 3.6 6-9-06
@@ -378,15 +378,15 @@
 		<Item English_Text = "Error saving clip" ID = "ErrorSaving">Hiba történt a kivágás mentése közben</Item>
 		<Item English_Text = "New" ID = "Új"></Item>
 		<Item English_Text = "Save, Close and place on clipboard" ID = "Save_Close">Mentés, Bezárás és elhelyezés a vágólapra</Item>
-		<Item English_Text = "Ditto Edit" ID = "Ditto_Edit">Ditto Szerkesztés</Item>
-		<Item English_Text = "Ditto - Named Paste" ID = "Named_Paste_Title">Ditto - A név beillesztése</Item>
+		<Item English_Text = "RDitto Edit" ID = "RDitto_Edit">RDitto Szerkesztés</Item>
+		<Item English_Text = "RDitto - Named Paste" ID = "Named_Paste_Title">RDitto - A név beillesztése</Item>
 		<Item English_Text = "Error loading data" ID = "Named_Paste_Error1">Hiba az adatok beillesztése során</Item>
 		<Item English_Text = "Error finding clip with QuickPaste Text of" ID = "Named_Paste_Error2">Hiba történt a vágólap bejegyzésének szövegbevitelével</Item>
 		<Item English_Text = "Exception finding the clip" ID = "Named_Paste_Error3">Kivétel a kivágás megtalálása esetén</Item>
-		<Item English_Text = "Ditto - Named Copy" ID = "Named_Copy_Title">Ditto - Nevezett másolat</Item>
+		<Item English_Text = "RDitto - Named Copy" ID = "Named_Copy_Title">RDitto - Nevezett másolat</Item>
 		<Item English_Text = "Error saving Named Copy to Database" ID = "Named_Copy_Error1">Hiba történt a nevezett másolat adatbázisba másolása során</Item>
 		<Item English_Text = "Exception saving Named Copy" ID = "Named_Copy_Error2">Kivétel a nevezett másolat mentésekor</Item>
-		<Item English_Text = "Ditto did not receive a copy" ID = "Named_Copy_Error3">Ditto nem kapta meg a másolatot</Item> 
+		<Item English_Text = "RDitto did not receive a copy" ID = "Named_Copy_Error3">RDitto nem kapta meg a másolatot</Item> 
 		
 		//New strings added in 3.17 2-28-10
 		<Item English_Text = "Add-Ins" ID = "Add_Ins">Bővítmények</Item> 
@@ -411,17 +411,17 @@
 		
 		<Item English_Text = "[Disconnected]" ID = "disconnected">[Szétkapcsolva]</Item>
 		
-		<Item English_Text = "Ditto is running minimized, Ditto can be opened by hot keys or by clicking the task tray icon" ID = "StartuMsg">A Ditto minimalizálva lett, gyorsbillentyűkkel vagy a tálcán lévő ikonra történő kattintással nyitható meg</Item>
+		<Item English_Text = "RDitto is running minimized, RDitto can be opened by hot keys or by clicking the task tray icon" ID = "StartuMsg">A RDitto minimalizálva lett, gyorsbillentyűkkel vagy a tálcán lévő ikonra történő kattintással nyitható meg</Item>
 		
 		<Item English_Text = "There are no results for" ID = "NoSearchResults">Nincs eredmény</Item>
 				
-	</Ditto_String_Table>
-	<Ditto_Options_Sheet>
+	</RDitto_String_Table>
+	<RDitto_Options_Sheet>
 		<Item English_Text = "OK" ID = "1">OK</Item>
 		<Item English_Text = "Cancel" ID = "2">Mégse</Item>
 		<Item English_Text = "Apply" ID = "12321">Alkalmaz</Item>
-	</Ditto_Options_Sheet>
-	<Ditto_Tray_Icon_Menu>
+	</RDitto_Options_Sheet>
+	<RDitto_Tray_Icon_Menu>
 		<Item English_Text = "Show Quick Paste" ID = "32773">Gyors beillesztés megjelenítése</Item>
 		<Item English_Text = "Options" ID = "32771">Lehetőségek</Item>
 		<Item English_Text = "Help" ID = "32843">Súgó</Item>
@@ -440,10 +440,10 @@
 		//Added 12/17/16
 		<Item English_Text = "Fixup Sticky Clip Order" ID = "32909">Javítsa ki a mellékelt kivágások sorrendjét</Item>		
 		<Item English_Text = "Save Current Clipboard" ID = "32904">A jelenlegi vágólap mentése</Item>
-	</Ditto_Tray_Icon_Menu>
+	</RDitto_Tray_Icon_Menu>
 
 	//Added in 9-11-09
-	<Ditto_Options_CopyBuffers>
+	<RDitto_Options_CopyBuffers>
 		<Item English_Text = "Copy Buffer 1" ID = "2088">Másoló puffer 1</Item>
 		<Item English_Text = "Copy" ID = "2079">Másol</Item>
 		<Item English_Text = "Paste" ID = "2080">Beilleszt</Item>
@@ -470,9 +470,9 @@
 		<Item English_Text = "Win" ID = "2100">WIN</Item>
 		<Item English_Text = "Win" ID = "2102">WIN</Item>
 		<Item English_Text = "Win" ID = "2106">WIN</Item>
-	</Ditto_Options_CopyBuffers>
+	</RDitto_Options_CopyBuffers>
 	
-	<Ditto_GlobalHotKeys>
+	<RDitto_GlobalHotKeys>
 		<Item English_Text = "Global Hot Keys" ID = "-1">Általános billentyűparancsok</Item>
 		<Item English_Text = "Close" ID = "2">Bezár</Item>
 		<Item English_Text = "(Clip) " ID = "(Clip)">(Kivágás)</Item>
@@ -481,19 +481,19 @@
 		<Item English_Text = "Description" ID = "Description">Leírás</Item>
 		<Item English_Text = "HotKey" ID = "HotKey">Gyorsbillentyű</Item>
 		<Item English_Text = "Registered" ID = "Registered">Regisztrált</Item>
-	</Ditto_GlobalHotKeys>
+	</RDitto_GlobalHotKeys>
 
 	//Added 1/10/15
-	<Ditto_Groups_Right_Click_Menu>
+	<RDitto_Groups_Right_Click_Menu>
 		<Item English_Text = "New Sub Group" ID = "32896">Új alcsoport</Item>
 		<Item English_Text = "Delete Group" ID = "32897">Csoport törlése</Item>
 		<Item English_Text = "Properties" ID = "32898">Tulajdonságok</Item>	
-	</Ditto_Groups_Right_Click_Menu>
+	</RDitto_Groups_Right_Click_Menu>
 	
 	//Added 1/10/15
-	<Ditto_DeleteClipData>
+	<RDitto_DeleteClipData>
 		<Item English_Text = "Delete Clip Data" ID = "-1">Kivágás adatainak törlése</Item>
-		<Item English_Text = "Each clip in Ditto is made of multiple clipboard items, all clipboard items in Ditto are listed below." ID = "2126">Minden Ditto kivágás több vágólap objektumból készül, a Ditto összes vágólap eleme az alábbiakban látható.</Item>
+		<Item English_Text = "Each clip in RDitto is made of multiple clipboard items, all clipboard items in RDitto are listed below." ID = "2126">Minden RDitto kivágás több vágólap objektumból készül, a RDitto összes vágólap eleme az alábbiakban látható.</Item>
 		<Item English_Text = "Search Options" ID = "2120">Keresési lehetőségek</Item>
 		<Item English_Text = "Title" ID = "1042">Cím</Item>
 		<Item English_Text = "Create Date Range" ID = "1043">Dátumtartomány létrehozása</Item>
@@ -510,9 +510,9 @@
 		<Item English_Text = "Last Used" ID = "LastUsed">Utoljára használt</Item>
 		<Item English_Text = "Format" ID = "Format">Formátum</Item>
 		<Item English_Text = "Data Size" ID = "DataSize">Adatok mérete</Item>
-	</Ditto_DeleteClipData>
+	</RDitto_DeleteClipData>
 	
-	<Ditto_Options_Quick_Paste_Keyboard>
+	<RDitto_Options_Quick_Paste_Keyboard>
 		<Item English_Text = "Quick Paste Keyboard" ID = "-1" PropertyPage = "true">Gyors beillesztés billentyű</Item>
 		
 		<Item English_Text = "Reset" ID = "2144">Visszaállítás</Item>
@@ -624,6 +624,6 @@
 		<Item English_Text = "Delete Clip Data" ID = "84">Kivágás adatainak törlése</Item>
 		<Item English_Text = "Replace Top Sticky Clip" ID = "85">Cserélje ki az első rögzített ragadós kivágást</Item>		
 	
-	</Ditto_Options_Quick_Paste_Keyboard>
+	</RDitto_Options_Quick_Paste_Keyboard>
 	
-</Ditto_Language_File>
+</RDitto_Language_File>

@@ -839,52 +839,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "ditto"
-version = "4.1.0"
-dependencies = [
- "ditto-core",
- "ditto-platform",
- "serde",
- "serde_json",
- "tauri",
- "tauri-build",
- "tauri-plugin-autostart",
- "tauri-plugin-global-shortcut",
- "tauri-plugin-opener",
- "tauri-plugin-single-instance",
- "thiserror 1.0.69",
- "windows 0.58.0",
-]
-
-[[package]]
-name = "ditto-core"
-version = "4.1.0"
-dependencies = [
- "aes",
- "cbc",
- "crc32fast",
- "qrcode",
- "quick-xml 0.36.2",
- "rand",
- "regex",
- "rusqlite",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "thiserror 1.0.69",
-]
-
-[[package]]
-name = "ditto-platform"
-version = "4.1.0"
-dependencies = [
- "ditto-core",
- "serde",
- "serde_json",
- "thiserror 1.0.69",
-]
-
-[[package]]
 name = "dlopen2"
 version = "0.8.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2886,6 +2840,52 @@ name = "raw-window-handle"
 version = "0.6.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "20675572f6f24e9e76ef639bc5552774ed45f1c30e2951e1e99c59888861c539"
+
+[[package]]
+name = "rditto"
+version = "4.1.0"
+dependencies = [
+ "rditto-core",
+ "rditto-platform",
+ "serde",
+ "serde_json",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-autostart",
+ "tauri-plugin-global-shortcut",
+ "tauri-plugin-opener",
+ "tauri-plugin-single-instance",
+ "thiserror 1.0.69",
+ "windows 0.58.0",
+]
+
+[[package]]
+name = "rditto-core"
+version = "4.1.0"
+dependencies = [
+ "aes",
+ "cbc",
+ "crc32fast",
+ "qrcode",
+ "quick-xml 0.36.2",
+ "rand",
+ "regex",
+ "rusqlite",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "thiserror 1.0.69",
+]
+
+[[package]]
+name = "rditto-platform"
+version = "4.1.0"
+dependencies = [
+ "rditto-core",
+ "serde",
+ "serde_json",
+ "thiserror 1.0.69",
+]
 
 [[package]]
 name = "redox_syscall"

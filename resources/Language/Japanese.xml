@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Ditto_Language_File Version = "3.25.64" Author = "Nardog, maboroshin" Notes = "Update: 2025/07, errer no honyaku mikakunin, https://pc.genkaku.in/ )" LanguageCode="jpn">
-	<Ditto_Right_Click_Menu>
+<RDitto_Language_File Version = "3.25.64" Author = "Nardog, maboroshin" Notes = "Update: 2025/07, errer no honyaku mikakunin, https://pc.genkaku.in/ )" LanguageCode="jpn">
+	<RDitto_Right_Click_Menu>
 		<Item English_Text = "Groups" ID = "-1">グループ(&amp;G)</Item>
 		<Item English_Text = "New Group	Ctrl-F7" ID = "32811">グループ作成(&amp;N)...</Item>
 		<Item English_Text = "New Group Selection	F7" ID = "32812">選択項目でグループ作成(&amp;S)...</Item>
@@ -157,8 +157,8 @@
 		<Item English_Text = "Replace Top Sticky Clip" ID = "32938">クリップ付箋の先頭と入替(&amp;R)</Item>
 		<Item English_Text = "Set Drag File Name" ID = "32970">ドラッグ時のファイル名を設定</Item>
 		
-	</Ditto_Right_Click_Menu>
-	<Ditto_Clip_Properties>
+	</RDitto_Right_Click_Menu>
+	<RDitto_Clip_Properties>
 		<Item English_Text = "Hot Key" ID = "2039">ホットキー</Item>
 		<Item English_Text = "Date" ID = "2040">日時</Item>
 		<Item English_Text = "Never Auto Delete" ID = "1025">自動削除しない</Item>
@@ -176,9 +176,9 @@
 		<Item English_Text = "Quick Paste Text" ID = "2125">クイックペースト名</Item>
 		<Item English_Text = "Selected format MD5" ID = "2167">選択した形式のMD&amp;5:</Item>
 				
-	</Ditto_Clip_Properties>
-	<Ditto_Options_General>
-		<Item English_Text = "Start Ditto on System Startup" ID = "2004">システム起動時に Ditto を開始する</Item>
+	</RDitto_Clip_Properties>
+	<RDitto_Options_General>
+		<Item English_Text = "Start RDitto on System Startup" ID = "2004">システム起動時に RDitto を開始する</Item>
 		<Item English_Text = "Display Icon in System Tray" ID = "2003">システムトレイにアイコンを表示する</Item>
 		<Item English_Text = "Maximum Number of Saved Copies" ID = "2008">コピーを保存する最大数</Item>
 		<Item English_Text = "Paste Entries Expire after" ID = "2009">貼り付け項目を期限切れにする</Item>
@@ -188,7 +188,7 @@
 		<Item English_Text = "Allow Duplicates" ID = "1037">重複を許可する</Item>
 		<Item English_Text = "Update Clip Order On Paste" ID = "1038">貼り付け時にクリップの時間を更新する</Item>
 		<Item English_Text = "Save Multi-Pastes" ID = "1039">複数貼り付けを保存する</Item>
-		<Item English_Text = "Hide Ditto on Hot Key if Ditto is Visible" ID = "1040">Ditto 表示状態なら一度ホットキーで非表示</Item>
+		<Item English_Text = "Hide RDitto on Hot Key if RDitto is Visible" ID = "1040">RDitto 表示状態なら一度ホットキーで非表示</Item>
 		<Item English_Text = "Amount of text to save for description" ID = "2044">内容を保存するテキストの量</Item>
 		<Item English_Text = "On copy play the sound" ID = "2045">コピー時の効果音</Item>
 		<Item English_Text = "Play" ID = "2034">再生</Item>
@@ -199,7 +199,7 @@
 		<Item English_Text = "Language" ID = "2069">言語/Lang</Item>
 		<Item English_Text = "Ignore copies that occur X milliseconds from the last copy (1000 ms = 1 sec)" ID = "2072">最後のコピーから X ミリ秒に発生するコピーを無視する (1000 ms = 1 sec)</Item>
 		<Item English_Text = "About Language" ID = "2073">翻訳ファイルの情報</Item>
-		<Item English_Text = "Ensure Ditto is always connected to the clipboard" ID = "1042">Ditto が常にクリップボードへ接続されているのを確実にする</Item>
+		<Item English_Text = "Ensure RDitto is always connected to the clipboard" ID = "1042">RDitto が常にクリップボードへ接続されているのを確実にする</Item>
 		<Item English_Text = "General" ID = "-1" PropertyPage = "true">一般</Item>
 		<Item English_Text = "Multi-Paste clip separator ([LF] = line feed)" ID = "2090">複数貼り付けの区切り ([LF]=改行)</Item>
 		
@@ -220,8 +220,8 @@
 		<Item English_Text = "Default Font" ID = "2031">既定のフォント</Item>
 		
 		<Item English_Text = "Advanced" ID = "2124">高度</Item>
-	</Ditto_Options_General>
-	<Ditto_Options_Supported_Types>
+	</RDitto_Options_General>
+	<RDitto_Options_Supported_Types>
 		<Item English_Text = "Add" ID = "1015">追加</Item>
 		<Item English_Text = "Delete" ID = "1016">削除</Item>
 		<Item English_Text = "Supported Types" ID = "-1" PropertyPage = "true">対応形式</Item>
@@ -231,9 +231,9 @@
 		<Item English_Text = "Primary Clipboard Types" ID = "2145">主なクリップボード形式</Item>
 		<Item English_Text = "Custom Clipboard Type" ID = "2130">独自のクリップボード形式</Item>
 		
-	</Ditto_Options_Supported_Types>
-	<Ditto_Options_Shortcuts>
-		<Item English_Text = "Activate Ditto" ID = "2048">Ditto をアクティブにする</Item>
+	</RDitto_Options_Supported_Types>
+	<RDitto_Options_Shortcuts>
+		<Item English_Text = "Activate RDitto" ID = "2048">RDitto をアクティブにする</Item>
 		<Item English_Text = "Win" ID = "2035">Win</Item>
 		<Item English_Text = "Named Copy" ID = "2049">指定項目をコピー</Item>
 		<Item English_Text = "Win" ID = "2036">Win</Item>
@@ -269,19 +269,19 @@
 		<Item English_Text = "Move clips to the top of the list on paste" ID = "1043">貼り付けたクリップを一覧の最初に移動</Item>
 		
 		//Added 12/17/16
-		<Item English_Text = "Activate Ditto" ID = "2064">Ditto をアクティブにする</Item>
-		<Item English_Text = "Activate Ditto" ID = "2066">Ditto をアクティブにする</Item>
+		<Item English_Text = "Activate RDitto" ID = "2064">RDitto をアクティブにする</Item>
+		<Item English_Text = "Activate RDitto" ID = "2066">RDitto をアクティブにする</Item>
 		
 		<Item English_Text = "Win" ID = "2063"></Item>
 		<Item English_Text = "Win" ID = "2065"></Item>
 		<Item English_Text = "Save Current Clipboard" ID = "2062">現在のクリップボードを保存</Item>
 		<Item English_Text = "Win" ID = "2047"></Item>
 		
-		<Item English_Text = "Use currently selected group in Ditto's UI for last ten copies" ID = "1044">現在の選択しているグループの最近の10個を使用</Item>
+		<Item English_Text = "Use currently selected group in RDitto's UI for last ten copies" ID = "1044">現在の選択しているグループの最近の10個を使用</Item>
 		
 		<Item English_Text = "Copy And Save Current Clipboard" ID = "2068">現在のクリップボードをコピーして保存</Item>
-	</Ditto_Options_Shortcuts>
-	<Ditto_Options_Friends>
+	</RDitto_Options_Shortcuts>
+	<RDitto_Options_Friends>
 		<Item English_Text = "When you receive a sent copy if their ip or computer name is in this list then it will be put on the clipboard.  Otherwise it will be in the saved clips to use at a later time." ID = "2052">送信されたコピーを受信したとき、送信者の IP かコンピュータ名が下記の一覧にある場合に、クリップボードに追加されます。そうでない場合、後で使用する保存されたクリップに追加されます。</Item>
 		<Item English_Text = "IP/Computer Names seperated by commas" ID = "2053">IP/コンピュータ名 (コンマ区切り)</Item>
 		<Item English_Text = "Disable Receiving Clips" ID = "2026">クリップを受信しない</Item>
@@ -298,14 +298,14 @@
 		<Item English_Text = "Request using Host Name" ID = "2129">ホストネームを用いたリクエスト</Item>
 		<Item English_Text = "Remote Files" ID = "2128">リモートファイル</Item>
 			
-	</Ditto_Options_Friends>
-	<Ditto_Options_Friends_Detail>
+	</RDitto_Options_Friends>
+	<RDitto_Options_Friends_Detail>
 		<Item English_Text = "Send All Copies to this friend" ID = "1015">この人にコピーをすべて送信</Item>
 		<Item English_Text = "IP/Name" ID = "2052">IP/名前</Item>
 		<Item English_Text = "Description" ID = "2053">説明</Item>
 		<Item English_Text = "Friend Details" ID = "-1">フレンドの詳細</Item>
-	</Ditto_Options_Friends_Detail>
-	<Ditto_Options_Stats>
+	</RDitto_Options_Friends_Detail>
+	<RDitto_Options_Stats>
 		<Item English_Text = "Odometer" ID = "2052">使用開始日時から合計</Item>
 		<Item English_Text = "Trip Odometer" ID = "2053">以下日時から合計</Item>
 		<Item English_Text = "Copies" ID = "2054">コピー</Item>
@@ -322,8 +322,8 @@
 		<Item English_Text = "Clips received" ID = "2067">受信クリップ</Item>
 		<Item English_Text = "Since Last Start" ID = "2068">(最近の起動以降)</Item>
 		<Item English_Text = "Stats" ID = "-1" PropertyPage = "true">統計</Item>
-	</Ditto_Options_Stats>
-	<Ditto_Options_Supported_Types_Add>
+	</RDitto_Options_Stats>
+	<RDitto_Options_Supported_Types_Add>
 		<Item English_Text = "Main Types" ID = "2052">主な形式</Item>
 		<Item English_Text = "Custom Type" ID = "2053">独自の形式</Item>
 		<Item English_Text = "Add" ID = "1020">追加</Item>
@@ -335,34 +335,34 @@
 		<Item English_Text = "Current Clipboard Types" ID = "2128">現在のクリップボード形式</Item>
 		<Item English_Text = "Primary Clipboard Types" ID = "2145">主なクリップボード形式</Item>
 		<Item English_Text = "Custom Clipboard Type" ID = "2130">独自のクリップボード形式</Item>
-	</Ditto_Options_Supported_Types_Add>
-	<Ditto_Move_To_Groups>
+	</RDitto_Options_Supported_Types_Add>
+	<RDitto_Move_To_Groups>
 		<Item English_Text = "New Group" ID = "1040">新規グループ(&amp;N)</Item>
 		<Item English_Text = "OK" ID = "1">OK</Item>
 		<Item English_Text = "Cancel" ID = "2">キャンセル</Item>
 		<Item English_Text = "Move to Group" ID = "-1">グループへ移動</Item>
-	</Ditto_Move_To_Groups>
-	<Ditto_String_Table>
+	</RDitto_Move_To_Groups>
+	<RDitto_String_Table>
 		<Item English_Text = "General" ID = "GeneralTitle">一般</Item>
 		<Item English_Text = "Supported Types" ID = "SupportedTypesTitle">対応形式</Item>
 		<Item English_Text = "Stats" ID = "StatsTitle">統計</Item>
 		<Item English_Text = "Friends" ID = "FriendsTitle">フレンド</Item>
 		<Item English_Text = "Quick Paste" ID = "QuickPasteTitle">クイックペースト</Item>
 		<Item English_Text = "Keyboard Shortcuts" ID = "KeyboardShortcutsTitle">ショートカットキー</Item>
-		<Item English_Text = "About Ditto" ID = "AboutTitle">Ditto について</Item>
+		<Item English_Text = "About RDitto" ID = "AboutTitle">RDitto について</Item>
 		<Item English_Text = "Error Opening Database." ID = "Error_Opening_Database">データベースの起動エラーです。</Item>
-		<Item English_Text = "Unable to initialize DAO/Jet db engine.\nSelect YES to download DAO from http://ditto-cp.sourceforge.net/dao_setup.exe\n\nRestart Ditto after installation of DAO." ID = "Error_Init_Dao">DAO/Jet db エンジンが初期化できませんでした。\n「はい」の選択で以下からDAOをダウンロードします。 http://ditto-cp.sourceforge.net/dao_setup.exe\n\nDAO のインストール後に Ditto を再起動します。</Item>
+		<Item English_Text = "Unable to initialize DAO/Jet db engine.\nSelect YES to download DAO from http://rditto-cp.sourceforge.net/dao_setup.exe\n\nRestart RDitto after installation of DAO." ID = "Error_Init_Dao">DAO/Jet db エンジンが初期化できませんでした。\n「はい」の選択で以下からDAOをダウンロードします。 http://rditto-cp.sourceforge.net/dao_setup.exe\n\nDAO のインストール後に RDitto を再起動します。</Item>
 		<Item English_Text = "Unrecognized Database Format" ID = "Database_Format">未認識のデータベース形式</Item>
 		<Item English_Text = "the file will be renamed" ID = "File_Renamed">ファイルの名前は変更されます</Item>
 		<Item English_Text = "and a new database will be created" ID = "New_Database">そして新しいデータベースが作成されます</Item>
-		<Item English_Text = "Updates available for Ditto.\nVisit ditto-cp.sourceforge.net for details\n\nRunning Version" ID = "Updates_Available">Ditto の最新版があります。\n詳細は ditto-cp.sourceforge.net を参照してください。\n\nご利用のバージョン</Item>
+		<Item English_Text = "Updates available for RDitto.\nVisit rditto-cp.sourceforge.net for details\n\nRunning Version" ID = "Updates_Available">RDitto の最新版があります。\n詳細は rditto-cp.sourceforge.net を参照してください。\n\nご利用のバージョン</Item>
 		<Item English_Text = "Update Version" ID = "Update_Version">最新バージョン</Item>
 		<Item English_Text = "Download updated version?" ID = "Download_Update">最新版をダウンロードしますか?</Item>			
 		<Item English_Text = "No updates available" ID = "No_Updates">更新はありません</Item>			
 		<Item English_Text = "This will remove all Copy Entries!\n\nContinue?" ID = "Remove_All">すべてのコピー項目を削除します！\n\nよろしいですか？</Item>
 		<Item English_Text = "Disconnect from Clipboard" ID = "Disconnect_Clipboard">クリップボードから切断(&amp;D)</Item>
 		<Item English_Text = "Connect to Clipboard" ID = "Connect_Clipboard">クリップボードに接続(&amp;C)</Item>
-		<Item English_Text = "Unable to initialize DAO/Jet db engine.  DAO will now be installed.\n\nRestart Ditto after installation of DAO." ID = "Error_Init_Dao_Intall">DAO/Jet db エンジンが初期化できませんでした。DAO は今すぐインストールされます。\n\nDAO のインストール後に Ditto を再起動します。</Item>
+		<Item English_Text = "Unable to initialize DAO/Jet db engine.  DAO will now be installed.\n\nRestart RDitto after installation of DAO." ID = "Error_Init_Dao_Intall">DAO/Jet db エンジンが初期化できませんでした。DAO は今すぐインストールされます。\n\nDAO のインストール後に RDitto を再起動します。</Item>
 		<Item English_Text = "NO TARGET" ID = "No_Target">対象なし</Item>
 		
 		//New strings added in 3.6 6-9-06
@@ -385,15 +385,15 @@
 		<Item English_Text = "Error saving clip" ID = "ErrorSaving">クリップの保存時のエラーです</Item>
 		<Item English_Text = "New" ID = "New">新規</Item>
 		<Item English_Text = "Save, Close and place on clipboard" ID = "Save_Close">保存して、閉じてクリップボードに配置します</Item>
-		<Item English_Text = "Ditto Edit" ID = "Ditto_Edit">Ditto 編集</Item>
-		<Item English_Text = "Ditto - Named Paste" ID = "Named_Paste_Title">Ditto - 指定項目貼り付け</Item>
+		<Item English_Text = "RDitto Edit" ID = "RDitto_Edit">RDitto 編集</Item>
+		<Item English_Text = "RDitto - Named Paste" ID = "Named_Paste_Title">RDitto - 指定項目貼り付け</Item>
 		<Item English_Text = "Error loading data" ID = "Named_Paste_Error1">データの読み込みエラーです</Item>
 		<Item English_Text = "Error finding clip with QuickPaste Text of" ID = "Named_Paste_Error2">次の QuickPaste テキストでのクリップの検索エラーです:</Item>
 		<Item English_Text = "Exception finding the clip" ID = "Named_Paste_Error3">クリップ検索の例外の発生</Item>
-		<Item English_Text = "Ditto - Named Copy" ID = "Named_Copy_Title">Ditto 指定項目コピー</Item>
+		<Item English_Text = "RDitto - Named Copy" ID = "Named_Copy_Title">RDitto 指定項目コピー</Item>
 		<Item English_Text = "Error saving Named Copy to Database" ID = "Named_Copy_Error1">データベースへの指定項目コピーの保存エラーです</Item>
 		<Item English_Text = "Exception saving Named Copy" ID = "Named_Copy_Error2">指定項目コピーの保存時の例外です</Item>
-		<Item English_Text = "Ditto did not receive a copy" ID = "Named_Copy_Error3">Ditto がコピーを受信しませんでした</Item> 
+		<Item English_Text = "RDitto did not receive a copy" ID = "Named_Copy_Error3">RDitto がコピーを受信しませんでした</Item> 
 		
 		//New strings added in 3.17 2-28-10
 		<Item English_Text = "Add-Ins" ID = "Add_Ins">アドオン(&amp;A)</Item> 
@@ -418,7 +418,7 @@
 		<Item English_Text = "[Always on top]" ID = "top_window">[前面]</Item>
 		
 		<Item English_Text = "[Disconnected]" ID = "disconnected">[切断]</Item>
-		<Item English_Text = "Ditto is running minimized, Ditto can be opened by hot keys or by clicking the task tray icon" ID = "StartuMsg">Ditto は最小化して起動されています。ホットキーやタスクトレイのアイコンをクリックすることで Ditto を開くことができます。</Item>
+		<Item English_Text = "RDitto is running minimized, RDitto can be opened by hot keys or by clicking the task tray icon" ID = "StartuMsg">RDitto は最小化して起動されています。ホットキーやタスクトレイのアイコンをクリックすることで RDitto を開くことができます。</Item>
 		<Item English_Text = "There are no results for" ID = "NoSearchResults">見つかりません。</Item>
 		<Item English_Text = "Warning this can take quite a long time and require up to double the hard drive space as your current database size, Continue?" ID = "CompactRepairWarning">警告: 長時間かかる可能性があり、現在のデータベース容量の2倍のハードディスクの空き容量が必要となります。よろしいですか？</Item>
 		<Item English_Text = "Prompt For Name" ID = "prompt_for_name">名前の入力</Item>
@@ -427,19 +427,19 @@
 		<Item English_Text = "Backing up database" ID = "BackupDbMsg">データベースをバックアップ中</Item>
 		<Item English_Text = "Restoring database" ID = "RestoreDbMsg">データベースを復元中</Item>
 		
-		<Item English_Text = "Ditto was unable to open its database, waiting until it can be opened. Update the path in Options if needed. Path: " ID = "StartupNoDbMsg">Ditto がデータベースを開けないため、可能になるまで待機します。必要であれば、設定からパスを更新してください。パス: </Item>
+		<Item English_Text = "RDitto was unable to open its database, waiting until it can be opened. Update the path in Options if needed. Path: " ID = "StartupNoDbMsg">RDitto がデータベースを開けないため、可能になるまで待機します。必要であれば、設定からパスを更新してください。パス: </Item>
 				
 		<Item English_Text = "At Caret" ID = "AtCaret">キャレット</Item>
 		<Item English_Text = "At Cursor" ID = "AtCursor">カーソル</Item>
 		<Item English_Text = "At Previous Position" ID = "AtPreviousPosition">前回の位置</Item>
 		
-	</Ditto_String_Table>
-	<Ditto_Options_Sheet>
+	</RDitto_String_Table>
+	<RDitto_Options_Sheet>
 		<Item English_Text = "OK" ID = "1">OK</Item>
 		<Item English_Text = "Cancel" ID = "2">キャンセル</Item>
 		<Item English_Text = "Apply" ID = "12321">適用</Item>
-	</Ditto_Options_Sheet>
-	<Ditto_Tray_Icon_Menu>
+	</RDitto_Options_Sheet>
+	<RDitto_Tray_Icon_Menu>
 		<Item English_Text = "Show Quick Paste" ID = "32773">クイックペーストの表示(&amp;Q)</Item>
 		<Item English_Text = "Options" ID = "32771">オプション(&amp;O)...</Item>
 		<Item English_Text = "Help" ID = "32843">ヘルプ (ウェブ)(&amp;H)...</Item>
@@ -466,10 +466,10 @@
 		
 		<Item English_Text = "Delete All Non Used Clips" ID = "32969">未使用のクリップをすべて削除</Item>
 		
-	</Ditto_Tray_Icon_Menu>
+	</RDitto_Tray_Icon_Menu>
 		
 	//Added in 9-11-09
-	<Ditto_Options_CopyBuffers>
+	<RDitto_Options_CopyBuffers>
 		<Item English_Text = "Copy Buffer 1" ID = "2088">コピーバッファー1</Item>
 		<Item English_Text = "Copy" ID = "2079">コピー</Item>
 		<Item English_Text = "Paste" ID = "2080">貼り付け</Item>
@@ -496,9 +496,9 @@
 		<Item English_Text = "Win" ID = "2100"></Item>
 		<Item English_Text = "Win" ID = "2102"></Item>
 		<Item English_Text = "Win" ID = "2106"></Item>
-	</Ditto_Options_CopyBuffers>
+	</RDitto_Options_CopyBuffers>
 	
-	<Ditto_GlobalHotKeys>
+	<RDitto_GlobalHotKeys>
 		<Item English_Text = "Global Hot Keys" ID = "-1">グローバルホットキー</Item>
 		<Item English_Text = "Close" ID = "2">閉じる</Item>
 		<Item English_Text = "(Clip) " ID = "(Clip)">(クリップ)</Item>
@@ -507,19 +507,19 @@
 		<Item English_Text = "Description" ID = "Description">種類</Item>
 		<Item English_Text = "HotKey" ID = "HotKey">ホットキー</Item>
 		<Item English_Text = "Registered" ID = "Registered">登録</Item>
-	</Ditto_GlobalHotKeys>
+	</RDitto_GlobalHotKeys>
 
 	//Added 1/10/15
-	<Ditto_Groups_Right_Click_Menu>
+	<RDitto_Groups_Right_Click_Menu>
 		<Item English_Text = "New Sub Group" ID = "32896">サブグループの追加(&amp;S)</Item>
 		<Item English_Text = "Delete Group" ID = "32897">グループの削除(&amp;D)</Item>
 		<Item English_Text = "Properties" ID = "32898">プロパティ(&amp;P)</Item>	
-	</Ditto_Groups_Right_Click_Menu>
+	</RDitto_Groups_Right_Click_Menu>
 	
 	//Added 1/10/15
-	<Ditto_DeleteClipData>
+	<RDitto_DeleteClipData>
 		<Item English_Text = "Delete Clip Data" ID = "-1">クリップデータの削除</Item>
-		<Item English_Text = "Each clip in Ditto is made of multiple clipboard items, all clipboard items in Ditto are listed below." ID = "2126">Ditto のそれぞれのクリップは複数の項目から構成され、すべてのクリップボードの項目は以下となります。</Item>
+		<Item English_Text = "Each clip in RDitto is made of multiple clipboard items, all clipboard items in RDitto are listed below." ID = "2126">RDitto のそれぞれのクリップは複数の項目から構成され、すべてのクリップボードの項目は以下となります。</Item>
 		<Item English_Text = "Search Options" ID = "2120">検索オプション</Item>
 		<Item English_Text = "Title" ID = "1042">内容(&amp;T)</Item>
 		<Item English_Text = "Create Date Range" ID = "1043">作成日時/範囲(&amp;C)</Item>
@@ -537,9 +537,9 @@
 		<Item English_Text = "Format" ID = "Format">形式</Item>
 		<Item English_Text = "Data Size" ID = "DataSize">データ容量</Item>
 		<Item English_Text = "Quick Paste Text" ID = "QuickPasteText">クイックペースト名</Item>
-	</Ditto_DeleteClipData>
+	</RDitto_DeleteClipData>
 	
-	<Ditto_Options_Quick_Paste_Keyboard>
+	<RDitto_Options_Quick_Paste_Keyboard>
 		<Item English_Text = "Quick Paste Keyboard" ID = "-1" PropertyPage = "true">クイックペーストキー</Item>
 		
 		<Item English_Text = "Reset" ID = "2144">リセット</Item>
@@ -651,7 +651,7 @@
 		<Item English_Text = "Delete Clip Data" ID = "84">クリップデータの削除</Item>
 		<Item English_Text = "Replace Top Sticky Clip" ID = "85">クリップ付箋を最初のものと入替</Item>	
 		<Item English_Text = "Prompt send to friend" ID = "86">送信/宛先の入力</Item>
-		<Item English_Text = "Save copied file (cf_hdrop) contents into Ditto" ID = "87">CF_HDROP形式からファイルを保存</Item>
+		<Item English_Text = "Save copied file (cf_hdrop) contents into RDitto" ID = "87">CF_HDROP形式からファイルを保存</Item>
 		<Item English_Text = "Toggle clipboard connection" ID = "88">切替/クリップボード接続</Item>
 		<Item English_Text = "Move Selection Up" ID = "89">選択クリップ/1つ上を選択</Item>
 		<Item English_Text = "Move Selection Down" ID = "90">選択クリップ/1つ下へ選択</Item>
@@ -688,6 +688,6 @@
 		<Item English_Text = "Paste CamelCase" ID = "122">貼り付け 英単語連結</Item>
 		<Item English_Text = "Paste Multiple Images Horizontally" ID = "123">貼り付け 複数の画像 横</Item>
 		<Item English_Text = "Paste Multiple Images Vertically" ID = "124">貼り付け 複数の画像 縦</Item>
-	</Ditto_Options_Quick_Paste_Keyboard>
+	</RDitto_Options_Quick_Paste_Keyboard>
 	
-</Ditto_Language_File>
+</RDitto_Language_File>

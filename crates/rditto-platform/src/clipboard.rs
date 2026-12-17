@@ -1,12 +1,12 @@
 //! System clipboard access.
 //!
-//! Ported from `platform/include/ditto/platform/clipboard.h`. The backend deals
+//! Ported from `platform/include/rditto/platform/clipboard.h`. The backend deals
 //! in raw format payloads (`FormatMap`) so that every registered Windows
 //! clipboard format survives an add/restore cycle unchanged.
 
 use std::sync::Arc;
 
-use ditto_core::clip_format::FormatMap;
+use rditto_core::clip_format::FormatMap;
 
 pub type ClipboardChangeHandler = Arc<dyn Fn() + Send + Sync + 'static>;
 

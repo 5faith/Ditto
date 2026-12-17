@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Ditto_Language_File Version = "1" Author = "அனிஷ்பிரபு தி. " Notes = "anishprabu243@gmail.com" LanguageCode = "Tam">
-	<Ditto_Right_Click_Menu>
+<RDitto_Language_File Version = "1" Author = "அனிஷ்பிரபு தி. " Notes = "anishprabu243@gmail.com" LanguageCode = "Tam">
+	<RDitto_Right_Click_Menu>
 		<Item English_Text = "Groups" ID = "-1">குழுக்கள்</Item>
 		<Item English_Text = "New Group	Ctrl-F7" ID = "32811">புதிய குழு	Ctrl-F7</Item>
 		<Item English_Text = "New Group Selection	F7" ID = "32812">புதிய குழு தேர்வு	F7</Item>
@@ -139,8 +139,8 @@
 		<Item English_Text = "Decrease" ID = "32948"></Item>
 		<Item English_Text = "Toggle Enabled" ID = "32949"></Item>
 		
-	</Ditto_Right_Click_Menu>
-	<Ditto_Clip_Properties>
+	</RDitto_Right_Click_Menu>
+	<RDitto_Clip_Properties>
 		<Item English_Text = "Hot Key" ID = "2039">சூடான விசை</Item>
 		<Item English_Text = "Date" ID = "2040">தேதி</Item>
 		<Item English_Text = "Never Auto Delete" ID = "1025">ஒருபோதும் தானாக நீக்குவதில்லை</Item>
@@ -154,9 +154,9 @@
 		<Item English_Text = "Hotkey available globally" ID = "1026">உலகளவில் சூடான விசை கிடைக்கிறது</Item>
 		<Item English_Text = "Last Used" ID = "2043">கடைசியாகப் பயன்படுத்தப்பட்டது</Item>
 		<Item English_Text = "Quick Paste Text" ID = "2125">விரைவு ஒட்டு உரை</Item>
-	</Ditto_Clip_Properties>
-	<Ditto_Options_General>
-		<Item English_Text = "Start Ditto on System Startup" ID = "2004">கணினி தொடக்கத்தில் அமோதியைத் தொடங்கு</Item>
+	</RDitto_Clip_Properties>
+	<RDitto_Options_General>
+		<Item English_Text = "Start RDitto on System Startup" ID = "2004">கணினி தொடக்கத்தில் அமோதியைத் தொடங்கு</Item>
 		<Item English_Text = "Display Icon in System Tray" ID = "2003">கணினி தட்டில் உருவம் காண்பி</Item>
 		<Item English_Text = "Maximum Number of Saved Copies" ID = "2008">சேமிக்கப்பட்ட நகல்களின் அதிகபட்ச எண்ணிக்கை</Item>
 		<Item English_Text = "Paste Entries Expire after" ID = "2009">ஒட்டு உள்ளீடுகள் இதற்க்குப் பிறகு காலாவதியாகும்</Item>
@@ -166,7 +166,7 @@
 		<Item English_Text = "Allow Duplicates" ID = "1037">நகல்களை அனுமதி</Item>
 		<Item English_Text = "Update Clip Order On Paste" ID = "1038">ஒட்டுதலில் இடைநிலைப் பலகை ஒழுங்கு புதுப்பிக்கவும்</Item>
 		<Item English_Text = "Save Multi-Pastes" ID = "1039">பல-ஒட்டுகளைச் சேமி</Item>
-		<Item English_Text = "Hide Ditto on Hot Key if Ditto is Visible" ID = "1040">அமோதி தெரிந்தால் அமோதியை சூடான விசையில் மறைக்கவும்</Item>
+		<Item English_Text = "Hide RDitto on Hot Key if RDitto is Visible" ID = "1040">அமோதி தெரிந்தால் அமோதியை சூடான விசையில் மறைக்கவும்</Item>
 		<Item English_Text = "Amount of text to save for description" ID = "2044">விளக்கத்திற்காக சேமிக்க வேண்டிய உரை அளவு</Item>
 		<Item English_Text = "On copy play the sound" ID = "2045">நகலில் ஒலியை இயக்கவும்</Item>
 		<Item English_Text = "Play" ID = "2034">இயக்கு</Item>
@@ -177,7 +177,7 @@
 		<Item English_Text = "Language" ID = "2069">மொழி</Item>
 		<Item English_Text = "Ignore copies that occur X milliseconds from the last copy (1000 ms = 1 sec)" ID = "2072">கடைசி பிரதியிலிருந்து (1000 எம்எஸ் = 1 நொடி) எக்சு மில்லி விநாடிகளில் நிகழும் நகல்களை புறக்கணிக்கவும்</Item>
 		<Item English_Text = "About Language" ID = "2073">மொழியைப் பற்றி</Item>
-		<Item English_Text = "Ensure Ditto is always connected to the clipboard" ID = "1042">அமோதி எப்போதும் இடைநிலைப் பலகைபோர்டுடன் இணைக்கப்பட்டுள்ளதா என்பதை உறுதிப்படுத்தவும்</Item>
+		<Item English_Text = "Ensure RDitto is always connected to the clipboard" ID = "1042">அமோதி எப்போதும் இடைநிலைப் பலகைபோர்டுடன் இணைக்கப்பட்டுள்ளதா என்பதை உறுதிப்படுத்தவும்</Item>
 		<Item English_Text = "General" ID = "-1" PropertyPage = "true">பொது</Item>
 		<Item English_Text = "Multi-Paste clip separator ([LF] = line feed)" ID = "2090">பல-ஒட்டு இடைநிலைப் பலகை பிரிப்பான் ([எல்.எஃப்] = வரி ஊட்டம்)</Item>
 		//New item added 3/1/11
@@ -195,8 +195,8 @@
 		<Item English_Text = "Environment Variables" ID = "2165"></Item>
 		<Item English_Text = "Default Font" ID = "2031"></Item>
 		
-	</Ditto_Options_General>
-	<Ditto_Options_Supported_Types>
+	</RDitto_Options_General>
+	<RDitto_Options_Supported_Types>
 		<Item English_Text = "Add" ID = "1015">சேர்</Item>
 		<Item English_Text = "Delete" ID = "1016">நீக்கு</Item>
 		<Item English_Text = "Supported Types" ID = "-1" PropertyPage = "true">ஆதரிக்கப்படும் வகைகள்</Item>
@@ -204,10 +204,10 @@
 		<Item English_Text = "Current Clipboard Types" ID = "2128">தற்போதைய இடைநிலைப் பலகைபோர்டு வகைகள்</Item>
 		<Item English_Text = "Primary Clipboard Types" ID = "2145">முதன்மை இடைநிலைப் பலகைபோர்டு வகைகள்</Item>
 		<Item English_Text = "Custom Clipboard Type" ID = "2130">தனிப்பயன் இடைநிலைப் பலகைபோர்டு வகை</Item>
-	</Ditto_Options_Supported_Types>
+	</RDitto_Options_Supported_Types>
 	
-	<Ditto_Options_Shortcuts>
-		<Item English_Text = "Activate Ditto" ID = "2048">அமோதியைச் செயலாக்கு</Item>
+	<RDitto_Options_Shortcuts>
+		<Item English_Text = "Activate RDitto" ID = "2048">அமோதியைச் செயலாக்கு</Item>
 		<Item English_Text = "Win" ID = "2035">சாளரம்</Item>
 		<Item English_Text = "Named Copy" ID = "2049">பெயரிடப்பட்ட நகல்</Item>
 		<Item English_Text = "Win" ID = "2036">சாளரம்</Item>
@@ -240,18 +240,18 @@
 		//Added 1/10/15
 		<Item English_Text = "Move clips to the top of the list on paste" ID = "1043">ஒட்டுகளில் இடைநிலைப் பலகைகளை பட்டியலின் மேலே நகர்த்தவும்</Item>
 		//Added 12/17/16
-		<Item English_Text = "Activate Ditto" ID = "2064">அமோதியைச் செயலாக்கு</Item>
-		<Item English_Text = "Activate Ditto" ID = "2066">அமோதியைச் செயலாக்கு</Item>
+		<Item English_Text = "Activate RDitto" ID = "2064">அமோதியைச் செயலாக்கு</Item>
+		<Item English_Text = "Activate RDitto" ID = "2066">அமோதியைச் செயலாக்கு</Item>
 		<Item English_Text = "Win" ID = "2063">சாளரம்</Item>
 		<Item English_Text = "Win" ID = "2065">சாளரம்</Item>
 		<Item English_Text = "Save Current Clipboard" ID = "2062">தற்போதைய இடைநிலைப் பலகைபோர்டைச் சேமி</Item>
 		<Item English_Text = "Win" ID = "2047">சாளரம்</Item>
-		<Item English_Text = "Use currently selected group in Ditto's UI for last ten copies" ID = "1044">கடைசி பத்து நகல்களுக்கு அமோதியின் UI இல் தற்போது தேர்ந்தெடுக்கப்பட்ட குழுவைப் பயன்படுத்தவும்</Item>
-	</Ditto_Options_Shortcuts>
+		<Item English_Text = "Use currently selected group in RDitto's UI for last ten copies" ID = "1044">கடைசி பத்து நகல்களுக்கு அமோதியின் UI இல் தற்போது தேர்ந்தெடுக்கப்பட்ட குழுவைப் பயன்படுத்தவும்</Item>
+	</RDitto_Options_Shortcuts>
 	
 
 	
-	<Ditto_Options_Friends>
+	<RDitto_Options_Friends>
 		<Item English_Text = "When you receive a sent copy if their ip or computer name is in this list then it will be put on the clipboard.  Otherwise it will be in the saved clips to use at a later time." ID = "2052">நீங்கள் அனுப்பிய நகலைப் பெறும்போது, ​​அவர்களின் ஐபி அல்லது கணினி பெயர் இந்த பட்டியலில் இருந்தால், அது இடைநிலைப் பலகைபோர்டில் வைக்கப்படும். இல்லையெனில் அது பின்னர் சேமிக்கப்படும் இடைநிலைப் பலகைகளில் இருக்கும்</Item>
 		<Item English_Text = "IP/Computer Names seperated by commas" ID = "2053">ஐபி / கணினி பெயர்கள் காற்புள்ளிகளால் பிரிக்கப்பட்டவை</Item>
 		<Item English_Text = "Disable Receiving Clips" ID = "2026">இடைநிலைப் பலகைகளைப் பெறுவதை முடக்கு</Item>
@@ -265,16 +265,16 @@
 		<Item English_Text = "Request using IP Address" ID = "2127">ஐபி முகவரியைப் பயன்படுத்துவதற்கான கோரிக்கை</Item>
 		<Item English_Text = "Request using Host Name" ID = "2129">புரவலன் பெயரைப் பயன்படுத்துவதற்கான கோரிக்கை</Item>
 		<Item English_Text = "Remote Files" ID = "2128">தொலை கோப்புகள்</Item>
-	</Ditto_Options_Friends>
+	</RDitto_Options_Friends>
 	
-	<Ditto_Options_Friends_Detail>
+	<RDitto_Options_Friends_Detail>
 		<Item English_Text = "Send All Copies to this friend" ID = "1015">எல்லா நகல்களையும் இந்த நண்பருக்கு அனுப்பு</Item>
 		<Item English_Text = "IP/Name" ID = "2052">ஐபி / பெயர்</Item>
 		<Item English_Text = "Description" ID = "2053">விளக்கம்</Item>
 		<Item English_Text = "Friend Details" ID = "-1">நண்பர் விவரங்கள்</Item>
-	</Ditto_Options_Friends_Detail>
+	</RDitto_Options_Friends_Detail>
 	
-	<Ditto_Options_Stats>
+	<RDitto_Options_Stats>
 		<Item English_Text = "Odometer" ID = "2052">ஓடோமீட்டர்</Item>
 		<Item English_Text = "Trip Odometer" ID = "2053">பயணம் ஓடோமீட்டர்</Item>
 		<Item English_Text = "Copies" ID = "2054">நகல்கள்</Item>
@@ -291,9 +291,9 @@
 		<Item English_Text = "Clips received" ID = "2067">இடைநிலைப் பலகைபுகள் பெறப்பட்டன</Item>
 		<Item English_Text = "Since Last Start" ID = "2068">கடைசியாக தொடங்கியதிலிருந்து</Item>
 		<Item English_Text = "Stats" ID = "-1" PropertyPage = "true">புள்ளிவிவரங்கள்</Item>
-	</Ditto_Options_Stats>
+	</RDitto_Options_Stats>
 	
-	<Ditto_Options_Supported_Types_Add>
+	<RDitto_Options_Supported_Types_Add>
 		<Item English_Text = "Main types" ID = "2052">முதன்மை வகைகள்</Item>
 		<Item English_Text = "Custom type" ID = "2053">தனிப்பயன் வகை</Item>
 		<Item English_Text = "Add" ID = "1020">சேர்</Item>
@@ -302,36 +302,36 @@
 		<Item English_Text = "Add" ID = "1021">சேர்</Item>
 		<Item English_Text = "Cancel" ID = "2">ரத்துசெய்</Item>
 		<Item English_Text = "Add Supported Type" ID = "-1">ஆதரவு வகையைச் சேர்</Item>
-	</Ditto_Options_Supported_Types_Add>
+	</RDitto_Options_Supported_Types_Add>
 	
-	<Ditto_Move_To_Groups>
+	<RDitto_Move_To_Groups>
 		<Item English_Text = "New Group" ID = "1040">புதிய குழு</Item>
 		<Item English_Text = "OK" ID = "1">சரி</Item>
 		<Item English_Text = "Cancel" ID = "2">ரத்துசெய்</Item>
 		<Item English_Text = "Move to Group" ID = "-1">குழுவிற்கு நகர்த்து</Item>
-	</Ditto_Move_To_Groups>
+	</RDitto_Move_To_Groups>
 	
-	<Ditto_String_Table>
+	<RDitto_String_Table>
 		<Item English_Text = "General" ID = "GeneralTitle">பொது</Item>
 		<Item English_Text = "Supported Types" ID = "SupportedTypesTitle">ஆதரிக்கப்படும் வகைகள்</Item>
 		<Item English_Text = "Stats" ID = "StatsTitle">புள்ளிவிவரங்கள்</Item>
 		<Item English_Text = "Friends" ID = "FriendsTitle">நண்பர்கள்</Item>
 		<Item English_Text = "Quick Paste" ID = "QuickPasteTitle">விரைவு ஒட்டு</Item>
 		<Item English_Text = "Keyboard Shortcuts" ID = "KeyboardShortcutsTitle">விசைப்பலகை குறுக்குவழிகள்</Item>
-		<Item English_Text = "About Ditto" ID = "AboutTitle">அமோதியைப் பற்றி</Item>
+		<Item English_Text = "About RDitto" ID = "AboutTitle">அமோதியைப் பற்றி</Item>
 		<Item English_Text = "Error Opening Database." ID = "Error_Opening_Database">தரவுத்தளத்தைத் திறப்பதில் பிழை.</Item>
-		<Item English_Text = "Unable to initialize DAO/Jet db engine.\nSelect YES to download DAO from http://ditto-cp.sourceforge.net/dao_setup.exe\n\nRestart Ditto after installation of DAO." ID = "Error_Init_Dao">DAO / Jet db இயந்திரத்தை துவக்க முடியவில்லை. DA n DAO ஐ நிறுவிய பின் DAO ஐ http://ditto-cp.sourceforge.net/dao_setup.exe\n\nRestart டிட்டோவிலிருந்து பதிவிறக்கம் செய்ய ஆம் என்பதைத் தேர்ந்தெடுக்கவும்.</Item>
+		<Item English_Text = "Unable to initialize DAO/Jet db engine.\nSelect YES to download DAO from http://rditto-cp.sourceforge.net/dao_setup.exe\n\nRestart RDitto after installation of DAO." ID = "Error_Init_Dao">DAO / Jet db இயந்திரத்தை துவக்க முடியவில்லை. DA n DAO ஐ நிறுவிய பின் DAO ஐ http://rditto-cp.sourceforge.net/dao_setup.exe\n\nRestart டிட்டோவிலிருந்து பதிவிறக்கம் செய்ய ஆம் என்பதைத் தேர்ந்தெடுக்கவும்.</Item>
 		<Item English_Text = "Unrecognized Database Format" ID = "Database_Format">அங்கீகரிக்கப்படாத தரவுத்தள வடிவமைப்பு</Item>
 		<Item English_Text = "the file will be renamed" ID = "File_Renamed">கோப்பின் பெயர் மறுபெயரிடப்படும் </Item>
 		<Item English_Text = "and a new database will be created" ID = "New_Database">மற்றும் ஒரு புதிய தரவுத்தளம் உருவாக்கப்படும்</Item>
-		<Item English_Text = "Updates available for Ditto.\nVisit ditto-cp.sourceforge.net for details\n\nRunning Version" ID = "Updates_Available">அமோதியிற்கான புதுப்பிப்புகள் கிடைக்கின்றன. Details \n விவரங்களுக்கு ditto-cp.sourceforge.net ஐப் பார்வையிடவும் \n \n இயங்கும் பதிப்பு</Item>
+		<Item English_Text = "Updates available for RDitto.\nVisit rditto-cp.sourceforge.net for details\n\nRunning Version" ID = "Updates_Available">அமோதியிற்கான புதுப்பிப்புகள் கிடைக்கின்றன. Details \n விவரங்களுக்கு rditto-cp.sourceforge.net ஐப் பார்வையிடவும் \n \n இயங்கும் பதிப்பு</Item>
 		<Item English_Text = "Update Version" ID = "Update_Version">பதிப்பைப் புதுப்பித்தல்</Item>
 		<Item English_Text = "Download updated version?" ID = "Download_Update">புதுப்பிக்கப்பட்ட பதிப்பைப் பதிவிறக்கவா?</Item>
 		<Item English_Text = "No updates available" ID = "No_Updates">புதுப்பிப்புகள் எதுவும் கிடைக்கவில்லை</Item>
 		<Item English_Text = "This will remove all Copy Entries!\n\nContinue?" ID = "Remove_All">இது எல்லா நகல் உள்ளீடுகளையும் அகற்றும்! \n\n தொடரவா?</Item>
 		<Item English_Text = "Disconnect from Clipboard" ID = "Disconnect_Clipboard">இடைநிலைப் பலகைபோர்டிலிருந்து துண்டிக்கவும்</Item>
 		<Item English_Text = "Connect to Clipboard" ID = "Connect_Clipboard">இடைநிலைப் பலகைபோர்டுடன் இணைக்கவும்</Item>
-		<Item English_Text = "Unable to initialize DAO/Jet db engine.  DAO will now be installed.\n\nRestart Ditto after installation of DAO." ID = "Error_Init_Dao_Intall">DAO/Jet db இயந்திரத்தை துவக்க முடியவில்லை. DAO இப்போது நிறுவப்படும். \n\n DAO ஐ நிறுவிய பின் அமோதியை மீண்டும் தொடங்கவும்</Item>
+		<Item English_Text = "Unable to initialize DAO/Jet db engine.  DAO will now be installed.\n\nRestart RDitto after installation of DAO." ID = "Error_Init_Dao_Intall">DAO/Jet db இயந்திரத்தை துவக்க முடியவில்லை. DAO இப்போது நிறுவப்படும். \n\n DAO ஐ நிறுவிய பின் அமோதியை மீண்டும் தொடங்கவும்</Item>
 		<Item English_Text = "NO TARGET" ID = "No_Target">இல்லை இலக்கு</Item>
 	
 		//New strings added in 3.6 6-9-06
@@ -354,15 +354,15 @@
 		<Item English_Text = "Error saving clip" ID = "ErrorSaving">இடைநிலைப் பலகையைச் சேமிப்பதில் பிழை</Item>
 		<Item English_Text = "New" ID = "New">புதிய</Item>
 		<Item English_Text = "Save, Close and place on clipboard" ID = "Save_Close">இடைநிலைப் பலகைபோர்டில் சேமிக்கவும், மூடவும் மற்றும் வைக்கவும்</Item>
-		<Item English_Text = "Ditto Edit" ID = "Ditto_Edit">அமோதி திருத்து</Item>
-		<Item English_Text = "Ditto - Named Paste" ID = "Named_Paste_Title">அமோதி - பெயரிடப்பட்ட ஒட்டு</Item>
+		<Item English_Text = "RDitto Edit" ID = "RDitto_Edit">அமோதி திருத்து</Item>
+		<Item English_Text = "RDitto - Named Paste" ID = "Named_Paste_Title">அமோதி - பெயரிடப்பட்ட ஒட்டு</Item>
 		<Item English_Text = "Error loading data" ID = "Named_Paste_Error1">தரவை ஏற்றுவதில் பிழை</Item>
 		<Item English_Text = "Error finding clip with QuickPaste Text of" ID = "Named_Paste_Error2">குவிக்பேஸ்ட் உரையுடன் இடைநிலைப் பலகையைக் கண்டுபிடிப்பதில் பிழை</Item>
 		<Item English_Text = "Exception finding the clip" ID = "Named_Paste_Error3">இடைநிலைப் பலகையைக் கண்டுபிடிக்கும் விதிவிலக்கு</Item>
-		<Item English_Text = "Ditto - Named Copy" ID = "Named_Copy_Title">அமோதி - பெயரிடப்பட்ட நகல்</Item>
+		<Item English_Text = "RDitto - Named Copy" ID = "Named_Copy_Title">அமோதி - பெயரிடப்பட்ட நகல்</Item>
 		<Item English_Text = "Error saving Named Copy to Database" ID = "Named_Copy_Error1">பெயரிடப்பட்ட நகலை தரவுத்தளத்தில் சேமிப்பதில் பிழை</Item>
 		<Item English_Text = "Exception saving Named Copy" ID = "Named_Copy_Error2">விதிவிலக்கு சேமிப்பு பெயரிடப்பட்ட நகல்</Item>
-		<Item English_Text = "Ditto did not receive a copy" ID = "Named_Copy_Error3">அமோதி நகலைப் பெறவில்லை</Item> 
+		<Item English_Text = "RDitto did not receive a copy" ID = "Named_Copy_Error3">அமோதி நகலைப் பெறவில்லை</Item> 
 		//New strings added in 3.17 2-28-10
 		<Item English_Text = "Add-Ins" ID = "Add_Ins">துணை நிரல்கள்</Item> 
 		<Item English_Text = "Copy Buffers" ID = "CopyBuffers">நகலெடுக்கும் இடையகங்கள்</Item>
@@ -378,20 +378,20 @@
 		<Item English_Text = "Command" ID = "QPCommand">கட்டளை</Item>
 		<Item English_Text = "[Always on top]" ID = "top_most">[எப்போதும் மேலே]</Item>
 		<Item English_Text = "[Disconnected]" ID = "disconnected">[துண்டிக்கப்பட்டது]</Item>
-		<Item English_Text = "Ditto is running minimized, Ditto can be opened by hot keys or by clicking the task tray icon" ID = "StartuMsg">அமோதி குறைக்கப்படுகிறது, அமோதியை சூடான விசைகள் மூலம் திறக்கலாம் அல்லது பணி தட்டு ஐகானைக் கிளிக் செய்வதன் மூலம்</Item>
+		<Item English_Text = "RDitto is running minimized, RDitto can be opened by hot keys or by clicking the task tray icon" ID = "StartuMsg">அமோதி குறைக்கப்படுகிறது, அமோதியை சூடான விசைகள் மூலம் திறக்கலாம் அல்லது பணி தட்டு ஐகானைக் கிளிக் செய்வதன் மூலம்</Item>
 		<Item English_Text = "There are no results for" ID = "NoSearchResults">இதற்க்கான முடிவுகள் எதுவும் இல்லை</Item>
 		<Item English_Text = "Warning this can take quite a long time and require up to double the hard drive space as your current database size, Continue?" ID = "CompactRepairWarning">இதை எச்சரிக்க அதிக நேரம் ஆகலாம் மற்றும் உங்கள் தற்போதைய தரவுத்தள அளவாக வன் இடத்தை இரட்டிப்பாக்க வேண்டும், தொடரவா?</Item>	
 		<Item English_Text = "Prompt For Name" ID = "prompt_for_name"></Item>
 		<Item English_Text = "(Follow windows light/dark themes)" ID = "FollowWindowsTheme"></Item>
 		
-	</Ditto_String_Table>
+	</RDitto_String_Table>
 	
-	<Ditto_Options_Sheet>
+	<RDitto_Options_Sheet>
 		<Item English_Text = "OK" ID = "1">சரி</Item>
 		<Item English_Text = "Cancel" ID = "2">ரத்துசெய்</Item>
 		<Item English_Text = "Apply" ID = "12321">இடு</Item>
-	</Ditto_Options_Sheet>
-	<Ditto_Tray_Icon_Menu>
+	</RDitto_Options_Sheet>
+	<RDitto_Tray_Icon_Menu>
 		<Item English_Text = "Show Quick Paste" ID = "32773">விரைவு ஓட்டு காட்டு </Item>
 		<Item English_Text = "Options" ID = "32771">விருப்பங்கள்</Item>
 		<Item English_Text = "Help" ID = "32843">உதவி</Item>
@@ -407,9 +407,9 @@
 		<Item English_Text = "Fixup Sticky Clip Order" ID = "32909">ஒட்டும் இடைநிலைப் பலகை ஒழுங்கு சரிசெய்தல்</Item>	
 		<Item English_Text = "Save Current Clipboard" ID = "32904">தற்போதைய இடைநிலைப் பலகைபோர்டைச் சேமி</Item>
 		<Item English_Text = "Show Startup Message" ID = "32959"></Item>
-	</Ditto_Tray_Icon_Menu>
+	</RDitto_Tray_Icon_Menu>
 	//Added in 9-11-09
-	<Ditto_Options_CopyBuffers>
+	<RDitto_Options_CopyBuffers>
 		<Item English_Text = "Copy Buffer 1" ID = "2088">இடையக 1 ஐ நகலெடு</Item>
 		<Item English_Text = "Copy" ID = "2079">நகலெடு</Item>
 		<Item English_Text = "Paste" ID = "2080">ஒட்டு</Item>
@@ -434,8 +434,8 @@
 		<Item English_Text = "Win" ID = "2100">சாளரம்</Item>
 		<Item English_Text = "Win" ID = "2102">சாளரம்</Item>
 		<Item English_Text = "Win" ID = "2106">சாளரம்</Item>
-	</Ditto_Options_CopyBuffers>
-	<Ditto_GlobalHotKeys>
+	</RDitto_Options_CopyBuffers>
+	<RDitto_GlobalHotKeys>
 		<Item English_Text = "Global Hot Keys" ID = "-1">உலகளாவிய சூடான விசைகள்</Item>
 		<Item English_Text = "Close" ID = "2">மூடு</Item>
 		<Item English_Text = "(Clip) " ID = "(Clip)">(இடைநிலைப் பலகை)</Item>
@@ -444,18 +444,18 @@
 		<Item English_Text = "Description" ID = "Description">விளக்கம்</Item>
 		<Item English_Text = "HotKey" ID = "HotKey">சூடானவிசை</Item>
 		<Item English_Text = "Registered" ID = "Registered">பதிவுசெய்யப்பட்டது</Item>
-	</Ditto_GlobalHotKeys>
+	</RDitto_GlobalHotKeys>
 	//Added 1/10/15
-	<Ditto_Groups_Right_Click_Menu>
+	<RDitto_Groups_Right_Click_Menu>
 		<Item English_Text = "New Sub Group" ID = "32896">புதிய துணைக் குழு</Item>
 		<Item English_Text = "Delete Group" ID = "32897">குழுவை நீக்கு</Item>
 		<Item English_Text = "Properties" ID = "32898">பண்புகள்</Item>
-	</Ditto_Groups_Right_Click_Menu>
+	</RDitto_Groups_Right_Click_Menu>
 
 	//Added 1/10/15
-	<Ditto_DeleteClipData>
+	<RDitto_DeleteClipData>
 		<Item English_Text = "Delete Clip Data" ID = "-1">இடைநிலைப் பலகை தரவை நீக்கு</Item>
-		<Item English_Text = "Each clip in Ditto is made of multiple clipboard items, all clipboard items in Ditto are listed below." ID = "2126">அமோதியில் உள்ள ஒவ்வொரு இடைநிலைப் பலகைபும் பல இடைநிலைப் பலகைபோர்டு உருப்படிகளால் ஆனது, அமோதியில் உள்ள அனைத்து இடைநிலைப் பலகைபோர்டு உருப்படிகளும் கீழே பட்டியலிடப்பட்டுள்ளன.</Item>
+		<Item English_Text = "Each clip in RDitto is made of multiple clipboard items, all clipboard items in RDitto are listed below." ID = "2126">அமோதியில் உள்ள ஒவ்வொரு இடைநிலைப் பலகைபும் பல இடைநிலைப் பலகைபோர்டு உருப்படிகளால் ஆனது, அமோதியில் உள்ள அனைத்து இடைநிலைப் பலகைபோர்டு உருப்படிகளும் கீழே பட்டியலிடப்பட்டுள்ளன.</Item>
 		<Item English_Text = "Search Options" ID = "2120">தேடல் விருப்பங்கள்</Item>
 		<Item English_Text = "Title" ID = "1042">தலைப்பு</Item>
 		<Item English_Text = "Create Date Range" ID = "1043">தேதி வரம்பை உருவாக்கு</Item>
@@ -472,9 +472,9 @@
 		<Item English_Text = "Last Used" ID = "LastUsed">கடைசியாகப் பயன்படுத்தப்பட்டது</Item>
 		<Item English_Text = "Format" ID = "Format">வடிவமைப்பு</Item>
 		<Item English_Text = "Data Size" ID = "DataSize">தரவு அளவு</Item>
-	</Ditto_DeleteClipData>
+	</RDitto_DeleteClipData>
 
-	<Ditto_Options_Quick_Paste_Keyboard>
+	<RDitto_Options_Quick_Paste_Keyboard>
 		<Item English_Text = "Quick Paste Keyboard" ID = "-1" PropertyPage = "true">விரைவு ஒட்டு விசைப்பலகை</Item>
 		<Item English_Text = "Reset" ID = "2144">மீட்டமை</Item>
 		<Item English_Text = "Shortcuts for selected command:" ID = "2148">தேர்ந்தெடுக்கப்பட்ட கட்டளைக்கான குறுக்குவழிகள்:</Item>
@@ -582,5 +582,5 @@
 		<Item English_Text = "Delete Clip Data" ID = "84">இடைநிலைப் பலகை தரவை நீக்கு</Item>
 		<Item English_Text = "Replace Top Sticky Clip" ID = "85">சிறந்த ஒட்டும் இடைநிலைப் பலகையை மாற்றவும்</Item>
 		
-	</Ditto_Options_Quick_Paste_Keyboard>
-</Ditto_Language_File>
+	</RDitto_Options_Quick_Paste_Keyboard>
+</RDitto_Language_File>

@@ -1,12 +1,12 @@
 //! Application directory layout.
 //!
-//! Mirrors `platform/include/ditto/platform/paths.h`. The defaults are chosen so
-//! that an existing Ditto installation keeps using its own `Ditto.db` and
-//! `Ditto.ini` after the rewrite:
+//! Mirrors `platform/include/rditto/platform/paths.h`. The defaults place every
+//! file under the RDitto name; data written by the C++ build under `Ditto` is
+//! copied over once by [`migrate_legacy`]:
 //!
-//! * Windows: `%APPDATA%\Ditto` (data), `%APPDATA%\Ditto` (config)
-//! * macOS: `~/Library/Application Support/Ditto`
-//! * Linux: `$XDG_DATA_HOME/Ditto`, `$XDG_CONFIG_HOME/Ditto`
+//! * Windows: `%APPDATA%\RDitto` (data and config)
+//! * macOS: `~/Library/Application Support/RDitto`
+//! * Linux: `$XDG_DATA_HOME/RDitto`, `$XDG_CONFIG_HOME/RDitto`
 
 use std::path::{Path, PathBuf};
 
@@ -16,11 +16,11 @@ pub trait Paths {
     fn cache_dir(&self) -> PathBuf;
 
     fn database_path(&self) -> PathBuf {
-        self.data_dir().join("Ditto.db")
+        self.data_dir().join("RDitto.db")
     }
 
     fn settings_path(&self) -> PathBuf {
-        self.config_dir().join("Ditto.ini")
+        self.config_dir().join("RDitto.ini")
     }
 }
 
@@ -57,6 +57,15 @@ impl AppPaths {
 
     /// Per-user layout used by the installed application.
     pub fn platform_default() -> Self {
+        Self::default_with_app_name("RDitto")
+    }
+
+    /// 旧版（沿用 Ditto 命名的目录与文件名），仅用于一次性数据迁移。
+    pub fn legacy_default() -> Self {
+        Self::default_with_app_name("Ditto")
+    }
+
+    fn default_with_app_name(name: &str) -> Self {
         #[cfg(target_os = "windows")]
         {
             let base = env_path("APPDATA")
@@ -66,23 +75,20 @@ impl AppPaths {
                 .or_else(|| home_dir().map(|home| home.join("AppData").join("Local")))
                 .unwrap_or_else(|| base.clone());
             Self {
-                data_dir: base.join("Ditto"),
-                config_dir: base.join("Ditto"),
-                cache_dir: local.join("Ditto").join("Cache"),
+                data_dir: base.join(name),
+                config_dir: base.join(name),
+                cache_dir: local.join(name).join("Cache"),
             }
         }
 
         #[cfg(target_os = "macos")]
         {
             let home = home_dir().unwrap_or_else(|| PathBuf::from("."));
-            let support = home
-                .join("Library")
-                .join("Application Support")
-                .join("Ditto");
+            let support = home.join("Library").join("Application Support").join(name);
             Self {
                 data_dir: support.clone(),
                 config_dir: support,
-                cache_dir: home.join("Library").join("Caches").join("Ditto"),
+                cache_dir: home.join("Library").join("Caches").join(name),
             }
         }
 
@@ -94,9 +100,9 @@ impl AppPaths {
             let config = env_path("XDG_CONFIG_HOME").unwrap_or_else(|| home.join(".config"));
             let cache = env_path("XDG_CACHE_HOME").unwrap_or_else(|| home.join(".cache"));
             Self {
-                data_dir: data.join("Ditto"),
-                config_dir: config.join("Ditto"),
-                cache_dir: cache.join("Ditto"),
+                data_dir: data.join(name),
+                config_dir: config.join(name),
+                cache_dir: cache.join(name),
             }
         }
     }
@@ -110,6 +116,34 @@ impl AppPaths {
         }
         Ok(())
     }
+}
+
+/// 一次性迁移：把旧版 `Ditto` 目录里的数据库与配置复制到 `RDitto` 目录。
+///
+/// 返回旧数据库路径（未发生迁移时为 `None`）。旧文件保留在磁盘上，由用户
+/// 自行清理，避免误删唯一的历史数据。
+pub fn migrate_legacy(target: &AppPaths) -> std::io::Result<Option<PathBuf>> {
+    let legacy = AppPaths::legacy_default();
+    if legacy.data_dir == target.data_dir {
+        return Ok(None);
+    }
+    let legacy_db = legacy.data_dir.join("Ditto.db");
+    if target.database_path().exists() || !legacy_db.exists() {
+        return Ok(None);
+    }
+
+    target.ensure_dirs()?;
+    for suffix in ["", "-wal", "-shm"] {
+        let from = legacy.data_dir.join(format!("Ditto.db{suffix}"));
+        if from.exists() {
+            let _ = std::fs::copy(&from, target.data_dir.join(format!("RDitto.db{suffix}")));
+        }
+    }
+    let legacy_ini = legacy.config_dir.join("Ditto.ini");
+    if legacy_ini.exists() && !target.settings_path().exists() {
+        let _ = std::fs::copy(&legacy_ini, target.settings_path());
+    }
+    Ok(Some(legacy_db))
 }
 
 impl Paths for AppPaths {
@@ -132,10 +166,10 @@ mod tests {
 
     #[test]
     fn portable_layout_shares_root() {
-        let paths = AppPaths::portable("/tmp/ditto");
-        assert_eq!(paths.data_dir, std::path::Path::new("/tmp/ditto"));
-        assert_eq!(paths.database_path().file_name().unwrap(), "Ditto.db");
-        assert_eq!(paths.settings_path().file_name().unwrap(), "Ditto.ini");
+        let paths = AppPaths::portable("/tmp/rditto");
+        assert_eq!(paths.data_dir, std::path::Path::new("/tmp/rditto"));
+        assert_eq!(paths.database_path().file_name().unwrap(), "RDitto.db");
+        assert_eq!(paths.settings_path().file_name().unwrap(), "RDitto.ini");
     }
 
     #[test]

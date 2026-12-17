@@ -6,10 +6,10 @@ Blocked by: 03
 
 ## 内容
 
-- 用 Tauri bundler 产出 MSI/NSIS，替代 `packaging/windows/ditto.iss`；保留便携 ZIP（若继续承诺）。
+- 用 Tauri bundler 产出 MSI/NSIS，替代 `packaging/windows/rditto.iss`；保留便携 ZIP（若继续承诺）。
 - 版本号单一真源：`Cargo.toml` workspace `version` + `src-tauri/tauri.conf.json`；
   前端「关于」经 IPC 读取，不再多处手改。
-- 改写 `AGENTS.md` 版本升级流程（移除 `CMakeLists.txt`、`ui/src/settings_dialog.cpp`、`ditto.iss` 三处）。
+- 改写 `AGENTS.md` 版本升级流程（移除 `CMakeLists.txt`、`ui/src/settings_dialog.cpp`、`rditto.iss` 三处）。
 - 三平台 `rust.yml` 全绿；标签 `vX.Y.Z` 触发的 draft Release 产出三平台安装包。
 
 ## 验收

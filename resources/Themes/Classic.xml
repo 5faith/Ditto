@@ -1,4 +1,4 @@
-<Ditto_Theme_File Version = "3" Author = "Ditto" Notes = "">
+<RDitto_Theme_File Version = "3" Author = "RDitto" Notes = "">
 
 	<CaptionLeft>RGB(122, 150, 223)</CaptionLeft>
 	<CaptionRight>RGB(157, 185, 235)</CaptionRight>	
@@ -41,4 +41,4 @@
 	<SearchTextBoxFocusBG></SearchTextBoxFocusBG>
 	<SearchTextBoxFocusText></SearchTextBoxFocusText>
 	
-</Ditto_Theme_File>
+</RDitto_Theme_File>

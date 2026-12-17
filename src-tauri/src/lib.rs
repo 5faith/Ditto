@@ -9,8 +9,8 @@ mod win32;
 
 use std::str::FromStr;
 
-use ditto_core::clip_format::FormatMap;
-use ditto_platform::{HotkeySpec, MOD_ALT, MOD_CTRL, MOD_META, MOD_SHIFT};
+use rditto_core::clip_format::FormatMap;
+use rditto_platform::{HotkeySpec, MOD_ALT, MOD_CTRL, MOD_META, MOD_SHIFT};
 use tauri::menu::{Menu, MenuItem, PredefinedMenuItem};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
 use tauri::{AppHandle, Manager, WindowEvent};
@@ -97,7 +97,7 @@ fn setup_tray(app: &mut tauri::App) -> tauri::Result<()> {
         ],
     )?;
 
-    let mut builder = TrayIconBuilder::with_id("ditto-tray")
+    let mut builder = TrayIconBuilder::with_id("rditto-tray")
         .menu(&menu)
         .show_menu_on_left_click(false)
         .tooltip("RDitto")
@@ -168,7 +168,7 @@ pub(crate) fn toggle_quick_paste(app: &AppHandle) {
     let _ = window.set_focus();
 }
 
-/// Re-registers the quick paste hotkey from `Ditto.ini`.
+/// Re-registers the quick paste hotkey from `RDitto.ini`.
 pub(crate) fn apply_quick_paste_hotkey(app: &AppHandle) -> bool {
     let state = app.state::<AppState>();
     let configured = state
@@ -188,7 +188,7 @@ pub(crate) fn apply_quick_paste_hotkey(app: &AppHandle) -> bool {
     manager.register(shortcut.as_str()).is_ok()
 }
 
-/// Translates the `Ditto.ini` hotkey text into the `global-hotkey` format.
+/// Translates the `RDitto.ini` hotkey text into the `global-hotkey` format.
 fn shortcut_string(spec: &HotkeySpec) -> Option<String> {
     if !spec.valid() {
         return None;

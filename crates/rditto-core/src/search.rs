@@ -4,7 +4,7 @@ use regex::{Regex, RegexBuilder};
 use serde::{Deserialize, Serialize};
 
 use crate::clip::Clip;
-use crate::error::{DittoError, Result};
+use crate::error::{RDittoError, Result};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
@@ -77,7 +77,7 @@ fn compile(options: &SearchOptions) -> Result<Regex> {
     RegexBuilder::new(&pattern)
         .case_insensitive(!options.case_sensitive)
         .build()
-        .map_err(|error| DittoError::InvalidPattern(error.to_string()))
+        .map_err(|error| RDittoError::InvalidPattern(error.to_string()))
 }
 
 pub fn matches_query(haystack: &str, options: &SearchOptions) -> Result<bool> {

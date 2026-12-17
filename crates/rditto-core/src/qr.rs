@@ -3,7 +3,7 @@
 use qrcode::{EcLevel, QrCode};
 use serde::{Deserialize, Serialize};
 
-use crate::error::{DittoError, Result};
+use crate::error::{RDittoError, Result};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct QrMatrix {
@@ -22,10 +22,10 @@ impl QrMatrix {
 
 pub fn generate_qr_code(text: &str) -> Result<QrMatrix> {
     if text.is_empty() {
-        return Err(DittoError::message("QR code requires non-empty text"));
+        return Err(RDittoError::message("QR code requires non-empty text"));
     }
     let code = QrCode::with_error_correction_level(text.as_bytes(), EcLevel::M)
-        .map_err(|_| DittoError::message("Failed to encode QR code"))?;
+        .map_err(|_| RDittoError::message("Failed to encode QR code"))?;
     let width = code.width() as i32;
     let modules = code
         .to_colors()
@@ -44,7 +44,7 @@ mod tests {
 
     #[test]
     fn qr_code_generation() {
-        let matrix = generate_qr_code("Ditto clipboard").unwrap();
+        let matrix = generate_qr_code("RDitto clipboard").unwrap();
         assert!(matrix.size >= 21);
         assert_eq!(matrix.modules.len(), (matrix.size * matrix.size) as usize);
         // Top-left finder pattern: 7x7 dark border, white ring, 3x3 dark center.

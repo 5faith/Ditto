@@ -6,7 +6,7 @@
 
 ## 背景
 
-Ditto 现有 UI 基于 MFC/Win32，无法跨平台复用。需要在 Qt 6、wxWidgets、保留 MFC 分平台实现、Tauri + C++ 核心服务之间选型。
+RDitto 现有 UI 基于 MFC/Win32，无法跨平台复用。需要在 Qt 6、wxWidgets、保留 MFC 分平台实现、Tauri + C++ 核心服务之间选型。
 
 ## 决策
 

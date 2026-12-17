@@ -9,8 +9,8 @@
 
 use std::path::PathBuf;
 
-use ditto_core::clip_format::{utf8_to_utf16le, FORMAT_UNICODE_TEXT};
-use ditto_core::{ClipFilter, ClipRepository, ConfigStore, Crypto, FormatMap};
+use rditto_core::clip_format::{utf8_to_utf16le, FORMAT_UNICODE_TEXT};
+use rditto_core::{ClipFilter, ClipRepository, ConfigStore, Crypto, FormatMap};
 
 const LEGACY_CIPHERTEXT_HEX: &str = concat!(
     "bf68fc1829786dadfc3c137aecf8266b9f5c7d2b4f75a64db94a6a20caf731f6",
@@ -26,7 +26,10 @@ fn temp_dir(name: &str) -> PathBuf {
         .duration_since(std::time::UNIX_EPOCH)
         .map(|duration| duration.as_nanos())
         .unwrap_or(0);
-    let dir = std::env::temp_dir().join(format!("ditto-parity-{name}-{}-{nanos}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!(
+        "rditto-parity-{name}-{}-{nanos}",
+        std::process::id()
+    ));
     std::fs::create_dir_all(&dir).expect("create temp dir");
     dir
 }
@@ -79,7 +82,7 @@ fn insert_legacy_format(conn: &rusqlite::Connection, clip_id: i64, name: &str, d
 #[test]
 fn legacy_rows_are_read_like_cpp() {
     let dir = temp_dir("legacy-read");
-    let repo = ClipRepository::open(dir.join("Ditto.db")).expect("open repository");
+    let repo = ClipRepository::open(dir.join("RDitto.db")).expect("open repository");
     let conn = repo.connection();
 
     // 空 mText + CF_UNICODETEXT：C++ 版展示文本由格式内容推导。
@@ -88,7 +91,12 @@ fn legacy_rows_are_read_like_cpp() {
     insert_legacy_format(conn, alpha_id, FORMAT_UNICODE_TEXT, &alpha);
 
     let beta_id = insert_legacy_clip(conn, 2_000, "beta", 2_000.0, 0.0, 0, 0);
-    insert_legacy_format(conn, beta_id, FORMAT_UNICODE_TEXT, &utf16_text_payload("beta"));
+    insert_legacy_format(
+        conn,
+        beta_id,
+        FORMAT_UNICODE_TEXT,
+        &utf16_text_payload("beta"),
+    );
 
     // 置顶记录：stickyClipOrder 非 0，排序优先于 clipOrder。
     let pinned_id = insert_legacy_clip(conn, 500, "pinned", 500.0, 1.0, 0, 0);
@@ -111,7 +119,10 @@ fn legacy_rows_are_read_like_cpp() {
 
     let clips = repo.clips(&ClipFilter::default()).expect("list clips");
     assert_eq!(
-        clips.iter().map(|clip| clip.text.as_str()).collect::<Vec<_>>(),
+        clips
+            .iter()
+            .map(|clip| clip.text.as_str())
+            .collect::<Vec<_>>(),
         vec!["pinned", "beta", "alpha", "in group"]
     );
     assert!(clips[0].pinned());
@@ -154,7 +165,7 @@ fn legacy_rows_are_read_like_cpp() {
 #[test]
 fn dedupe_and_copy_buffers_match_cpp_semantics() {
     let dir = temp_dir("dedupe");
-    let repo = ClipRepository::open(dir.join("Ditto.db")).expect("open repository");
+    let repo = ClipRepository::open(dir.join("RDitto.db")).expect("open repository");
 
     let mut formats = FormatMap::new();
     formats.insert(FORMAT_UNICODE_TEXT.to_string(), utf16_text_payload("dup"));
@@ -165,7 +176,9 @@ fn dedupe_and_copy_buffers_match_cpp_semantics() {
     assert_eq!(repo.count_clips(false).expect("count"), 1);
 
     assert!(repo.assign_copy_buffer(1, first).expect("assign buffer"));
-    assert!(repo.assign_copy_buffer(1, first).expect("assign is idempotent"));
+    assert!(repo
+        .assign_copy_buffer(1, first)
+        .expect("assign is idempotent"));
     let buffered = repo.clips_in_copy_buffer(1).expect("buffer clips");
     assert_eq!(buffered.len(), 1);
     assert_eq!(buffered[0].id, first);
@@ -186,7 +199,7 @@ fn dedupe_and_copy_buffers_match_cpp_semantics() {
 #[test]
 fn ini_roundtrip_preserves_unknown_keys() {
     let dir = temp_dir("ini");
-    let path = dir.join("Ditto.ini");
+    let path = dir.join("RDitto.ini");
 
     let mut original = String::from("\u{feff}");
     original.push_str("; 旧版注释\n[General]\nAutoStart=1\nMaxClips=100\n");
@@ -242,11 +255,11 @@ fn xml_import_export_matches_legacy_shape() {
     let dir = temp_dir("xml");
     let payload = utf16_text_payload("legacy & text");
     let xml = format!(
-        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<DittoExport version=\"1\">\n  \
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<RDittoExport version=\"1\">\n  \
          <Clip id=\"1\" date=\"1700000000000\" parentId=\"0\" isGroup=\"0\" pinned=\"1\" \
          dontAutoDelete=\"0\" shortcut=\"0\" globalShortcut=\"0\" crc=\"0\" \
          text=\"legacy &amp; text\" quickPasteText=\"legacy &amp; text\">\n    \
-         <Format name=\"CF_UNICODETEXT\">{}</Format>\n  </Clip>\n</DittoExport>\n",
+         <Format name=\"CF_UNICODETEXT\">{}</Format>\n  </Clip>\n</RDittoExport>\n",
         base64_encode(&payload)
     );
 
@@ -289,6 +302,9 @@ fn legacy_ciphertext_still_decrypts() {
     assert_eq!(cipher.len(), 172);
 
     let plain = Crypto::decrypt(&cipher, "ditto-parity").expect("decrypt legacy ciphertext");
-    assert_eq!(String::from_utf8_lossy(&plain), "Ditto parity fixture 你好");
+    assert_eq!(
+        String::from_utf8_lossy(&plain),
+        "Ditto parity fixture 你好"
+    );
     assert!(Crypto::decrypt(&cipher, "wrong-password").is_err());
 }

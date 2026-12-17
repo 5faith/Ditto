@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Ditto_Language_File Version = "2" Author = "Pedro Albuquerque" Notes = "V 3.21" LanguageCode = "pt_PT">
-	<Ditto_Right_Click_Menu>
+<RDitto_Language_File Version = "2" Author = "Pedro Albuquerque" Notes = "V 3.21" LanguageCode = "pt_PT">
+	<RDitto_Right_Click_Menu>
 		<Item English_Text = "Groups" ID = "-1">Grupos</Item>
 		<Item English_Text = "New Group	Ctrl-F7" ID = "32811">Novo grupo</Item>
 		<Item English_Text = "New Group Selection	F7" ID = "32812">Selecção dum novo grupo</Item>
@@ -66,7 +66,7 @@
 		<Item English_Text = "Options..." ID = "32805">Opções...</Item>
 		<Item English_Text = "Help" ID = "32842">Ajuda</Item>
 		<Item English_Text = "Disconnect from Clipboard" ID = "32775">Desligar da memória</Item>
-		<Item English_Text = "Exit Program" ID = "32806">Sair do Ditto</Item>
+		<Item English_Text = "Exit Program" ID = "32806">Sair do RDitto</Item>
 		
 		//New strings added in 3.6 6-9-06
 		<Item English_Text = "Prompt to Delete Clip" ID = "32852">Confirmar eliminação do clipe</Item>
@@ -124,8 +124,8 @@
 		<Item English_Text = "New Clip" ID = "32937">Novo clipe</Item>	
 		<Item English_Text = "Save Current Clipboard" ID = "32905">Gravar memória actual</Item>	
 		<Item English_Text = "Import" ID = "">Importar</Item>	
-	</Ditto_Right_Click_Menu>
-	<Ditto_Clip_Properties>
+	</RDitto_Right_Click_Menu>
+	<RDitto_Clip_Properties>
 		<Item English_Text = "Hot Key" ID = "2039">Atalho</Item>
 		<Item English_Text = "Hot Key" ID = "2039">Atalho</Item>
 		<Item English_Text = "Date" ID = "2040">Data</Item>
@@ -142,10 +142,10 @@
 		<Item English_Text = "Hotkey available globally" ID = "1026">Atalho global</Item>
 		<Item English_Text = "Last Used" ID = "2043">Último usado</Item>
 		<Item English_Text = "Quick Paste Text" ID = "2125">Colar rápido</Item>
-	</Ditto_Clip_Properties>
-	<Ditto_Options_General>
-		<Item English_Text = "Start Ditto on System Startup" ID = "2004">Iniciar Ditto com o Windows</Item>
-		<Item English_Text = "Display Icon in System Tray" ID = "2003">Mostrar Ditto na bandeja</Item>
+	</RDitto_Clip_Properties>
+	<RDitto_Options_General>
+		<Item English_Text = "Start RDitto on System Startup" ID = "2004">Iniciar RDitto com o Windows</Item>
+		<Item English_Text = "Display Icon in System Tray" ID = "2003">Mostrar RDitto na bandeja</Item>
 		<Item English_Text = "Maximum Number of Saved Copies" ID = "2008">Total de seguranças</Item>
 		<Item English_Text = "Paste Entries Expire after" ID = "2009">Entradas coladas expiram após</Item>
 		<Item English_Text = "Days" ID = "2043">dias</Item>
@@ -155,7 +155,7 @@
 		<Item English_Text = "Allow Duplicates" ID = "1037">Permitir duplicados</Item>
 		<Item English_Text = "Update Clip Order On Paste" ID = "1038">Actualizar ordem dos clipes ao copiar</Item>
 		<Item English_Text = "Save Multi-Pastes" ID = "1039">Gravar multi-colagens</Item>
-		<Item English_Text = "Hide Ditto on Hot Key if Ditto is Visible" ID = "1040">Ocultar Ditto com atalho se estiver visível</Item>
+		<Item English_Text = "Hide RDitto on Hot Key if RDitto is Visible" ID = "1040">Ocultar RDitto com atalho se estiver visível</Item>
 		<Item English_Text = "Amount of text to save for description" ID = "2044">Quantia de texto a gravar para descrição</Item>
 		<Item English_Text = "On copy play the sound" ID = "2045">Reproduzir som ao copiar</Item>
 		<Item English_Text = "Play" ID = "2034">Testar</Item>
@@ -166,7 +166,7 @@
 		<Item English_Text = "Language" ID = "2069">Idioma</Item>
 		<Item English_Text = "Ignore copies that occur X milliseconds from the last copy (1000 ms = 1 sec)" ID = "2072">Ignorar cópia ocorrida X mili-segundos depois da anterior (1000 ms = 1 seg)</Item>
 		<Item English_Text = "About Language" ID = "2073">Tradução</Item>
-		<Item English_Text = "Ensure Ditto is always connected to the clipboard" ID = "1042">Garantir que o Ditto está sempre ligado à memória</Item>
+		<Item English_Text = "Ensure RDitto is always connected to the clipboard" ID = "1042">Garantir que o RDitto está sempre ligado à memória</Item>
 		<Item English_Text = "General" ID = "-1" PropertyPage = "true">Geral</Item>
 		<Item English_Text = "Multi-Paste clip separator ([LF] = line feed)" ID = "2090">Separador de clipes multi-cópia ([LF] = fim-de-linha)</Item>
 		
@@ -174,8 +174,8 @@
 		<Item English_Text = "Accepted Copy Applications (seperate by ;)" ID = "2098">Aplicações de cópia aceites (separadas por ;)</Item>
 		<Item English_Text = "Include" ID = "2095">Incluir</Item>
 		<Item English_Text = "Exclude" ID = "2096">Excluir</Item>
-	</Ditto_Options_General>
-	<Ditto_Options_Supported_Types>
+	</RDitto_Options_General>
+	<RDitto_Options_Supported_Types>
 		<Item English_Text = "&Add" ID = "1015">&Adicionar</Item>
 		<Item English_Text = "&Delete" ID = "1016">&Eliminar</Item>
 		<Item English_Text = "Supported Types" ID = "-1" PropertyPage = "true">Formatos suportados</Item>		
@@ -183,9 +183,9 @@
 		<Item English_Text = "Current Clipboard Types" ID = "2128">Tipos de memória actuais</Item>
 		<Item English_Text = "Primary Clipboard Types" ID = "2145">Tipos de memória primários</Item>
 		<Item English_Text = "Custom Clipboard Type" ID = "2130">Tipo de memória personalizado</Item>
-	</Ditto_Options_Supported_Types>
-	<Ditto_Options_Shortcuts>
-		<Item English_Text = "Activate Ditto" ID = "2048">Activar o Ditto</Item>
+	</RDitto_Options_Supported_Types>
+	<RDitto_Options_Shortcuts>
+		<Item English_Text = "Activate RDitto" ID = "2048">Activar o RDitto</Item>
 		<Item English_Text = "Win" ID = "2035">Win</Item>
 		<Item English_Text = "Named Copy" ID = "2049">Cópia nomeada</Item>
 		<Item English_Text = "Win" ID = "2036">Win</Item>
@@ -218,15 +218,15 @@
 		//Added 1/10/15
 		<Item English_Text = "Move clips to the top of the list on paste" ID = "1043">Mover clipes para o topo da lista ao colar</Item>		
 		//Added 12/17/16
-		<Item English_Text = "Activate Ditto" ID = "2064">Activar o Ditto</Item>
-		<Item English_Text = "Activate Ditto" ID = "2066">Activar o Ditto</Item>
+		<Item English_Text = "Activate RDitto" ID = "2064">Activar o RDitto</Item>
+		<Item English_Text = "Activate RDitto" ID = "2066">Activar o RDitto</Item>
 		<Item English_Text = "Win" ID = "2063">Win</Item>
 		<Item English_Text = "Win" ID = "2065">Win</Item>
 		<Item English_Text = "Save Current Clipboard" ID = "2062">Gravar memória actual</Item>
 		<Item English_Text = "Win" ID = "2047">Win</Item>
-		<Item English_Text = "Use currently selected group in Ditto's UI for last ten copies" ID = "1044">Usar grupo actual no Ditto para as últimas dez cópias</Item>
-	</Ditto_Options_Shortcuts>
-	<Ditto_Options_Quick_Paste>
+		<Item English_Text = "Use currently selected group in RDitto's UI for last ten copies" ID = "1044">Usar grupo actual no RDitto para as últimas dez cópias</Item>
+	</RDitto_Options_Shortcuts>
+	<RDitto_Options_Quick_Paste>
 		<Item English_Text = "History Starts at the Top of the list (vs. Bottom)" ID = "1042">O histórico começa em cima da lista (em vez do fim)</Item>
 		<Item English_Text = "Use Ctrl - Num for first ten copy hot keys" ID = "1033">Utilize Ctrl+Núm para os dez primeiros atalhos de cópia</Item>
 		<Item English_Text = "Show text for first ten copy hot keys" ID = "1034">Mostrar texto para os dez primeiros atalhos de cópia</Item>
@@ -261,8 +261,8 @@
 		<Item English_Text = "Diff Application Path" ID = "2122">Caminho da aplicação de comparação</Item>		
 		//Added 1/10/15
 		<Item English_Text = "Show indicator a clip has been pasted" ID = "2043">Mostrar indicador de cópia do clipe</Item>
-	</Ditto_Options_Quick_Paste>	
-	<Ditto_Options_Friends>
+	</RDitto_Options_Quick_Paste>	
+	<RDitto_Options_Friends>
 		<Item English_Text = "When you recieve a sent copy if their ip or computer name is in this list then it will be put on the clipboard.  Otherwise it will be in the saved clips to use at a later time." ID = "2052">Quando recebe uma cópia deste computador, se o IP estiver na lista, a cópia será aceite. Senão, ficará nos clipes gravados para utilização posterior.</Item>
 		<Item English_Text = "IP/Computer Names seperated by commas" ID = "2053">IP/Nomes de computadores separados por vírgulas</Item>
 		<Item English_Text = "Disable Recieving Clips" ID = "2026">Desactivar recepção de cópias</Item>
@@ -276,14 +276,14 @@
 		<Item English_Text = "Send All Copies" ID = "Send_All_Copies">Enviar todas as cópias</Item>
         	<Item English_Text = "IP/Name" ID = "IP_Name">IP/Nome</Item>
         	<Item English_Text = "Descriptions" ID = "Descriptions">Descrições</Item>
-	</Ditto_Options_Friends>
-	<Ditto_Options_Friends_Detail>
+	</RDitto_Options_Friends>
+	<RDitto_Options_Friends_Detail>
 		<Item English_Text = "Send All Copies to this friend" ID = "1015">Enviar todas as cópias a...</Item>
 		<Item English_Text = "IP/Name" ID = "2052">IP/Nome</Item>
 		<Item English_Text = "Description" ID = "2053">Descrição</Item>
 		<Item English_Text = "Friend Details" ID = "-1">Pormenor do amigo</Item>
-	</Ditto_Options_Friends_Detail>
-	<Ditto_Options_Stats>
+	</RDitto_Options_Friends_Detail>
+	<RDitto_Options_Stats>
 		<Item English_Text = "Odometer" ID = "2052">Odómetro</Item>
 		<Item English_Text = "Trip Odometer" ID = "2053">Odómetro de viagem</Item>
 		<Item English_Text = "Copies" ID = "2054">Cópias</Item>
@@ -300,8 +300,8 @@
 		<Item English_Text = "Clips received" ID = "2067">Clipes recebidas</Item>
 		<Item English_Text = "Since Last Start" ID = "2068">Desde o último arranque</Item>
 		<Item English_Text = "Stats" ID = "-1" PropertyPage = "true">Estatísticas</Item>
-	</Ditto_Options_Stats>
-	<Ditto_Options_Supported_Types_Add>
+	</RDitto_Options_Stats>
+	<RDitto_Options_Supported_Types_Add>
 		<Item English_Text = "Main Types" ID = "2052">Formatos principais</Item>
 		<Item English_Text = "Custom Type" ID = "2053">Formato personalizado</Item>
 		<Item English_Text = "Add" ID = "1020">Adicionar</Item>
@@ -310,15 +310,15 @@
 		<Item English_Text = "Add" ID = "1021">Adicionar</Item>
 		<Item English_Text = "Cancel" ID = "2">Cancelar</Item>
 		<Item English_Text = "Add Supported Type" ID = "-1">Acrescentar formato suportado</Item>
-	</Ditto_Options_Supported_Types_Add>
-	<Ditto_Move_To_Groups>
+	</RDitto_Options_Supported_Types_Add>
+	<RDitto_Move_To_Groups>
 		<Item English_Text = "New Group" ID = "1040">Novo grupo</Item>
 		<Item English_Text = "OK" ID = "1">Aceitar</Item>
 		<Item English_Text = "Cancel" ID = "2">Cancelar</Item>
 		<Item English_Text = "Move to Group" ID = "-1">Mover para grupo</Item>
-	</Ditto_Move_To_Groups>
+	</RDitto_Move_To_Groups>
 
-	<Ditto_String_Table>
+	<RDitto_String_Table>
 		<Item English_Text = "General" ID = "GeneralTitle">Geral</Item>
 		<Item English_Text = "Supported Types" ID = "SupportedTypesTitle">Formatos suportados</Item>
 		<Item English_Text = "Stats" ID = "StatsTitle">Estatísticas</Item>
@@ -327,18 +327,18 @@
 		<Item English_Text = "Keyboard Shortcuts" ID = "KeyboardShortcutsTitle">Atalhos</Item>
 		<Item English_Text = "About" ID = "AboutTitle">Acerca de</Item>
 		<Item English_Text = "Error Opening Database." ID = "Error_Opening_Database">Erro ao abrir a base de dados</Item>
-		<Item English_Text = "Unable to initialize DAO/Jet db engine.\nSelect YES to download DAO from http://ditto-cp.sourceforge.net/dao_setup.exe\n\nRestart Ditto after installation of DAO." ID = "Error_Init_Dao">Impossível inicializar o motor de base de dados DAO/Jet.\nEscolha SIM para transferir o DAO de http://ditto-cp.sourceforge.net/dao_setup.exe\n\nReinicie o Ditto depois da instalação do DAO.</Item>
+		<Item English_Text = "Unable to initialize DAO/Jet db engine.\nSelect YES to download DAO from http://rditto-cp.sourceforge.net/dao_setup.exe\n\nRestart RDitto after installation of DAO." ID = "Error_Init_Dao">Impossível inicializar o motor de base de dados DAO/Jet.\nEscolha SIM para transferir o DAO de http://rditto-cp.sourceforge.net/dao_setup.exe\n\nReinicie o RDitto depois da instalação do DAO.</Item>
 		<Item English_Text = "Unrecognized Database Format" ID = "Database_Format">Formato de base de dados não reconhecido</Item>
 		<Item English_Text = "the file will be renamed" ID = "File_Renamed">O ficheiro será renomeado</Item>
 		<Item English_Text = "and a new database will be created" ID = "New_Database">e uma nova base será criada</Item>
-		<Item English_Text = "Updates available for Ditto.\nVisit ditto-cp.sourceforge.net for details\n\nRunning Version" ID = "Updates_Available">Actualizações disponíveis para o Ditto\nVisite ditto-cp.sourceforge.net for details\n\nVersão em execução</Item>
+		<Item English_Text = "Updates available for RDitto.\nVisit rditto-cp.sourceforge.net for details\n\nRunning Version" ID = "Updates_Available">Actualizações disponíveis para o RDitto\nVisite rditto-cp.sourceforge.net for details\n\nVersão em execução</Item>
 		<Item English_Text = "Update Version" ID = "Update_Version">Versão actualizada</Item>
 		<Item English_Text = "Download updated version?" ID = "Download_Update">Transferir a nova versão?</Item>
 		<Item English_Text = "No updates available" ID = "No_Updates">Não há actualizações</Item>
 		<Item English_Text = "This will remove all Copy Entries!\n\nContinue?" ID = "Remove_All">Vai eliminar todas as cópias!\n\nContinuar?</Item>
 		<Item English_Text = "Disconnect from Clipboard" ID = "Disconnect_Clipboard">Desligar da memória</Item>
 		<Item English_Text = "Connect to Clipboard" ID = "Connect_Clipboard">Ligar à memória</Item>
-		<Item English_Text = "Unable to initialize DAO/Jet db engine.  DAO will now be installed.\n\nRestart Ditto after installation of DAO." ID = "Error_Init_Dao_Intall">Impossível inicializar o motor DAO/Jet. O DAO vaí ser instalado.\n\nReinicie o Ditto depois da instalação do DAO.</Item>
+		<Item English_Text = "Unable to initialize DAO/Jet db engine.  DAO will now be installed.\n\nRestart RDitto after installation of DAO." ID = "Error_Init_Dao_Intall">Impossível inicializar o motor DAO/Jet. O DAO vaí ser instalado.\n\nReinicie o RDitto depois da instalação do DAO.</Item>
 		<Item English_Text = "NO TARGET" ID = "No_Target">SEM ALVO</Item>		
 		
 		//New strings added in 3.6 6-9-06
@@ -361,15 +361,15 @@
 		<Item English_Text = "Error saving clip" ID = "ErrorSaving">Erro ao gravar o clipe</Item>
 		<Item English_Text = "New" ID = "New">Novo</Item>
 		<Item English_Text = "Save, Close and place on clipboard" ID = "Save_Close">Gravar, fechar e pôr na memória</Item>
-		<Item English_Text = "Ditto Edit" ID = "Ditto_Edit">Edição do Ditto</Item>
-		<Item English_Text = "Ditto - Named Paste" ID = "Named_Paste_Title">Ditto - colagem nomeada</Item>
+		<Item English_Text = "RDitto Edit" ID = "RDitto_Edit">Edição do RDitto</Item>
+		<Item English_Text = "RDitto - Named Paste" ID = "Named_Paste_Title">RDitto - colagem nomeada</Item>
 		<Item English_Text = "Error loading data" ID = "Named_Paste_Error1">Erro ao carregar dados</Item>
 		<Item English_Text = "Error finding clip with QuickPaste Text of" ID = "Named_Paste_Error2">Erro ao procurar clipe com o texto</Item>
 		<Item English_Text = "Exception finding the clip" ID = "Named_Paste_Error3">Execpção ao procurar o clipe</Item>
-		<Item English_Text = "Ditto - Named Copy" ID = "Named_Copy_Title">Ditto - cópia nomeada</Item>
+		<Item English_Text = "RDitto - Named Copy" ID = "Named_Copy_Title">RDitto - cópia nomeada</Item>
 		<Item English_Text = "Error saving Named Copy to Database" ID = "Named_Copy_Error1">Erro ao gravar a cópia nomeada na base de dados</Item>
 		<Item English_Text = "Exception saving Named Copy" ID = "Named_Copy_Error2">Execpção ao gravar a cópia nomeada</Item>
-		<Item English_Text = "Ditto did not receive a copy" ID = "Named_Copy_Error3">O Ditto não recebeu uma cópia</Item>
+		<Item English_Text = "RDitto did not receive a copy" ID = "Named_Copy_Error3">O RDitto não recebeu uma cópia</Item>
 		
 		//New strings added in 3.17 2-28-10
 		<Item English_Text = "Add-Ins" ID = "Add_Ins">Extensões</Item> 
@@ -386,13 +386,13 @@
 		<Item English_Text = "Hot Key" ID = "QPHotKey">Atalho</Item>
 		<Item English_Text = "Command" ID = "QPCommand">Comando</Item>
 		<Item English_Text = "[Top Most Window]" ID = "top_most">[Janela de topo]</Item>
-	</Ditto_String_Table>
-	<Ditto_Options_Sheet>
+	</RDitto_String_Table>
+	<RDitto_Options_Sheet>
 		<Item English_Text = "OK" ID = "1">Aceitar</Item>
 		<Item English_Text = "Cancel" ID = "2">Cancelar</Item>
 		<Item English_Text = "Apply" ID = "12321">Aplicar</Item>
-	</Ditto_Options_Sheet>
-	<Ditto_Tray_Icon_Menu>
+	</RDitto_Options_Sheet>
+	<RDitto_Tray_Icon_Menu>
 		<Item English_Text = "Show Quick Paste" ID = "32773">Mostrar colagem rápida</Item>
 		<Item English_Text = "Options" ID = "32771">Opções</Item>
 		<Item English_Text = "Help" ID = "32843">Ajuda</Item>
@@ -409,9 +409,9 @@
 		//Added 12/17/16
 		<Item English_Text = "Fixup Sticky Clip Order" ID = "32909">Reparar ordem dos clipes adesivos</Item>		
 		<Item English_Text = "Save Current Clipboard" ID = "32904">Gravar memória actual</Item>
-	</Ditto_Tray_Icon_Menu>	
+	</RDitto_Tray_Icon_Menu>	
 	//Added in 9-11-09
-	<Ditto_Options_CopyBuffers>
+	<RDitto_Options_CopyBuffers>
 		<Item English_Text = "Copy Buffer 1" ID = "2088">Espaço de cópia 1</Item>
 		<Item English_Text = "Copy" ID = "2079">Copiar</Item>
 		<Item English_Text = "Paste" ID = "2080">Colar</Item>
@@ -438,9 +438,9 @@
 		<Item English_Text = "Win" ID = "2100">Win</Item>
 		<Item English_Text = "Win" ID = "2102">Win</Item>
 		<Item English_Text = "Win" ID = "2106">Win</Item>
-	</Ditto_Options_CopyBuffers>
+	</RDitto_Options_CopyBuffers>
 	
-	<Ditto_GlobalHotKeys>
+	<RDitto_GlobalHotKeys>
 		<Item English_Text = "Global Hot Keys" ID = "-1">Atalhos globais</Item>
 		<Item English_Text = "Close" ID = "2">Fechar</Item>
 		<Item English_Text = "(Clip) " ID = "(Clip)">(Clipe)</Item>
@@ -449,17 +449,17 @@
 		<Item English_Text = "Description" ID = "Description">Descrição</Item>
 		<Item English_Text = "HotKey" ID = "HotKey">Atalho</Item>
 		<Item English_Text = "Registered" ID = "Registered">Registado</Item>
-	</Ditto_GlobalHotKeys>	
+	</RDitto_GlobalHotKeys>	
 	//Added 1/10/15
-	<Ditto_Groups_Right_Click_Menu>
+	<RDitto_Groups_Right_Click_Menu>
 		<Item English_Text = "New Sub Group" ID = "32896">Novo sub-grupo</Item>
 		<Item English_Text = "Delete Group" ID = "32897">Eliminar grupo</Item>
 		<Item English_Text = "Properties" ID = "32898">Propriedades</Item>	
-	</Ditto_Groups_Right_Click_Menu>	
+	</RDitto_Groups_Right_Click_Menu>	
 	//Added 1/10/15
-	<Ditto_DeleteClipData>
+	<RDitto_DeleteClipData>
 		<Item English_Text = "Delete Clip Data" ID = "-1">Eliminar dados do clipe</Item>
-		<Item English_Text = "Each clip in Ditto is made of multiple clipboard items, all clipboard items in Ditto are listed below." ID = "2126">Cada clipe no Ditto é feito de vários itens de memória, todos esses estão descritos abaixo.</Item>
+		<Item English_Text = "Each clip in RDitto is made of multiple clipboard items, all clipboard items in RDitto are listed below." ID = "2126">Cada clipe no RDitto é feito de vários itens de memória, todos esses estão descritos abaixo.</Item>
 		<Item English_Text = "Search Options" ID = "2120">Opções de procura</Item>
 		<Item English_Text = "Title" ID = "1042">Título</Item>
 		<Item English_Text = "Create Date Range" ID = "1043">Criar intervalo de datas</Item>
@@ -476,8 +476,8 @@
 		<Item English_Text = "Last Used" ID = "LastUsed">Última utilização</Item>
 		<Item English_Text = "Format" ID = "Format">Formato</Item>
 		<Item English_Text = "Data Size" ID = "DataSize">Tamanho dos dados</Item>
-	</Ditto_DeleteClipData>
-	<Ditto_Options_Quick_Paste_Keyboard>
+	</RDitto_DeleteClipData>
+	<RDitto_Options_Quick_Paste_Keyboard>
 		<Item English_Text = "Quick Paste Keyboard" ID = "-1" PropertyPage = "true">Teclado de colagem rápida</Item>
 		<Item English_Text = "Reset" ID = "2144">Repor</Item>
 		<Item English_Text = "Shortcuts for selected command:" ID = "2148">Atalhos do comando seleccionado</Item>
@@ -583,5 +583,5 @@
 		<Item English_Text = "Import Clip" ID = "82">Importar clipe</Item>
 		<Item English_Text = "Global HotKeys" ID = "83">Atalhos globais</Item>
 		<Item English_Text = "Delete Clip Data" ID = "84">Eliminar dados do clipe</Item>
-	</Ditto_Options_Quick_Paste_Keyboard>
-</Ditto_Language_File>
+	</RDitto_Options_Quick_Paste_Keyboard>
+</RDitto_Language_File>

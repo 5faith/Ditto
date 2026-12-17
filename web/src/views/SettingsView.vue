@@ -208,7 +208,7 @@ async function save(): Promise<void> {
 
       <footer class="dialog-footer">
         <span class="muted">
-          {{ settings.isDirty ? "有未保存的修改" : "配置已同步到 Ditto.ini" }}
+          {{ settings.isDirty ? "有未保存的修改" : "配置已同步到 RDitto.ini" }}
         </span>
         <span class="spacer" />
         <button @click="emit('close')">关闭</button>

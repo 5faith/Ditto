@@ -7,7 +7,7 @@ Blocked by: 01
 
 ## 背景
 
-现有 `.github/workflows/build.yml` 与 `pull_request.yml` 仅面向 Windows。参考 workflow（MarkdownView）展示了目标平台矩阵与标签触发 draft Release 的发布模式，需要为 Ditto 建立等价的跨平台流水线，同时保留 Windows 原有签名与打包流程。
+现有 `.github/workflows/build.yml` 与 `pull_request.yml` 仅面向 Windows。参考 workflow（MarkdownView）展示了目标平台矩阵与标签触发 draft Release 的发布模式，需要为 RDitto 建立等价的跨平台流水线，同时保留 Windows 原有签名与打包流程。
 
 ## 范围
 
@@ -16,8 +16,8 @@ Blocked by: 01
   - 矩阵：`windows-latest`（x64）、`macos-latest`（`aarch64-apple-darwin` 与 `x86_64-apple-darwin`）、`ubuntu-22.04`（x64）
   - 依赖安装：Linux 预装所需 GUI/系统库；macOS/Windows 按构建系统（CMake）与打包工具准备
   - 发布：创建 draft GitHub Release（`contents: write`），上传各平台产物并生成 SHA256 校验和；Release Notes 按版本生成
-- 产物命名统一：`Ditto-<version>-<platform>-<arch>.<ext>`：
-  - Windows：安装包 + `Ditto-<version>-windows-x64-portable.zip`（兼容现有 SignPath 签名流程）
+- 产物命名统一：`RDitto-<version>-<platform>-<arch>.<ext>`：
+  - Windows：安装包 + `RDitto-<version>-windows-x64-portable.zip`（兼容现有 SignPath 签名流程）
   - macOS：arm64 与 x86_64 安装包（签名+公证，secrets 由 issues/14 提供）
   - Linux：首选打包产物（如 AppImage）
 - PR 校验 workflow：PR 触发三平台 Release 构建（或至少编译校验），可并行保留现有 Windows PR 检查。

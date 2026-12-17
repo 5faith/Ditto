@@ -1,11 +1,11 @@
 # RDitto Rust + Vue 重写需求分析文档
 
-> **文档定位**：本文档以现有 C++/Qt 6 跨平台实现（v4.0.2，2026-12-17 基线）为参照，重新定义 Ditto 采用 **Rust 后端 + Vue 3 前端（Tauri 2）** 全量重写所需的产品与技术需求。
+> **文档定位**：本文档以现有 C++/Qt 6 跨平台实现（v4.0.2，2026-12-17 基线）为参照，重新定义 RDitto 采用 **Rust 后端 + Vue 3 前端（Tauri 2）** 全量重写所需的产品与技术需求。
 > 旧文档 [跨平台改造需求分析.md](./跨平台改造需求分析.md) 及其 ADR-0001（Qt 6 选型）保留为历史基线，UI 技术选型以本文档为准。
 
 | 项目 | 内容 |
 | --- | --- |
-| 文档名称 | Ditto Rust + Vue 重写需求分析 |
+| 文档名称 | RDitto Rust + Vue 重写需求分析 |
 | 文档版本 | v1.0（草案） |
 | 编写日期 | 2026-12-17 |
 | 参照基线 | `master` @ `fa88803`（v4.0.2，C++17 + Qt 6 Widgets） |
@@ -18,7 +18,7 @@
 
 ### 1.1 项目背景
 
-Ditto 是本地优先的剪贴板管理器，当前版本已完成从 Windows MFC 到跨平台架构的迁移，技术形态为：
+RDitto 是本地优先的剪贴板管理器，当前版本已完成从 Windows MFC 到跨平台架构的迁移，技术形态为：
 
 - `core/`：平台无关核心（Clip 模型、格式聚合、SQLite 访问、搜索、配置、加密、主题/语言解析、脚本、二维码），C++17。
 - `platform/`：平台抽象层（PAL）与 Windows / macOS / Linux X11 / Headless 实现，接口为 `IClipboard`、`IHotkeyManager`、`ITrayIcon`、`IPasteInjector`、`IWindowTracker`、`IPaths`、`IAutoStart`、`INetwork`、`ISecretStore`、`SyncServer`。
@@ -35,7 +35,7 @@ Ditto 是本地优先的剪贴板管理器，当前版本已完成从 Windows MF
 ### 1.3 重写目标
 
 1. **功能平移**：现有 v4.0.2 全部用户可见能力在 Rust + Vue 版本上可用，Windows 体验不回退。
-2. **数据零丢失**：继续读写同一份 `Ditto.db` 与 `Ditto.ini`，旧数据可直接打开；同一数据库在 C++ 版与 Rust 版之间交替打开不损坏。
+2. **数据零丢失**：首次启动把旧 `Ditto.db` / `Ditto.ini` 迁移为 `RDitto.db` / `RDitto.ini`（复制，旧文件保留）；schema 与配置语义不变。
 3. **架构对等**：保留「核心层 / 平台层 / UI 层」分层，Rust workspace 内以 crate 边界强制隔离，前端不直接触碰系统 API。
 4. **三平台交付**：Windows x64、macOS（arm64 / x86_64）、Linux x64（X11 基线）构建、打包、签名流程与现有发布节奏对齐。
 5. **本地优先不变**：无登录、无云、无遥测；局域网同步默认关闭。
@@ -53,25 +53,25 @@ Ditto 是本地优先的剪贴板管理器，当前版本已完成从 Windows MF
 
 | 资产 | 位置 | 重写处置 |
 | --- | --- | --- |
-| Clip 数据模型 | `core/include/ditto/core/clip.h` | 1:1 映射为 Rust `struct Clip`，字段名与类型保持（`i64`、`f64`、`u32`） |
+| Clip 数据模型 | `core/include/rditto/core/clip.h` | 1:1 映射为 Rust `struct Clip`，字段名与类型保持（`i64`、`f64`、`u32`） |
 | 剪贴板格式模型 | `core/.../clip_format.h`（`FormatMap = map<string, vector<uint8_t>>`） | 映射为 `BTreeMap<String, Vec<u8>>`，格式常量字符串不改 |
 | SQLite 数据访问 | `core/.../clip_repository.h`、`database.*`、`core/third_party/sqlite3mc` | 复用 sqlite3mc 源码（`cc` crate 编译）或 rusqlite + SQLCipher feature；schema 与触发器不变 |
 | 搜索 | `core/.../search.h`（plain / wildcard / regex） | 正则用 `regex` crate，通配符编译为正则，语义与现实现对齐 |
 | 配置 | `core/.../config.h`（INI，键名沿用） | 保留 INI 文件与节/键名，Rust 侧实现同语义读写 |
 | 加密 | `core/.../crypto.h`（AES-256-CBC + SHA-256 头/内容校验） | 用 `aes`+`cbc`+`sha2` 复现密文格式，必须与 C++ 版互通 |
 | 主题 / 语言 | `core/.../theme.h`、`language.h`、`resources/Themes`、`resources/Language` | XML 解析迁 Rust（`quick-xml`），前端消费主题变量与语言字典 |
-| 脚本 | `core/.../script.h`（ChaiScript，`text` 变量 + `dittoTrim/dittoToUpper/dittoToLower/dittoReplaceAll`） | **无直接对应**，需选型替代（见 Q2），首期可降级为禁用 + 明确提示 |
+| 脚本 | `core/.../script.h`（ChaiScript，`text` 变量 + `rdittoTrim/rdittoToUpper/rdittoToLower/rdittoReplaceAll`） | **无直接对应**，需选型替代（见 Q2），首期可降级为禁用 + 明确提示 |
 | 二维码 | `core/.../qr.h` | 用 `qrcode` crate 生成，前端渲染 |
-| PAL 接口 | `platform/include/ditto/platform/*.h`（9 个接口 + `SyncServer`） | 收敛为 `ditto-platform` crate 的 trait 集合 |
+| PAL 接口 | `platform/include/rditto/platform/*.h`（9 个接口 + `SyncServer`） | 收敛为 `rditto-platform` crate 的 trait 集合 |
 | Qt UI | `ui/src/*.cpp`（主窗口 / 快速粘贴 / 设置 / `AppService`） | 拆为 Vue 页面 + Rust 命令层，`AppService` 职责下沉到 Rust `AppState` |
-| 打包脚本 | `packaging/windows/ditto.iss`、`ditto.wxs`、`packaging/macos/sign-and-package.sh`、`packaging/linux/*` | 由 Tauri bundler + 保留的签名脚本替代（见第 8 节） |
+| 打包脚本 | `packaging/windows/rditto.iss`、`rditto.wxs`、`packaging/macos/sign-and-package.sh`、`packaging/linux/*` | 由 Tauri bundler + 保留的签名脚本替代（见第 8 节） |
 | CI | `.github/workflows/build.yml`、`pull_request.yml`、`build-and-release.yml` | 新增 Rust/Node 工具链步骤，原 C++ 流水线保留至切换完成 |
 
 ### 2.2 范围之内
 
 1. Rust workspace 全量实现：核心数据层、平台集成层、同步层、Tauri 命令层。
 2. Vue 3 + TypeScript 前端全量实现：主窗口、快速粘贴窗、设置页、托盘菜单交互、状态管理、主题与多语言。
-3. 数据与配置双向兼容：`Ditto.db`、`Ditto.ini`、语言包 / 主题 XML、导入导出 XML。
+3. 数据与配置双向兼容：`RDitto.db`、`RDitto.ini`、语言包 / 主题 XML、导入导出 XML。
 4. 三平台构建、打包、签名、draft Release 流水线迁移。
 5. 测试体系：Rust 单元/契约测试、前端组件测试、三平台手工验收清单。
 6. 上线策略：与 C++ 版并行期、数据回滚预案、文档与 AGENTS.md 更新。
@@ -100,15 +100,15 @@ Ditto 是本地优先的剪贴板管理器，当前版本已完成从 Windows MF
 └──────────────────────────────┘        └───────────┬─────────────────┘
                                                     │ crate 依赖
                                     ┌───────────────┴───────────────┐
-                                    │ ditto-core（平台无关）          │
-                                    │ ditto-platform（trait + 三平台）│
-                                    │ ditto-sync（局域网同步）        │
+                                    │ rditto-core（平台无关）          │
+                                    │ rditto-platform（trait + 三平台）│
+                                    │ rditto-sync（局域网同步）        │
                                     └───────────────────────────────┘
 ```
 
 **硬约束**：
 
-1. `ditto-core` 不得依赖操作系统 API、Tauri 或前端。
+1. `rditto-core` 不得依赖操作系统 API、Tauri 或前端。
 2. 前端不得直接读写文件、注册表、剪贴板；一切经命令层，命令参数与返回值必须有明确 Schema。
 3. 常驻采集、热键回调、同步服务运行在 Rust 侧，不依赖 WebView 存活（窗口关闭后仍工作，与现版本一致）。
 4. 数据库写入串行化：单连接 + 写事务，避免 WebView 侧并发命令造成 `database is locked`。
@@ -117,9 +117,9 @@ Ditto 是本地优先的剪贴板管理器，当前版本已完成从 Windows MF
 
 | crate / 模块 | 职责 | 对应现状 |
 | --- | --- | --- |
-| `crates/ditto-core` | `Clip`/`ClipFormat` 模型、格式聚合与转换（UTF-16LE、DROPFILES、PNG/DIB）、CRC32、去重、搜索（plain/wildcard/regex）、SQLite 仓储、配置模型、加密、语言/主题解析、二维码 | `core/` |
-| `crates/ditto-platform` | `ClipboardBackend`、`HotkeyManager`、`TrayIcon`、`PasteInjector`、`WindowTracker`、`Paths`、`AutoStart`、`SecretStore`、`Network` trait；`win32` / `macos` / `x11` / `headless` 实现 | `platform/` |
-| `crates/ditto-sync` | 局域网发现、文本/文件收发、端口与开关配置 | `platform` 内 `sync_service.*`、`network.*` |
+| `crates/rditto-core` | `Clip`/`ClipFormat` 模型、格式聚合与转换（UTF-16LE、DROPFILES、PNG/DIB）、CRC32、去重、搜索（plain/wildcard/regex）、SQLite 仓储、配置模型、加密、语言/主题解析、二维码 | `core/` |
+| `crates/rditto-platform` | `ClipboardBackend`、`HotkeyManager`、`TrayIcon`、`PasteInjector`、`WindowTracker`、`Paths`、`AutoStart`、`SecretStore`、`Network` trait；`win32` / `macos` / `x11` / `headless` 实现 | `platform/` |
+| `crates/rditto-sync` | 局域网发现、文本/文件收发、端口与开关配置 | `platform` 内 `sync_service.*`、`network.*` |
 | `src-tauri/` | 应用入口、窗口管理、托盘、全局热键注册、IPC 命令、事件广播、错误映射、单实例 | `app/main.cpp`、`ui/src/app_service.cpp`、`application.cpp` |
 
 **平台集成候选实现（需 PoC 验证，非强制锁定）**：
@@ -134,7 +134,7 @@ Ditto 是本地优先的剪贴板管理器，当前版本已完成从 Windows MF
 | 路径 | `directories` crate | 与现有 `%APPDATA%` / `Application Support` / XDG 路径完全一致 |
 | 开机自启 | Tauri `autostart` 插件或 `auto-launch` | 与现有注册表 Run / LaunchAgents / XDG `.desktop` 行为一致 |
 | 密钥存储 | `keyring` crate（DPAPI / Keychain / Secret Service） | 现有「受限权限文件」回退路径的兼容读取 |
-| SQLite | `rusqlite`（bundled）或 `cc` 编译 `sqlite3mc` | 加密库兼容、`Ditto.db` 升级逻辑 |
+| SQLite | `rusqlite`（bundled）或 `cc` 编译 `sqlite3mc` | 加密库兼容、`RDitto.db` 升级逻辑 |
 | 主题/语言 XML | `quick-xml` | 映射为前端 CSS 变量与 `vue-i18n` 消息表 |
 
 > 说明：以上 crate 与插件名称仅供评估，版本与维护状态需在 M0 阶段锁定并写入 ADR。
@@ -182,13 +182,13 @@ Ditto 是本地优先的剪贴板管理器，当前版本已完成从 Windows MF
 | FR-03 | 快速粘贴窗 | 全局热键呼出/隐藏，键盘导航、回车粘贴、Esc 关闭，失焦自动隐藏 | 置顶无边框窗；macOS 需 panel 语义避免抢焦点；Wayland 热键受限 | P0 |
 | FR-04 | 粘贴执行 | 写回剪贴板 + 可选自动粘贴到前一个应用；纯文本粘贴；格式选择 | macOS 辅助功能授权；Linux X11 XTest；Wayland 降级为仅写剪贴板 | P0 |
 | FR-05 | 托盘 / 菜单栏常驻 | 托盘图标与菜单（打开、设置、快速粘贴、暂停采集、退出），点击行为可配置 | Linux 需 AppIndicator 支持，缺失时降级并提示 | P0 |
-| FR-06 | 存储与路径 | `Ditto.db` 兼容读写、可自定义路径、WAL、损坏检测与备份 | 三平台路径规范一致 | P0 |
+| FR-06 | 存储与路径 | `RDitto.db` 兼容读写、可自定义路径、WAL、损坏检测与备份 | 三平台路径规范一致 | P0 |
 | FR-07 | 设置 | 9 个设置分页语义与键名保持；保存即时生效（热键、同步、自动粘贴） | 前端表单 + 命令校验 | P0 |
 | FR-08 | 主题与多语言 | 复用现有主题/语言 XML；跟随系统深浅色；HiDPI 与缩放 | 主题 token → CSS 变量；WebView 缩放策略需验收 | P1 |
 | FR-09 | 多剪贴板（复制缓冲区） | 多组并行剪贴板，快捷键切换与粘贴 | 与平台无关 | P1 |
 | FR-10 | 登录自启 | 选项开关，三平台实现 | 注册表 Run / LaunchAgents / XDG autostart | P1 |
 | FR-11 | 加密与密钥 | 沿用 AES-256-CBC + SHA-256 格式；密钥经平台安全存储 | 必须与 C++ 版密文互通（对拍测试） | P0 |
-| FR-12 | 局域网同步 | 默认关闭；开启后收发文本与文件 | 端口/防火墙提示；实现于 `ditto-sync`。**首期不实现**（ADR-0005） | P3 |
+| FR-12 | 局域网同步 | 默认关闭；开启后收发文本与文件 | 端口/防火墙提示；实现于 `rditto-sync`。**首期不实现**（ADR-0005） | P3 |
 | FR-13 | 脚本能力 | ChaiScript 的替代方案（选型见 Q2），或首期禁用并提示 | 旧脚本不保证兼容。**首期不实现**（ADR-0005） | P3 |
 | FR-14 | 辅助工具 | 统计、二维码、`mailto:` 发送、导入导出 | 依赖系统默认程序 | P2 |
 | FR-15 | 前端交互规范 | 一致的快捷键映射（Ctrl/Cmd）、焦点可视化、键盘可达、空态/错误态、加载骨架 | `Cmd`/`Ctrl` 平台替换 | P0 |
@@ -212,8 +212,8 @@ Ditto 是本地优先的剪贴板管理器，当前版本已完成从 Windows MF
 | NFR-02 | 内存 | 常驻内存不得显著劣于 Qt 版（建议基线：主窗口隐藏时整机增量 ≤ +80 MB，作为切换门槛，具体值由 Q6 确认）。 |
 | NFR-03 | 稳定性 | 连续运行 72 小时无内存增长与句柄泄漏；监听/热键/托盘 IPC 断连可自愈；窗口重建后状态一致。 |
 | NFR-04 | 安全 | 禁止前端加载远程内容；CSP 严格；命令白名单 + 参数校验；剪贴板数据仅本地流转；同步默认关闭且需显式配置；日志脱敏（不落剪贴板明文）。 |
-| NFR-05 | 数据兼容 | 旧 `Ditto.db` 与 `Ditto.ini` 可直接使用；C++ 版与 Rust 版交替打开不破坏结构；加密密文双向可解。 |
-| NFR-06 | 可维护性 | crate 边界清晰、无循环依赖；核心逻辑有单元测试；IPC 契约单一来源（类型生成而非手抄）；平台差异集中在 `ditto-platform`。 |
+| NFR-05 | 数据兼容 | 旧 `RDitto.db` 与 `RDitto.ini` 可直接使用；C++ 版与 Rust 版交替打开不破坏结构；加密密文双向可解。 |
+| NFR-06 | 可维护性 | crate 边界清晰、无循环依赖；核心逻辑有单元测试；IPC 契约单一来源（类型生成而非手抄）；平台差异集中在 `rditto-platform`。 |
 | NFR-07 | 国际化 / 无障碍 | 保留 XML 语言包；键盘操作全覆盖；WebView 内提供 aria 语义与焦点管理（相对 Qt 版为改进项）。 |
 | NFR-08 | 外观适配 | 系统深浅色跟随、HiDPI 缩放、各平台窗口行为（菜单栏、快捷键、红绿灯按钮）符合平台习惯。 |
 | NFR-09 | 分发 | 三平台可安装包 + Windows 便携 ZIP；体积预算见 Q6；签名与公证流程不回退。 |
@@ -226,7 +226,7 @@ Ditto 是本地优先的剪贴板管理器，当前版本已完成从 Windows MF
 
 1. **数据库**：schema、表名（`Main` / `Data` / `Types` / `CopyBuffers` / `MainDeletes`）、触发器、`CRC` 去重语义不变；Rust 侧打开旧库时执行与现版本一致的升级检查。
 2. **格式存储**：`CF_UNICODETEXT` 继续以 UTF-16LE 字节存储；`CF_HDROP` 继续使用 Windows `DROPFILES` 布局；图片同时支持 `CF_DIB` 与 `PNG`，跨平台转换规则保持。
-3. **配置**：`Ditto.ini` 的节名/键名与语义完全保留，读写不得丢未知键（前端未知字段应原样回写）。Windows 旧版注册表读取逻辑可在首期保留只读导入。
+3. **配置**：`RDitto.ini` 的节名/键名与语义完全保留，读写不得丢未知键（前端未知字段应原样回写）。Windows 旧版注册表读取逻辑可在首期保留只读导入。
 4. **加密**：算法、IV/头格式、校验方式与现版本一致；密钥经 `SecretStore` 管理，回退路径（0600 文件）需能读取 C++ 版写入的密钥文件。
 5. **主题 / 语言**：现有 XML 结构不改；主题解析产物改为前端可消费的 token 字典，缺省 token 有回退值。
 6. **导入导出**：XML 导入导出格式与现版本互通，可用于 C++↔Rust 数据迁移验证。
@@ -251,12 +251,12 @@ Ditto 是本地优先的剪贴板管理器，当前版本已完成从 Windows MF
 3. **Linux 依赖**：`libwebkit2gtk-4.1-dev`、`libayatana-appindicator3-dev`、`librsvg2-dev`、`libxdo-dev`（XTest 注入）、`libssl-dev`、`patchelf`。
 4. **Windows**：WebView2 采用系统运行时（不内嵌 fixed version），安装包含 WebView2 bootstrapper 兜底；签名继续走 SignPath（对 exe / msi 再签名）。
 5. **macOS**：`codesign` + `notarytool` 公证，沿用现有 secrets（`MACOS_NOTARY_*`）；双架构分别产出或产出 universal（见 Q4）。
-6. **发布**：标签 `vX.Y.Z` 触发，创建 draft Release，产物命名沿用 `Ditto-<version>-<platform>-<arch>.<ext>`，附 SHA256。
+6. **发布**：标签 `vX.Y.Z` 触发，创建 draft Release，产物命名沿用 `RDitto-<version>-<platform>-<arch>.<ext>`，附 SHA256。
 7. **PR 校验**：三平台 `cargo check`/`clippy` + `vitest` + Tauri 构建（Debug 可接受）。
 
 ### 7.3 版本号单一来源
 
-现状需手工同步 `CMakeLists.txt`、`ui/src/settings_dialog.cpp`、`packaging/windows/ditto.iss`、`docs/adr/0003-*.md`。重写后要求：
+现状需手工同步 `CMakeLists.txt`、`ui/src/settings_dialog.cpp`、`packaging/windows/rditto.iss`、`docs/adr/0003-*.md`。重写后要求：
 
 - 唯一真源：`Cargo.toml`（workspace `version`）或 `tauri.conf.json` 的 `version`，其余位置引用生成；
 - 前端「关于」页通过命令读取版本，不再硬编码；
@@ -265,9 +265,9 @@ Ditto 是本地优先的剪贴板管理器，当前版本已完成从 Windows MF
 ### 7.4 目标仓库结构
 
 ```
-crates/ditto-core/          # 平台无关核心
-crates/ditto-platform/      # PAL trait + win32/macos/x11/headless
-crates/ditto-sync/          # 局域网同步
+crates/rditto-core/          # 平台无关核心
+crates/rditto-platform/      # PAL trait + win32/macos/x11/headless
+crates/rditto-sync/          # 局域网同步
 src-tauri/                  # Tauri 应用：命令、窗口、托盘、热键
 web/                        # Vue 3 + TS + Vite
 resources/                  # Language / Themes（保留）
@@ -302,7 +302,7 @@ docs/                       # 需求、ADR、平台差异矩阵
 | 里程碑 | 目标 | 主要交付物 |
 | --- | --- | --- |
 | M0 选型与 ADR | 确认 Tauri 2 + Vue 3 方案、依赖 crate、脚本替代、数据兼容边界 | ADR-0004（Tauri 2 + Vue 3）、ADR-0005（脚本/插件策略）；平台矩阵与体积/内存预算确认 |
-| M1 Rust 核心层 | 移植 Clip 模型、格式转换、SQLite 仓储、搜索、配置、加密、主题/语言解析 | `ditto-core` 单测通过；与 C++ 版对拍：同一 `Ditto.db` 读写一致、密文互解 |
+| M1 Rust 核心层 | 移植 Clip 模型、格式转换、SQLite 仓储、搜索、配置、加密、主题/语言解析 | `rditto-core` 单测通过；与 C++ 版对拍：同一 `RDitto.db` 读写一致、密文互解 |
 | M2 平台层与 Tauri 壳 | PAL trait + 三平台实现 + headless；Tauri 窗口、托盘、热键、单实例 | 采集→入库→托盘→热键呼出 MVP；三平台可运行 |
 | M3 前端功能全量 | 主窗口、快速粘贴窗、设置 9 页、主题/语言、多缓冲、富文本与图片预览 | 功能清单逐项可用；键盘可达与空态/错误态完成 |
 | M4 打包与流水线 | 三平台安装包、签名/公证、标签触发 draft Release | 新流水线跑通；产物命名与校验和验收 |
@@ -323,7 +323,7 @@ docs/                       # 需求、ADR、平台差异矩阵
 | Windows 前台窗口限制导致自动粘贴失效 | 中 | 沿用现有 `AttachThreadInput` 与焦点记录时序；写入剪贴板与注入分步验证 |
 | ChaiScript 无 Rust 等价 | 中 | M0 定选型（Rhai / JS / 禁用）；旧脚本迁移说明；首期允许功能降级但必须提示 |
 | Tauri 插件成熟度与维护状态 | 中 | 关键路径（热键、托盘、注入、自启）做最小 PoC 后再定依赖；必要时自研平台层 |
-| 数据双写期损坏 `Ditto.db` | 高 | 唯一写入者原则（同一时刻只运行一个版本）、写入前备份、schema 版本校验 |
+| 数据双写期损坏 `RDitto.db` | 高 | 唯一写入者原则（同一时刻只运行一个版本）、写入前备份、schema 版本校验 |
 | 体积/启动时间回退 | 中 | 体积预算入 NFR-09；Vite 代码分割；避免引入重型 UI 组件库 |
 | 前端与后端契约漂移 | 低 | IPC 类型自动生成 + CI 校验；禁止手抄结构体 |
 | 三平台 CI 时长与成本 | 低 | Rust 缓存（`Swatinem/rust-cache`）、pnpm store 缓存、并行矩阵 |
@@ -340,7 +340,7 @@ docs/                       # 需求、ADR、平台差异矩阵
 4. 全局热键可呼出/隐藏快速粘贴窗，纯键盘完成搜索与粘贴。
 5. 自动粘贴在前一个应用生效；macOS 首次使用给出权限引导，无权限时降级为仅写剪贴板并提示。
 6. 设置 9 个分页可用，修改热键/同步/自动粘贴后即时生效且持久化。
-7. Windows 版可打开并升级旧 `Ditto.db`；同一库在 C++ 版与 Rust 版之间交替打开不损坏。
+7. Windows 版可打开并升级旧 `RDitto.db`；同一库在 C++ 版与 Rust 版之间交替打开不损坏。
 8. 加密记录可被两版互相解密；密钥回退路径可读。
 9. 主题与语言切换生效；系统深浅色跟随；HiDPI 下无错位。
 10. 能力受限场景（Wayland、无托盘、无权限）有明确提示且不崩溃。
@@ -378,19 +378,19 @@ docs/                       # 需求、ADR、平台差异矩阵
 
 | 现状 | 目标 |
 | --- | --- |
-| `core/src/clip_format.cpp` | `crates/ditto-core/src/clip_format.rs` |
-| `core/src/clip_repository.cpp` | `crates/ditto-core/src/repository.rs` |
-| `core/src/database.cpp` | `crates/ditto-core/src/db.rs` |
-| `core/src/search.cpp` | `crates/ditto-core/src/search.rs` |
-| `core/src/config.cpp` | `crates/ditto-core/src/config.rs` |
-| `core/src/crypto.cpp` | `crates/ditto-core/src/crypto.rs` |
-| `core/src/theme.cpp`、`language.cpp` | `crates/ditto-core/src/theme.rs`、`language.rs` |
+| `core/src/clip_format.cpp` | `crates/rditto-core/src/clip_format.rs` |
+| `core/src/clip_repository.cpp` | `crates/rditto-core/src/repository.rs` |
+| `core/src/database.cpp` | `crates/rditto-core/src/db.rs` |
+| `core/src/search.cpp` | `crates/rditto-core/src/search.rs` |
+| `core/src/config.cpp` | `crates/rditto-core/src/config.rs` |
+| `core/src/crypto.cpp` | `crates/rditto-core/src/crypto.rs` |
+| `core/src/theme.cpp`、`language.cpp` | `crates/rditto-core/src/theme.rs`、`language.rs` |
 | `core/src/script.cpp` | 待定（见 Q2） |
-| `core/src/qr.cpp` | `crates/ditto-core/src/qr.rs` |
-| `core/src/capture_filter.cpp` | `crates/ditto-core/src/capture_filter.rs` |
-| `platform/src/platform.cpp` + `headless_backend.h` | `crates/ditto-platform/src/{lib,backend,headless}.rs` |
-| `platform/src/network.cpp`、`sync_service.cpp` | `crates/ditto-sync/src/*.rs` |
-| `platform/src/secret_store.cpp` | `crates/ditto-platform/src/secret_store.rs` |
+| `core/src/qr.cpp` | `crates/rditto-core/src/qr.rs` |
+| `core/src/capture_filter.cpp` | `crates/rditto-core/src/capture_filter.rs` |
+| `platform/src/platform.cpp` + `headless_backend.h` | `crates/rditto-platform/src/{lib,backend,headless}.rs` |
+| `platform/src/network.cpp`、`sync_service.cpp` | `crates/rditto-sync/src/*.rs` |
+| `platform/src/secret_store.cpp` | `crates/rditto-platform/src/secret_store.rs` |
 | `ui/src/app_service.cpp` | `src-tauri/src/state.rs` + `src-tauri/src/commands/*.rs` |
 | `ui/src/main_window.cpp` | `web/src/views/MainView.vue` |
 | `ui/src/quick_paste_dialog.cpp` | `web/src/views/QuickPasteView.vue` |

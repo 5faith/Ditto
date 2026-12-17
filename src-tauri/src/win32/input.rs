@@ -2,7 +2,7 @@
 
 use std::sync::atomic::{AtomicIsize, Ordering};
 
-use ditto_platform::WindowInfo;
+use rditto_platform::WindowInfo;
 use windows::core::PWSTR;
 use windows::Win32::Foundation::{CloseHandle, HWND};
 use windows::Win32::System::Threading::{
@@ -18,7 +18,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
 
 static LAST_FOREGROUND: AtomicIsize = AtomicIsize::new(0);
 
-/// Remembers the window that had focus before Ditto stole it.
+/// Remembers the window that had focus before RDitto stole it.
 pub fn remember_foreground() {
     unsafe {
         let hwnd = GetForegroundWindow();

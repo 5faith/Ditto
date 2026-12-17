@@ -51,9 +51,9 @@ pub fn spawn(handler: impl Fn() + Send + Sync + 'static) -> bool {
     }
 
     std::thread::Builder::new()
-        .name("ditto-clipboard-monitor".to_string())
+        .name("rditto-clipboard-monitor".to_string())
         .spawn(|| unsafe {
-            let class_name = w!("DittoClipboardMonitor");
+            let class_name = w!("RDittoClipboardMonitor");
             let Ok(module) = GetModuleHandleW(PCWSTR::null()) else {
                 return;
             };

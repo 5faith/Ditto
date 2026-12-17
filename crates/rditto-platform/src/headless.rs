@@ -6,7 +6,7 @@ use std::collections::BTreeMap;
 use std::sync::atomic::{AtomicU32, Ordering};
 use std::sync::{Arc, Mutex};
 
-use ditto_core::clip_format::FormatMap;
+use rditto_core::clip_format::FormatMap;
 
 use crate::autostart::AutoStart;
 use crate::clipboard::{Clipboard, ClipboardChangeHandler};
@@ -349,7 +349,7 @@ mod tests {
     fn tray_reports_commands() {
         let mut tray = HeadlessTray::new();
         assert!(tray.show());
-        tray.set_tooltip("Ditto");
+        tray.set_tooltip("RDitto");
         let clicked = Arc::new(Mutex::new(String::new()));
         let clicked_clone = clicked.clone();
         tray.set_menu(
@@ -357,7 +357,7 @@ mod tests {
             Arc::new(move |id| *clicked_clone.lock().unwrap() = id.to_string()),
         );
 
-        assert_eq!(tray.tooltip(), "Ditto");
+        assert_eq!(tray.tooltip(), "RDitto");
         assert_eq!(tray.items().len(), 2);
         assert_eq!(tray.items()[1], TrayMenuItem::sep());
         assert!(tray.click("show"));
@@ -376,7 +376,7 @@ mod tests {
     fn autostart_and_secrets() {
         let autostart = HeadlessAutoStart::new();
         assert!(!autostart.is_enabled());
-        assert!(autostart.set_enabled(true, "ditto.exe"));
+        assert!(autostart.set_enabled(true, "rditto.exe"));
         assert!(autostart.is_enabled());
 
         let secrets = HeadlessSecretStore::new();

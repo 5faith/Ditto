@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Ditto_Language_File Version = "1.1" Author = "Sami Kuusisto" Notes = "www.6sto.com" LanguageCode = "fin">
-	<Ditto_Right_Click_Menu>
+<RDitto_Language_File Version = "1.1" Author = "Sami Kuusisto" Notes = "www.6sto.com" LanguageCode = "fin">
+	<RDitto_Right_Click_Menu>
 		<Item English_Text = "Groups" ID = "-1">Ryhmät</Item>
 		<Item English_Text = "New Group	Ctrl-F7" ID = "32811">Uusi ryhmä Ctrl-F7</Item>
 		<Item English_Text = "New Group Selection	F7" ID = "32812">Uusi ryhmävalinta F7</Item>
@@ -127,8 +127,8 @@
 		<Item English_Text = "Save Current Clipboard" ID = "32905">Tallenna leikepöytä</Item>	
 		<Item English_Text = "Import" ID = "">Tuo</Item>	
 		
-	</Ditto_Right_Click_Menu>
-	<Ditto_Clip_Properties>
+	</RDitto_Right_Click_Menu>
+	<RDitto_Clip_Properties>
 		<Item English_Text = "Hot Key" ID = "2039">Pikanäppäin</Item>
 		<Item English_Text = "Date" ID = "2040">Päivämäärä</Item>
 		<Item English_Text = "Never Auto Delete" ID = "1025">Älä koskaa&n poista automaattisesti</Item>
@@ -145,9 +145,9 @@
 		<Item English_Text = "Last Used" ID = "2043">Viimeksi käytetty</Item>
 		<Item English_Text = "Quick Paste Text" ID = "2125">Tekstin pikaliittäminen</Item>
 				
-	</Ditto_Clip_Properties>
-	<Ditto_Options_General>
-		<Item English_Text = "Start Ditto on System Startup" ID = "2004">Suorita Ditto käynnistyksessä</Item>
+	</RDitto_Clip_Properties>
+	<RDitto_Options_General>
+		<Item English_Text = "Start RDitto on System Startup" ID = "2004">Suorita RDitto käynnistyksessä</Item>
 		<Item English_Text = "Display Icon in System Tray" ID = "2003">Näytä kuvake järjestelmäpalkissa</Item>
 		<Item English_Text = "Maximum Number of Saved Copies" ID = "2008">Tallennettujen leikkeiden maksimimäärä</Item>
 		<Item English_Text = "Paste Entries Expire after" ID = "2009">Poista leikkeet, kun aikaa kulunut</Item>
@@ -157,7 +157,7 @@
 		<Item English_Text = "Allow Duplicates" ID = "1037">Salli duplikaatit</Item>
 		<Item English_Text = "Update Clip Order On Paste" ID = "1038">Päivitä leikkeiden järjestys liitettäessä</Item>
 		<Item English_Text = "Save Multi-Pastes" ID = "1039">Tallenna multi-liittämiset</Item>
-		<Item English_Text = "Hide Ditto on Hot Key if Ditto is Visible" ID = "1040">Piilota näkyvissä oleva Ditto pikanäppäimellä</Item>
+		<Item English_Text = "Hide RDitto on Hot Key if RDitto is Visible" ID = "1040">Piilota näkyvissä oleva RDitto pikanäppäimellä</Item>
 		<Item English_Text = "Amount of text to save for description" ID = "2044">Kuvaukseksi talletettavan tekstin merkkimäärä</Item>
 		<Item English_Text = "On copy play the sound" ID = "2045">Ääni kopioitaessa</Item>
 		<Item English_Text = "Play" ID = "2034">Toista</Item>
@@ -168,7 +168,7 @@
 		<Item English_Text = "Language" ID = "2069">Kieli</Item>
 		<Item English_Text = "Ignore copies that occur X milliseconds from the last copy (1000 ms = 1 sec)" ID = "2072">Ohita X millisekunnin kuluessa edellisestä kopioinnista otetut kopiot (1000 ms = 1 s)</Item>
 		<Item English_Text = "About Language" ID = "2073">Tietoa kielestä</Item>
-		<Item English_Text = "Ensure Ditto is always connected to the clipboard" ID = "1042">Varmista, että Ditto on aina yhteydessä leikepöytään</Item>
+		<Item English_Text = "Ensure RDitto is always connected to the clipboard" ID = "1042">Varmista, että RDitto on aina yhteydessä leikepöytään</Item>
 		<Item English_Text = "General" ID = "-1" PropertyPage = "true">Yleinen</Item>
 		<Item English_Text = "Multi-Paste clip separator ([LF] = line feed)" ID = "2090">Multi-liittämisen erotin ([LF] = rivivaihto)</Item>
 		
@@ -177,8 +177,8 @@
 		<Item English_Text = "Include" ID = "2095">Sisällytä</Item>
 		<Item English_Text = "Exclude" ID = "2096">Sulje pois</Item>
 		
-	</Ditto_Options_General>
-	<Ditto_Options_Supported_Types>
+	</RDitto_Options_General>
+	<RDitto_Options_Supported_Types>
 		<Item English_Text = "Add" ID = "1015">&Lisää</Item>
 		<Item English_Text = "Delete" ID = "1016">&Poista</Item>
 		<Item English_Text = "Supported Types" ID = "-1" PropertyPage = "true">Tuetut tyypit</Item>
@@ -188,9 +188,9 @@
 		<Item English_Text = "Primary Clipboard Types" ID = "2145">Ensisijaiset leikepöydän tyypit</Item>
 		<Item English_Text = "Custom Clipboard Type" ID = "2130">Muokatut leikepöydän tyypit</Item>
 		
-	</Ditto_Options_Supported_Types>
-	<Ditto_Options_Shortcuts>
-		<Item English_Text = "Activate Ditto" ID = "2048">Aktivoi Ditto</Item>
+	</RDitto_Options_Supported_Types>
+	<RDitto_Options_Shortcuts>
+		<Item English_Text = "Activate RDitto" ID = "2048">Aktivoi RDitto</Item>
 		<Item English_Text = "Win" ID = "2035">Win</Item>
 		<Item English_Text = "Named Copy" ID = "2049">Nimetty kopio</Item>
 		<Item English_Text = "Win" ID = "2036">Win</Item>
@@ -226,18 +226,18 @@
 		<Item English_Text = "Move clips to the top of the list on paste" ID = "1043">Siirrä leikkeet listan kärkeen liitettäessä</Item>
 
 		//Added 12/17/16
-		<Item English_Text = "Activate Ditto" ID = "2064">Aktivoi Ditto</Item>
-		<Item English_Text = "Activate Ditto" ID = "2066">Aktivoi Ditto</Item>
+		<Item English_Text = "Activate RDitto" ID = "2064">Aktivoi RDitto</Item>
+		<Item English_Text = "Activate RDitto" ID = "2066">Aktivoi RDitto</Item>
 		
 		<Item English_Text = "Win" ID = "2063">Win</Item>
 		<Item English_Text = "Win" ID = "2065">Win</Item>
 		<Item English_Text = "Save Current Clipboard" ID = "2062">Tallenna leikepöytä</Item>
 		<Item English_Text = "Win" ID = "2047">Win</Item>
 		
-		<Item English_Text = "Use currently selected group in Ditto's UI for last ten copies" ID = "1044">Käytä valittua ryhmää Ditton viimeisen 10 kopion käyttöliittymässä</Item>
+		<Item English_Text = "Use currently selected group in RDitto's UI for last ten copies" ID = "1044">Käytä valittua ryhmää RDitton viimeisen 10 kopion käyttöliittymässä</Item>
 	
-	</Ditto_Options_Shortcuts>
-	<Ditto_Options_Quick_Paste>
+	</RDitto_Options_Shortcuts>
+	<RDitto_Options_Quick_Paste>
 		<Item English_Text = "History Starts at the Top of the list (vs. Bottom)" ID = "1042">Historia alkaa luettelon yläosasta (vs. alaosasta)</Item>
 		<Item English_Text = "Use Ctrl - Num for first ten copy hot keys" ID = "1033">Käytä Ctrl-numero ensimmäiselle 10 kopiointipikanäppäimelle</Item>
 		<Item English_Text = "Show text for first ten copy hot keys" ID = "1034">Näytä teksti ensimmäiselle 10 kopiointipikanäppäimelle</Item>
@@ -276,8 +276,8 @@
 		<Item English_Text = "Show indicator a clip has been pasted" ID = "2043">Merkitse liitetyt leikkeet</Item>
 				
 		
-	</Ditto_Options_Quick_Paste>	
-	<Ditto_Options_Friends>
+	</RDitto_Options_Quick_Paste>	
+	<RDitto_Options_Friends>
 		<Item English_Text = "When you recieve a sent copy if their ip or computer name is in this list then it will be put on the clipboard.  Otherwise it will be in the saved clips to use at a later time." ID = "2052">Jos leike lähetetään IP-osoitteesta tai tietokoneesta, jonka nimi on tässä luettelossa, leike sijoitetaan leikepöydälle. Muussa tapauksessa se talletetaan myöhempää käyttöä varten. </Item>
 		<Item English_Text = "IP/Computer Names seperated by commas" ID = "2053">IP:t/tietokoneiden nimet puolipisteillä (;) eroteltuina</Item>
 		<Item English_Text = "Disable Recieving Clips" ID = "2026">Poista leikkeiden vastaanotto käytöstä</Item>
@@ -294,14 +294,14 @@
 		<Item English_Text = "Request using Host Name" ID = "2129">Käytä isäntänimeä</Item>
 		<Item English_Text = "Remote Files" ID = "2128">Etätiedostot</Item>		
 		
-	</Ditto_Options_Friends>
-	<Ditto_Options_Friends_Detail>
+	</RDitto_Options_Friends>
+	<RDitto_Options_Friends_Detail>
 		<Item English_Text = "Send All Copies to this friend" ID = "1015">Lähetä kaikki kopiot tälle ystävälle</Item>
 		<Item English_Text = "IP/Name" ID = "2052">IP/Nimi</Item>
 		<Item English_Text = "Description" ID = "2053">Kuvaus</Item>
 		<Item English_Text = "Friend Details" ID = "-1">Tietoja ystävästä</Item>
-	</Ditto_Options_Friends_Detail>
-	<Ditto_Options_Stats>
+	</RDitto_Options_Friends_Detail>
+	<RDitto_Options_Stats>
 		<Item English_Text = "Odometer" ID = "2052">Matkamittari</Item>
 		<Item English_Text = "Trip Odometer" ID = "2053">Osamatkamittari</Item>
 		<Item English_Text = "Copies" ID = "2054">Leikkeet</Item>
@@ -318,8 +318,8 @@
 		<Item English_Text = "Clips received" ID = "2067">Vastaanotetut leikkeet</Item>
 		<Item English_Text = "Since Last Start" ID = "2068">Edellisen käynnistyksen jälkeen</Item>
 		<Item English_Text = "Stats" ID = "-1" PropertyPage = "true">Tilastot</Item>
-	</Ditto_Options_Stats>
-	<Ditto_Options_Supported_Types_Add>
+	</RDitto_Options_Stats>
+	<RDitto_Options_Supported_Types_Add>
 		<Item English_Text = "Main Types" ID = "2052">Päätyypit</Item>
 		<Item English_Text = "Custom Type" ID = "2053">Muokattu tyyppi</Item>
 		<Item English_Text = "Add" ID = "1020">Lisää</Item>
@@ -328,14 +328,14 @@
 		<Item English_Text = "Add" ID = "1021">Lisää</Item>
 		<Item English_Text = "Cancel" ID = "2">Peruuta</Item>
 		<Item English_Text = "Add Supported Type" ID = "-1">Lisää tuettu tyyppi</Item>
-	</Ditto_Options_Supported_Types_Add>
-	<Ditto_Move_To_Groups>
+	</RDitto_Options_Supported_Types_Add>
+	<RDitto_Move_To_Groups>
 		<Item English_Text = "New Group" ID = "1040">Uusi ryhmä</Item>
 		<Item English_Text = "OK" ID = "1">OK</Item>
 		<Item English_Text = "Cancel" ID = "2">Peruuta</Item>
 		<Item English_Text = "Move to Group" ID = "-1">Siirrä ryhmään</Item>
-	</Ditto_Move_To_Groups>
-	<Ditto_String_Table>
+	</RDitto_Move_To_Groups>
+	<RDitto_String_Table>
 		<Item English_Text = "General" ID = "GeneralTitle">Yleinen</Item>
 		<Item English_Text = "Supported Types" ID = "SupportedTypesTitle">Tuetut tyypit</Item>
 		<Item English_Text = "Stats" ID = "StatsTitle">Tilastot</Item>
@@ -344,18 +344,18 @@
 		<Item English_Text = "Keyboard Shortcuts" ID = "KeyboardShortcutsTitle">Näppäimistöoikopolut</Item>
 		<Item English_Text = "About" ID = "AboutTitle">Tietoa</Item>
 		<Item English_Text = "Error Opening Database." ID = "Error_Opening_Database">Virhe tietokannan avaamisessa</Item>
-		<Item English_Text = "Unable to initialize DAO/Jet db engine.\nSelect YES to download DAO from http://ditto-cp.sourceforge.net/dao_setup.exe\n\nRestart Ditto after installation of DAO." ID = "Error_Init_Dao">DAO/Jet -tietokantamoottorin alustus epäonnistui. \nValitse KYLLÄ ladataksesi DAO:n osoitteesta http://ditto-cp.sourceforge.net/dao_setup.exe\n\nKäynnistä Ditto uudelleen DAO-asennuksen jälkeen.</Item>
+		<Item English_Text = "Unable to initialize DAO/Jet db engine.\nSelect YES to download DAO from http://rditto-cp.sourceforge.net/dao_setup.exe\n\nRestart RDitto after installation of DAO." ID = "Error_Init_Dao">DAO/Jet -tietokantamoottorin alustus epäonnistui. \nValitse KYLLÄ ladataksesi DAO:n osoitteesta http://rditto-cp.sourceforge.net/dao_setup.exe\n\nKäynnistä RDitto uudelleen DAO-asennuksen jälkeen.</Item>
 		<Item English_Text = "Unrecognized Database Format" ID = "Database_Format">Tuntematon tietokantamuoto</Item>
 		<Item English_Text = "the file will be renamed" ID = "File_Renamed">tiedosto nimetään uudelleen</Item>
 		<Item English_Text = "and a new database will be created" ID = "New_Database">ja uusi tietokanta luodaan</Item>
-		<Item English_Text = "Updates available for Ditto.\nVisit ditto-cp.sourceforge.net for details\n\nRunning Version" ID = "Updates_Available">Ditto-päivityksiä saatavissa. \nSiirry osoitteeseen ditto-cp.sourceforge.net saadaksesi lisätietoja\n\nAsennettu versio</Item>
+		<Item English_Text = "Updates available for RDitto.\nVisit rditto-cp.sourceforge.net for details\n\nRunning Version" ID = "Updates_Available">RDitto-päivityksiä saatavissa. \nSiirry osoitteeseen rditto-cp.sourceforge.net saadaksesi lisätietoja\n\nAsennettu versio</Item>
 		<Item English_Text = "Update Version" ID = "Update_Version">Päivitä versio</Item>
 		<Item English_Text = "Download updated version?" ID = "Download_Update">Lataa päivitetty versio?</Item>		
 		<Item English_Text = "No updates available" ID = "No_Updates">Ei päivityksiä saatavissa</Item>			
 		<Item English_Text = "This will remove all Copy Entries!\n\nContinue?" ID = "Remove_All">Tämä poistaa kaikki leikekohteet!\n\nJatka?</Item>
 		<Item English_Text = "Disconnect from Clipboard" ID = "Disconnect_Clipboard">Katkaise yhteys leikepöytään</Item>
 		<Item English_Text = "Connect to Clipboard" ID = "Connect_Clipboard">Yhdistä leikepöytään</Item>
-		<Item English_Text = "Unable to initialize DAO/Jet db engine.  DAO will now be installed.\n\nRestart Ditto after installation of DAO." ID = "Error_Init_Dao_Install">DAO/Jet -tietokantamoottorin alustus epäonnistui. \nDAO tullaan asentamaan nyt.\n\nKäynnistä Ditto uudelleen DAO-asennuksen jälkeen.</Item>
+		<Item English_Text = "Unable to initialize DAO/Jet db engine.  DAO will now be installed.\n\nRestart RDitto after installation of DAO." ID = "Error_Init_Dao_Install">DAO/Jet -tietokantamoottorin alustus epäonnistui. \nDAO tullaan asentamaan nyt.\n\nKäynnistä RDitto uudelleen DAO-asennuksen jälkeen.</Item>
 		<Item English_Text = "NO TARGET" ID = "No_Target">EI KOHDETTA</Item>
 		
 		//New strings added in 3.6 6-9-06
@@ -378,15 +378,15 @@
 		<Item English_Text = "Error saving clip" ID = "ErrorSaving">Virhe leikkeen tallennuksessa</Item>
 		<Item English_Text = "New" ID = "New">Uusi</Item>
 		<Item English_Text = "Save, Close and place on clipboard" ID = "Save_Close">Tallenna, sulje ja aseta leikepöydälle</Item>
-		<Item English_Text = "Ditto Edit" ID = "Ditto_Edit">Ditto-muokkaus</Item>
-		<Item English_Text = "Ditto - Named Paste" ID = "Named_Paste_Title">Ditto - Nimetty liittäminen</Item>
+		<Item English_Text = "RDitto Edit" ID = "RDitto_Edit">RDitto-muokkaus</Item>
+		<Item English_Text = "RDitto - Named Paste" ID = "Named_Paste_Title">RDitto - Nimetty liittäminen</Item>
 		<Item English_Text = "Error loading data" ID = "Named_Paste_Error1">Virhe tietojen latauksessa</Item>
 		<Item English_Text = "Error finding clip with QuickPaste Text of" ID = "Named_Paste_Error2">Virhe leikkeen löytymisessä, jossa pikalittämisen teksti on</Item>
 		<Item English_Text = "Exception finding the clip" ID = "Named_Paste_Error3">Poikkeus leikkeen löytämisessä</Item>
-		<Item English_Text = "Ditto - Named Copy" ID = "Named_Copy_Title">Ditto - Nimetty kopiointi</Item>
+		<Item English_Text = "RDitto - Named Copy" ID = "Named_Copy_Title">RDitto - Nimetty kopiointi</Item>
 		<Item English_Text = "Error saving Named Copy to Database" ID = "Named_Copy_Error1">Virhe nimetyn leikkeen tallennuksessa tietokantaan</Item>
 		<Item English_Text = "Exception saving Named Copy" ID = "Named_Copy_Error2">Poikkeus nimetyn leikkeen tallennukseessa</Item>
-		<Item English_Text = "Ditto did not receive a copy" ID = "Named_Copy_Error3">Ditto ei vastaanottanut kopiota</Item> 
+		<Item English_Text = "RDitto did not receive a copy" ID = "Named_Copy_Error3">RDitto ei vastaanottanut kopiota</Item> 
 		
 		//New strings added in 3.17 2-28-10
 		<Item English_Text = "Add-Ins" ID = "Add_Ins">Lisäosat</Item> 
@@ -410,13 +410,13 @@
 		<Item English_Text = "[Top Most Window]" ID = "top_most">[Päällimäinen ikkuna]</Item>		
 	
 	
-	</Ditto_String_Table>
-	<Ditto_Options_Sheet>
+	</RDitto_String_Table>
+	<RDitto_Options_Sheet>
 		<Item English_Text = "OK" ID = "1">OK</Item>
 		<Item English_Text = "Cancel" ID = "2">Peruuta</Item>
 		<Item English_Text = "Apply" ID = "12321">Käytä</Item>
-	</Ditto_Options_Sheet>
-	<Ditto_Tray_Icon_Menu>
+	</RDitto_Options_Sheet>
+	<RDitto_Tray_Icon_Menu>
 		<Item English_Text = "Show Quick Paste" ID = "32773">Näytä pikaliittäminen</Item>
 		<Item English_Text = "Options" ID = "32771">Asetukset</Item>
 		<Item English_Text = "Help" ID = "32843">Apua</Item>
@@ -435,10 +435,10 @@
 		//Added 12/17/16
 		<Item English_Text = "Fixup Sticky Clip Order" ID = "32909">Korjaa kiinnitettyjen leikkeiden järjestys</Item>		
 		<Item English_Text = "Save Current Clipboard" ID = "32904">Tallenna leikepöytä</Item>		
-	</Ditto_Tray_Icon_Menu>
+	</RDitto_Tray_Icon_Menu>
 	
 	//Added in 9-11-09
-	<Ditto_Options_CopyBuffers>
+	<RDitto_Options_CopyBuffers>
 		<Item English_Text = "Copy Buffer 1" ID = "2088">Kopiointipuskuri 1</Item>
 		<Item English_Text = "Copy" ID = "2079">Kopioi</Item>
 		<Item English_Text = "Paste" ID = "2080">Liitä</Item>
@@ -465,9 +465,9 @@
 		<Item English_Text = "Win" ID = "2100">Win</Item>
 		<Item English_Text = "Win" ID = "2102">Win</Item>
 		<Item English_Text = "Win" ID = "2106">Win</Item>
-	</Ditto_Options_CopyBuffers>
+	</RDitto_Options_CopyBuffers>
 	
-	<Ditto_GlobalHotKeys>
+	<RDitto_GlobalHotKeys>
 		<Item English_Text = "Global Hot Keys" ID = "-1">Yleiset pikanäppäimet</Item>
 		<Item English_Text = "Close" ID = "2">Sulje</Item>
 		<Item English_Text = "(Clip) " ID = "(Clip)">(Leike)</Item>
@@ -476,19 +476,19 @@
 		<Item English_Text = "Description" ID = "Description">Kuvaus</Item>
 		<Item English_Text = "HotKey" ID = "HotKey">Pikänäppäin</Item>
 		<Item English_Text = "Registered" ID = "Registered">Rekisteröity</Item>
-	</Ditto_GlobalHotKeys>
+	</RDitto_GlobalHotKeys>
 
 	//Added 1/10/15
-	<Ditto_Groups_Right_Click_Menu>
+	<RDitto_Groups_Right_Click_Menu>
 		<Item English_Text = "New Sub Group" ID = "32896">Uusi aliryhmä</Item>
 		<Item English_Text = "Delete Group" ID = "32897">Poista ryhmä</Item>
 		<Item English_Text = "Properties" ID = "32898">Ominaisuudet</Item>	
-	</Ditto_Groups_Right_Click_Menu>
+	</RDitto_Groups_Right_Click_Menu>
 	
 	//Added 1/10/15
-	<Ditto_DeleteClipData>
+	<RDitto_DeleteClipData>
 		<Item English_Text = "Delete Clip Data" ID = "-1">Poista leiketiedot</Item>
-		<Item English_Text = "Each clip in Ditto is made of multiple clipboard items, all clipboard items in Ditto are listed below." ID = "2126">Jokainen Ditto-leike on tehty useista leikepöydän kohteista, kaikki Dittossa olevat leikepöydän kohteet ovat lueteltu alla.</Item>
+		<Item English_Text = "Each clip in RDitto is made of multiple clipboard items, all clipboard items in RDitto are listed below." ID = "2126">Jokainen RDitto-leike on tehty useista leikepöydän kohteista, kaikki RDittossa olevat leikepöydän kohteet ovat lueteltu alla.</Item>
 		<Item English_Text = "Search Options" ID = "2120">Hakuasetukset</Item>
 		<Item English_Text = "Title" ID = "1042">Nimi</Item>
 		<Item English_Text = "Create Date Range" ID = "1043">Luo aikaväli</Item>
@@ -505,9 +505,9 @@
 		<Item English_Text = "Last Used" ID = "LastUsed">Viimeksi käytetty</Item>
 		<Item English_Text = "Format" ID = "Format">Muoto</Item>
 		<Item English_Text = "Data Size" ID = "DataSize">Tiedon koko</Item>
-	</Ditto_DeleteClipData>
+	</RDitto_DeleteClipData>
 	
-	<Ditto_Options_Quick_Paste_Keyboard>
+	<RDitto_Options_Quick_Paste_Keyboard>
 		<Item English_Text = "Quick Paste Keyboard" ID = "-1" PropertyPage = "true">Pikaliittämisnäppäimistö</Item>
 		
 		<Item English_Text = "Reset" ID = "2144">Nollaa</Item>
@@ -617,6 +617,6 @@
 		<Item English_Text = "Global HotKeys" ID = "83"></Item>
 		<Item English_Text = "Delete Clip Data" ID = "84"></Item>
 			
-	</Ditto_Options_Quick_Paste_Keyboard>	
+	</RDitto_Options_Quick_Paste_Keyboard>	
 		
-</Ditto_Language_File>
+</RDitto_Language_File>

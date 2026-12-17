@@ -2,7 +2,7 @@ use thiserror::Error;
 
 /// Error type shared by every core module.
 #[derive(Debug, Error)]
-pub enum DittoError {
+pub enum RDittoError {
     #[error("{0}")]
     Message(String),
 
@@ -16,16 +16,16 @@ pub enum DittoError {
     InvalidPattern(String),
 }
 
-pub type Result<T> = std::result::Result<T, DittoError>;
+pub type Result<T> = std::result::Result<T, RDittoError>;
 
-impl DittoError {
+impl RDittoError {
     pub fn message(text: impl Into<String>) -> Self {
-        DittoError::Message(text.into())
+        RDittoError::Message(text.into())
     }
 }
 
-impl From<rusqlite::Error> for DittoError {
+impl From<rusqlite::Error> for RDittoError {
     fn from(error: rusqlite::Error) -> Self {
-        DittoError::Sql(error.to_string())
+        RDittoError::Sql(error.to_string())
     }
 }

@@ -2,7 +2,7 @@
 
 RDitto is a local-first clipboard manager. It saves everything placed on the clipboard — text, images, HTML, RTF, file lists and custom formats — and lets you search and re-paste any previous item later.
 
-Built with a Rust core (`crates/ditto-core`, `crates/ditto-platform`), a platform abstraction layer and a Vue 3 + TypeScript UI on Tauri 2, supporting:
+Built with a Rust core (`crates/rditto-core`, `crates/rditto-platform`), a platform abstraction layer and a Vue 3 + TypeScript UI on Tauri 2, supporting:
 
 - Windows 10/11 x64
 - macOS 12+ (Apple Silicon `arm64` and Intel `x86_64`)
@@ -15,14 +15,14 @@ Built with a Rust core (`crates/ditto-core`, `crates/ditto-platform`), a platfor
 - Global hotkey quick-paste window (default `Ctrl+\``)
 - Paste into the previous application
 - Multiple copy buffers
-- Encryption compatible with the existing Ditto ciphertext format
+- Encryption compatible with the existing RDitto ciphertext format
 - Themes and language packs from the existing XML format
 - Tray icon and login autostart
 - Local first: no login, no cloud, no telemetry
 
 Not included in this release (deferred, see [ADR-0005](docs/adr/0005-retire-cpp-qt.md)): LAN sync and script hooks.
 
-Existing data is picked up in place: `%APPDATA%\Ditto\Ditto.db` and `Ditto.ini` keep their legacy layout, names and semantics.
+Existing data is migrated once on first start: when `%APPDATA%\RDitto\RDitto.db` is missing and the legacy `%APPDATA%\Ditto\Ditto.db` exists, the database (including `-wal`/`-shm`) and `Ditto.ini` are copied into the new location. The legacy files are left in place.
 
 ## Requirements
 
@@ -41,10 +41,10 @@ npm --prefix web run build
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
-cargo build -p ditto
+cargo build -p rditto
 ```
 
-The desktop binary is produced by the `ditto` package as `RDitto` (`target/<target>/debug/RDitto.exe` on Windows).
+The desktop binary is produced by the `rditto` package as `RDitto` (`target/<target>/debug/RDitto.exe` on Windows).
 
 Installers (MSI/NSIS, dmg, AppImage/deb) are produced with the Tauri CLI:
 

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Ditto_Theme_File Version="3" Author="dcog989" Notes="MonoLight">
+<RDitto_Theme_File Version="3" Author="dcog989" Notes="MonoLight">
 	<CaptionLeft>RGB(136,136,136)</CaptionLeft>
 	<CaptionRight>RGB(170,170,170)</CaptionRight>
 	<CaptionLeftTopMost>RGB(136,136,136)</CaptionLeftTopMost>
@@ -30,4 +30,4 @@
 	<CaptionFontSize>13</CaptionFontSize>
 	<DescriptionWindowBG>RGB(187,187,187)</DescriptionWindowBG>
 	<DescriptionWindowText>RGB(34,34,34)</DescriptionWindowText>
-</Ditto_Theme_File>
+</RDitto_Theme_File>

@@ -4,7 +4,7 @@
 //! list view only receives lightweight summaries so that images and large HTML
 //! payloads never cross the IPC boundary unless explicitly requested.
 
-use ditto_core::{Clip, ClipFormat};
+use rditto_core::{Clip, ClipFormat};
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize)]
@@ -69,12 +69,12 @@ pub enum SearchModeDto {
     Regex,
 }
 
-impl From<SearchModeDto> for ditto_core::SearchMode {
+impl From<SearchModeDto> for rditto_core::SearchMode {
     fn from(value: SearchModeDto) -> Self {
         match value {
-            SearchModeDto::Plain => ditto_core::SearchMode::Plain,
-            SearchModeDto::Wildcard => ditto_core::SearchMode::Wildcard,
-            SearchModeDto::Regex => ditto_core::SearchMode::Regex,
+            SearchModeDto::Plain => rditto_core::SearchMode::Plain,
+            SearchModeDto::Wildcard => rditto_core::SearchMode::Wildcard,
+            SearchModeDto::Regex => rditto_core::SearchMode::Regex,
         }
     }
 }
@@ -108,13 +108,13 @@ impl IpcError {
     }
 }
 
-impl From<ditto_core::DittoError> for IpcError {
-    fn from(error: ditto_core::DittoError) -> Self {
+impl From<rditto_core::RDittoError> for IpcError {
+    fn from(error: rditto_core::RDittoError) -> Self {
         let code = match &error {
-            ditto_core::DittoError::InvalidPattern(_) => "invalid-pattern",
-            ditto_core::DittoError::Sql(_) => "database",
-            ditto_core::DittoError::Io(_) => "io",
-            ditto_core::DittoError::Message(_) => "operation",
+            rditto_core::RDittoError::InvalidPattern(_) => "invalid-pattern",
+            rditto_core::RDittoError::Sql(_) => "database",
+            rditto_core::RDittoError::Io(_) => "io",
+            rditto_core::RDittoError::Message(_) => "operation",
         };
         IpcError::new(code, error.to_string())
     }

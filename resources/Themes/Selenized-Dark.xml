@@ -1,4 +1,4 @@
-<Ditto_Theme_File Version="3" Author="Martin Arndt" Notes="Adapted from https://github.com/jan-warchol/selenized/">
+<RDitto_Theme_File Version="3" Author="Martin Arndt" Notes="Adapted from https://github.com/jan-warchol/selenized/">
   <Border>RGB(114, 137, 143)</Border>
   <BorderTopMost>RGB(114, 137, 143)</BorderTopMost>
   <CaptionFontSize />
@@ -27,4 +27,4 @@
   <CaptionRightTopMost>RGB(255, 0, 255)</CaptionRightTopMost>
   <DescriptionWindowBG>RGB(255, 0, 255)</DescriptionWindowBG>
   <DescriptionWindowText>RGB(255, 0, 255)</DescriptionWindowText>
-</Ditto_Theme_File>
+</RDitto_Theme_File>

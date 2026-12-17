@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Ditto_Language_File Version = "3.24.246.0" Author = "coreVoid" Notes = "Last updated: 2025.03.18" LanguageCode = "kor">
-	<Ditto_Right_Click_Menu>
+<RDitto_Language_File Version = "3.24.246.0" Author = "coreVoid" Notes = "Last updated: 2025.03.18" LanguageCode = "kor">
+	<RDitto_Right_Click_Menu>
 		<Item English_Text = "Groups" ID = "-1">그룹</Item>
 		<Item English_Text = "New Group	Ctrl-F7" ID = "32811">새 그룹</Item>
 		<Item English_Text = "New Group Selection	F7" ID = "32812">새 그룹 선택</Item>
@@ -156,8 +156,8 @@
 		<Item English_Text = "Replace Top Sticky Clip" ID = "32938">상단 고정 클립 교체</Item>
 		<Item English_Text = "Set Drag File Name" ID = "32970">드래그 파일 이름 설정</Item>
 		
-	</Ditto_Right_Click_Menu>
-	<Ditto_Clip_Properties>
+	</RDitto_Right_Click_Menu>
+	<RDitto_Clip_Properties>
 		<Item English_Text = "Hot Key" ID = "2039">핫키</Item>
 		<Item English_Text = "Date" ID = "2040">날짜</Item>
 		<Item English_Text = "Never Auto Delete" ID = "1025">자동 삭제 안 함</Item>
@@ -175,9 +175,9 @@
 		<Item English_Text = "Quick Paste Text" ID = "2125">빠른 붙여넣기 텍스트</Item>
 		<Item English_Text = "Selected format MD5" ID = "2167">선택된 형식 MD5</Item>
 				
-	</Ditto_Clip_Properties>
-	<Ditto_Options_General>
-		<Item English_Text = "Start Ditto on System Startup" ID = "2004">시스템 시작 시 Ditto 실행</Item>
+	</RDitto_Clip_Properties>
+	<RDitto_Options_General>
+		<Item English_Text = "Start RDitto on System Startup" ID = "2004">시스템 시작 시 RDitto 실행</Item>
 		<Item English_Text = "Display Icon in System Tray" ID = "2003">시스템 트레이 아이콘 표시</Item>
 		<Item English_Text = "Maximum Number of Saved Copies" ID = "2008">저장된 복사본 최대 수</Item>
 		<Item English_Text = "Paste Entries Expire after" ID = "2009">붙여넣기 항목 만료 기간</Item>
@@ -187,7 +187,7 @@
 		<Item English_Text = "Allow Duplicates" ID = "1037">중복 허용</Item>
 		<Item English_Text = "Update Clip Order On Paste" ID = "1038">붙여넣기 시 클립 순서 업데이트</Item>
 		<Item English_Text = "Save Multi-Pastes" ID = "1039">여러 번 붙여넣기 저장</Item>
-		<Item English_Text = "Hide Ditto on Hot Key if Ditto is Visible" ID = "1040">Ditto 표시 시 핫키로 숨기기</Item>
+		<Item English_Text = "Hide RDitto on Hot Key if RDitto is Visible" ID = "1040">RDitto 표시 시 핫키로 숨기기</Item>
 		<Item English_Text = "Amount of text to save for description" ID = "2044">설명용 텍스트 저장량</Item>
 		<Item English_Text = "On copy play the sound" ID = "2045">복사 시 소리 재생</Item>
 		<Item English_Text = "Play" ID = "2034">재생</Item>
@@ -198,7 +198,7 @@
 		<Item English_Text = "Language" ID = "2069">언어</Item>
 		<Item English_Text = "Ignore copies that occur X milliseconds from the last copy (1000 ms = 1 sec)" ID = "2072">마지막 복사 후 X밀리초 내 복사 무시 (1000ms=1초)</Item>
 		<Item English_Text = "About Language" ID = "2073">언어 정보</Item>
-		<Item English_Text = "Ensure Ditto is always connected to the clipboard" ID = "1042">클립보드 항상 연결 유지</Item>
+		<Item English_Text = "Ensure RDitto is always connected to the clipboard" ID = "1042">클립보드 항상 연결 유지</Item>
 		<Item English_Text = "General" ID = "-1" PropertyPage = "true">일반</Item>
 		<Item English_Text = "Multi-Paste clip separator ([LF] = line feed)" ID = "2090">다중 붙여넣기 구분자 ([LF]=줄 바꿈)</Item>
 
@@ -219,8 +219,8 @@
 		<Item English_Text = "Default Font" ID = "2031">기본 글꼴</Item>
 
 		<Item English_Text = "Advanced" ID = "2124">고급</Item>
-	</Ditto_Options_General>
-	<Ditto_Options_Supported_Types>
+	</RDitto_Options_General>
+	<RDitto_Options_Supported_Types>
 		<Item English_Text = "Add" ID = "1015">추가</Item>
 		<Item English_Text = "Delete" ID = "1016">삭제</Item>
 		<Item English_Text = "Supported Types" ID = "-1" PropertyPage = "true">지원 형식</Item>
@@ -230,9 +230,9 @@
 		<Item English_Text = "Primary Clipboard Types" ID = "2145">주 클립보드 형식</Item>
 		<Item English_Text = "Custom Clipboard Type" ID = "2130">사용자 정의 형식</Item>
 		
-	</Ditto_Options_Supported_Types>
-	<Ditto_Options_Shortcuts>
-		<Item English_Text = "Activate Ditto" ID = "2048">Ditto 활성화</Item>
+	</RDitto_Options_Supported_Types>
+	<RDitto_Options_Shortcuts>
+		<Item English_Text = "Activate RDitto" ID = "2048">RDitto 활성화</Item>
 		<Item English_Text = "Win" ID = "2035">Win</Item>
 		<Item English_Text = "Named Copy" ID = "2049">이름 붙여 복사</Item>
 		<Item English_Text = "Win" ID = "2036">Win</Item>
@@ -268,20 +268,20 @@
 		<Item English_Text = "Move clips to the top of the list on paste" ID = "1043">붙여넣기 시 클립을 목록 상단으로 이동</Item>
 
 		//Added 12/17/16
-		<Item English_Text = "Activate Ditto" ID = "2064">Ditto 활성화</Item>
-		<Item English_Text = "Activate Ditto" ID = "2066">Ditto 활성화</Item>
+		<Item English_Text = "Activate RDitto" ID = "2064">RDitto 활성화</Item>
+		<Item English_Text = "Activate RDitto" ID = "2066">RDitto 활성화</Item>
 
 		<Item English_Text = "Win" ID = "2063">Win</Item>
 		<Item English_Text = "Win" ID = "2065">Win</Item>
 		<Item English_Text = "Save Current Clipboard" ID = "2062">현재 클립보드 저장</Item>
 		<Item English_Text = "Win" ID = "2047">Win</Item>
 
-		<Item English_Text = "Use currently selected group in Ditto's UI for last ten copies" ID = "1044">최근 10개 복사에 선택된 그룹 사용</Item>
+		<Item English_Text = "Use currently selected group in RDitto's UI for last ten copies" ID = "1044">최근 10개 복사에 선택된 그룹 사용</Item>
 
 		<Item English_Text = "Copy And Save Current Clipboard" ID = "2068">복사 및 현재 클립보드 저장</Item>
 		
-	</Ditto_Options_Shortcuts>
-	<Ditto_Options_Friends>
+	</RDitto_Options_Shortcuts>
+	<RDitto_Options_Friends>
 		<Item English_Text = "When you receive a sent copy if their ip or computer name is in this list then it will be put on the clipboard. Otherwise it will be in the saved clips to use at a later time." ID = "2052">IP/컴퓨터 이름이 목록에 있으면 클립보드에 저장되며, 아니면 보관 클립에 저장됩니다.</Item>
 		<Item English_Text = "IP/Computer Names seperated by commas" ID = "2053">IP/PC 이름 (쉼표로 구분)</Item>
 		<Item English_Text = "Disable Receiving Clips" ID = "2026">클립 수신 비활성화</Item>
@@ -298,14 +298,14 @@
 		<Item English_Text = "Request using Host Name" ID = "2129">호스트 이름으로 요청</Item>
 		<Item English_Text = "Remote Files" ID = "2128">원격 파일</Item>
 			
-	</Ditto_Options_Friends>
-	<Ditto_Options_Friends_Detail>
+	</RDitto_Options_Friends>
+	<RDitto_Options_Friends_Detail>
 		<Item English_Text = "Send All Copies to this friend" ID = "1015">이 친구에게 모든 복사본 보내기</Item>
 		<Item English_Text = "IP/Name" ID = "2052">IP/이름</Item>
 		<Item English_Text = "Description" ID = "2053">설명</Item>
 		<Item English_Text = "Friend Details" ID = "-1">친구 상세 정보</Item>
-	</Ditto_Options_Friends_Detail>
-	<Ditto_Options_Stats>
+	</RDitto_Options_Friends_Detail>
+	<RDitto_Options_Stats>
 		<Item English_Text = "Odometer" ID = "2052">총 복사 횟수</Item>
 		<Item English_Text = "Trip Odometer" ID = "2053">현재 세션 복사 횟수</Item>
 		<Item English_Text = "Copies" ID = "2054">복사 횟수</Item>
@@ -322,8 +322,8 @@
 		<Item English_Text = "Clips received" ID = "2067">수신된 클립</Item>
 		<Item English_Text = "Since Last Start" ID = "2068">마지막 시작 이후</Item>
 		<Item English_Text = "Stats" ID = "-1" PropertyPage = "true">통계</Item>
-	</Ditto_Options_Stats>
-	<Ditto_Options_Supported_Types_Add>
+	</RDitto_Options_Stats>
+	<RDitto_Options_Supported_Types_Add>
 		<Item English_Text = "Main Types" ID = "2052">주요 유형</Item>
 		<Item English_Text = "Custom Type" ID = "2053">사용자 정의 유형</Item>
 		<Item English_Text = "Add" ID = "1020">추가</Item>
@@ -332,34 +332,34 @@
 		<Item English_Text = "Add" ID = "1021">추가</Item>
 		<Item English_Text = "Cancel" ID = "2">취소</Item>
 		<Item English_Text = "Add Supported Type" ID = "-1">지원 형식 추가</Item>
-	</Ditto_Options_Supported_Types_Add>
-	<Ditto_Move_To_Groups>
+	</RDitto_Options_Supported_Types_Add>
+	<RDitto_Move_To_Groups>
 		<Item English_Text = "New Group" ID = "1040">새 그룹</Item>
 		<Item English_Text = "OK" ID = "1">확인</Item>
 		<Item English_Text = "Cancel" ID = "2">취소</Item>
 		<Item English_Text = "Move to Group" ID = "-1">그룹으로 이동</Item>
-	</Ditto_Move_To_Groups>
-	<Ditto_String_Table>
+	</RDitto_Move_To_Groups>
+	<RDitto_String_Table>
 		<Item English_Text = "General" ID = "GeneralTitle">일반</Item>
 		<Item English_Text = "Supported Types" ID = "SupportedTypesTitle">지원 형식</Item>
 		<Item English_Text = "Stats" ID = "StatsTitle">통계</Item>
 		<Item English_Text = "Friends" ID = "FriendsTitle">친구</Item>
 		<Item English_Text = "Quick Paste" ID = "QuickPasteTitle">빠른 붙여넣기</Item>
 		<Item English_Text = "Keyboard Shortcuts" ID = "KeyboardShortcutsTitle">키보드 단축키</Item>
-		<Item English_Text = "About Ditto" ID = "AboutTitle">Ditto 정보</Item>
+		<Item English_Text = "About RDitto" ID = "AboutTitle">RDitto 정보</Item>
 		<Item English_Text = "Error Opening Database." ID = "Error_Opening_Database">데이터베이스 열기 오류</Item>
-		<Item English_Text = "Unable to initialize DAO/Jet db engine.\nSelect YES to download DAO from http://ditto-cp.sourceforge.net/dao_setup.exe\n\nRestart Ditto after installation of DAO." ID = "Error_Init_Dao">DAO/Jet 데이터베이스 엔진 초기화 실패.\n예를 선택하면 DAO를 http://ditto-cp.sourceforge.net/dao_setup.exe에서 다운로드합니다.\n\nDAO 설치 후 Ditto를 재시작하세요.</Item>
+		<Item English_Text = "Unable to initialize DAO/Jet db engine.\nSelect YES to download DAO from http://rditto-cp.sourceforge.net/dao_setup.exe\n\nRestart RDitto after installation of DAO." ID = "Error_Init_Dao">DAO/Jet 데이터베이스 엔진 초기화 실패.\n예를 선택하면 DAO를 http://rditto-cp.sourceforge.net/dao_setup.exe에서 다운로드합니다.\n\nDAO 설치 후 RDitto를 재시작하세요.</Item>
 		<Item English_Text = "Unrecognized Database Format" ID = "Database_Format">인식할 수 없는 데이터베이스 형식</Item>
 		<Item English_Text = "the file will be renamed" ID = "File_Renamed">파일 이름이 변경됩니다</Item>
 		<Item English_Text = "and a new database will be created" ID = "New_Database">새 데이터베이스가 생성됩니다</Item>
-		<Item English_Text = "Updates available for Ditto.\nVisit ditto-cp.sourceforge.net for details\n\nRunning Version" ID = "Updates_Available">Ditto 업데이트가 있습니다.\n자세한 내용은 ditto-cp.sourceforge.net 방문\n\n현재 버전</Item>
+		<Item English_Text = "Updates available for RDitto.\nVisit rditto-cp.sourceforge.net for details\n\nRunning Version" ID = "Updates_Available">RDitto 업데이트가 있습니다.\n자세한 내용은 rditto-cp.sourceforge.net 방문\n\n현재 버전</Item>
 		<Item English_Text = "Update Version" ID = "Update_Version">업데이트 버전</Item>
 		<Item English_Text = "Download updated version?" ID = "Download_Update">업데이트된 버전을 다운로드하시겠습니까?</Item>			
 		<Item English_Text = "No updates available" ID = "No_Updates">사용 가능한 업데이트 없음</Item>			
 		<Item English_Text = "This will remove all Copy Entries!\n\nContinue?" ID = "Remove_All">모든 복사 항목이 삭제됩니다!\n\n계속하시겠습니까?</Item>
 		<Item English_Text = "Disconnect from Clipboard" ID = "Disconnect_Clipboard">클립보드 연결 해제</Item>
 		<Item English_Text = "Connect to Clipboard" ID = "Connect_Clipboard">클립보드 연결</Item>
-		<Item English_Text = "Unable to initialize DAO/Jet db engine. DAO will now be installed.\n\nRestart Ditto after installation of DAO." ID = "Error_Init_Dao_Intall">DAO/Jet 데이터베이스 엔진 초기화 실패. DAO를 설치합니다.\n\nDAO 설치 후 Ditto를 재시작하세요.</Item>
+		<Item English_Text = "Unable to initialize DAO/Jet db engine. DAO will now be installed.\n\nRestart RDitto after installation of DAO." ID = "Error_Init_Dao_Intall">DAO/Jet 데이터베이스 엔진 초기화 실패. DAO를 설치합니다.\n\nDAO 설치 후 RDitto를 재시작하세요.</Item>
 		<Item English_Text = "NO TARGET" ID = "No_Target">대상 없음</Item>
 		
 		//New strings added in 3.6 6-9-06
@@ -382,15 +382,15 @@
 		<Item English_Text = "Error saving clip" ID = "ErrorSaving">클립 저장 오류</Item>
 		<Item English_Text = "New" ID = "New">새로 만들기</Item>
 		<Item English_Text = "Save, Close and place on clipboard" ID = "Save_Close">저장 후 닫고 클립보드에 배치</Item>
-		<Item English_Text = "Ditto Edit" ID = "Ditto_Edit">Ditto 편집</Item>
-		<Item English_Text = "Ditto - Named Paste" ID = "Named_Paste_Title">Ditto - 이름 붙여 붙여넣기</Item>
+		<Item English_Text = "RDitto Edit" ID = "RDitto_Edit">RDitto 편집</Item>
+		<Item English_Text = "RDitto - Named Paste" ID = "Named_Paste_Title">RDitto - 이름 붙여 붙여넣기</Item>
 		<Item English_Text = "Error loading data" ID = "Named_Paste_Error1">데이터 로드 오류</Item>
 		<Item English_Text = "Error finding clip with QuickPaste Text of" ID = "Named_Paste_Error2">빠른 붙여넣기 텍스트 검색 오류</Item>
 		<Item English_Text = "Exception finding the clip" ID = "Named_Paste_Error3">클립 찾기 예외 발생</Item>
-		<Item English_Text = "Ditto - Named Copy" ID = "Named_Copy_Title">Ditto - 이름 붙여 복사</Item>
+		<Item English_Text = "RDitto - Named Copy" ID = "Named_Copy_Title">RDitto - 이름 붙여 복사</Item>
 		<Item English_Text = "Error saving Named Copy to Database" ID = "Named_Copy_Error1">이름 붙여 복사 저장 오류</Item>
 		<Item English_Text = "Exception saving Named Copy" ID = "Named_Copy_Error2">이름 붙여 복사 예외 발생</Item>
-		<Item English_Text = "Ditto did not receive a copy" ID = "Named_Copy_Error3">Ditto가 복사본을 수신하지 못함</Item>
+		<Item English_Text = "RDitto did not receive a copy" ID = "Named_Copy_Error3">RDitto가 복사본을 수신하지 못함</Item>
 		
 		//New strings added in 3.17 2-28-10
 		<Item English_Text = "Add-Ins" ID = "Add_Ins">애드인</Item>
@@ -414,7 +414,7 @@
 		<Item English_Text = "[Always on top]" ID = "top_most">[항상 위로]</Item>
 
 		<Item English_Text = "[Disconnected]" ID = "disconnected">[연결 해제됨]</Item>
-		<Item English_Text = "Ditto is running minimized, Ditto can be opened by hot keys or by clicking the task tray icon" ID = "StartuMsg">Ditto가 최소화되어 실행 중입니다. 핫키 또는 작업 표시줄 아이콘 클릭으로 열 수 있습니다.</Item>
+		<Item English_Text = "RDitto is running minimized, RDitto can be opened by hot keys or by clicking the task tray icon" ID = "StartuMsg">RDitto가 최소화되어 실행 중입니다. 핫키 또는 작업 표시줄 아이콘 클릭으로 열 수 있습니다.</Item>
 		<Item English_Text = "There are no results for" ID = "NoSearchResults">검색 결과 없음:</Item>
 		<Item English_Text = "Warning this can take quite a long time and require up to double the hard drive space as your current database size, Continue?" ID = "CompactRepairWarning">경고: 시간이 오래 걸리며 현재 데이터베이스 크기의 두 배 저장 공간이 필요합니다. 계속하시겠습니까?</Item>
 		<Item English_Text = "Prompt For Name" ID = "prompt_for_name">이름 입력 요청</Item>
@@ -423,19 +423,19 @@
 		<Item English_Text = "Backing up database" ID = "BackupDbMsg">데이터베이스 백업 중</Item>
 		<Item English_Text = "Restoring database" ID = "RestoreDbMsg">데이터베이스 복원 중</Item>
 
-		<Item English_Text = "Ditto was unable to open its database, waiting until it can be opened. Update the path in Options if needed. Path: " ID = "StartupNoDbMsg">Ditto가 데이터베이스를 열 수 없습니다. 옵션에서 경로를 수정하세요. 경로:</Item>
+		<Item English_Text = "RDitto was unable to open its database, waiting until it can be opened. Update the path in Options if needed. Path: " ID = "StartupNoDbMsg">RDitto가 데이터베이스를 열 수 없습니다. 옵션에서 경로를 수정하세요. 경로:</Item>
 
 		<Item English_Text = "At Caret" ID = "AtCaret">캐럿 위치</Item>
 		<Item English_Text = "At Cursor" ID = "AtCursor">커서 위치</Item>
 		<Item English_Text = "At Previous Position" ID = "AtPreviousPosition">이전 위치</Item>
 		
-	</Ditto_String_Table>
-	<Ditto_Options_Sheet>
+	</RDitto_String_Table>
+	<RDitto_Options_Sheet>
 		<Item English_Text = "OK" ID = "1">확인</Item>
 		<Item English_Text = "Cancel" ID = "2">취소</Item>
 		<Item English_Text = "Apply" ID = "12321">적용</Item>
-	</Ditto_Options_Sheet>
-	<Ditto_Tray_Icon_Menu>
+	</RDitto_Options_Sheet>
+	<RDitto_Tray_Icon_Menu>
 		<Item English_Text = "Show Quick Paste" ID = "32773">빠른 붙여넣기 표시</Item>
 		<Item English_Text = "Options" ID = "32771">옵션</Item>
 		<Item English_Text = "Help" ID = "32843">도움말</Item>
@@ -462,10 +462,10 @@
 
 		<Item English_Text = "Delete All Non Used Clips" ID = "32969">사용하지 않은 클립 모두 삭제</Item>
 		
-	</Ditto_Tray_Icon_Menu>
+	</RDitto_Tray_Icon_Menu>
 
 	//Added in 9-11-09
-	<Ditto_Options_CopyBuffers>
+	<RDitto_Options_CopyBuffers>
 		<Item English_Text = "Copy Buffer 1" ID = "2088">복사 버퍼 1</Item>
 		<Item English_Text = "Copy" ID = "2079">복사</Item>
 		<Item English_Text = "Paste" ID = "2080">붙여넣기</Item>
@@ -492,9 +492,9 @@
 		<Item English_Text = "Win" ID = "2100">Win</Item>
 		<Item English_Text = "Win" ID = "2102">Win</Item>
 		<Item English_Text = "Win" ID = "2106">Win</Item>
-	</Ditto_Options_CopyBuffers>
+	</RDitto_Options_CopyBuffers>
 	
-	<Ditto_GlobalHotKeys>
+	<RDitto_GlobalHotKeys>
 		<Item English_Text = "Global Hot Keys" ID = "-1">전역 핫키</Item>
 		<Item English_Text = "Close" ID = "2">닫기</Item>
 		<Item English_Text = "(Clip) " ID = "(Clip)">(클립)</Item>
@@ -503,19 +503,19 @@
 		<Item English_Text = "Description" ID = "Description">설명</Item>
 		<Item English_Text = "HotKey" ID = "HotKey">핫키</Item>
 		<Item English_Text = "Registered" ID = "Registered">등록됨</Item>
-	</Ditto_GlobalHotKeys>
+	</RDitto_GlobalHotKeys>
 
 	//Added 1/10/15
-	<Ditto_Groups_Right_Click_Menu>
+	<RDitto_Groups_Right_Click_Menu>
 		<Item English_Text = "New Sub Group" ID = "32896">새 하위 그룹</Item>
 		<Item English_Text = "Delete Group" ID = "32897">그룹 삭제</Item>
 		<Item English_Text = "Properties" ID = "32898">속성</Item>	
-	</Ditto_Groups_Right_Click_Menu>
+	</RDitto_Groups_Right_Click_Menu>
 	
 	//Added 1/10/15
-	<Ditto_DeleteClipData>
+	<RDitto_DeleteClipData>
 		<Item English_Text = "Delete Clip Data" ID = "-1">클립 데이터 삭제</Item>
-		<Item English_Text = "Each clip in Ditto is made of multiple clipboard items, all clipboard items in Ditto are listed below." ID = "2126">Ditto의 각 클립은 여러 클립보드 항목으로 구성되며, 모든 항목이 아래에 나열됩니다.</Item>
+		<Item English_Text = "Each clip in RDitto is made of multiple clipboard items, all clipboard items in RDitto are listed below." ID = "2126">RDitto의 각 클립은 여러 클립보드 항목으로 구성되며, 모든 항목이 아래에 나열됩니다.</Item>
 		<Item English_Text = "Search Options" ID = "2120">검색 옵션</Item>
 		<Item English_Text = "Title" ID = "1042">제목</Item>
 		<Item English_Text = "Create Date Range" ID = "1043">생성 날짜 범위</Item>
@@ -533,9 +533,9 @@
 		<Item English_Text = "Format" ID = "Format">형식</Item>
 		<Item English_Text = "Data Size" ID = "DataSize">데이터 크기</Item>
 		<Item English_Text = "Quick Paste Text" ID = "QuickPasteText">빠른 붙여넣기 텍스트</Item>
-	</Ditto_DeleteClipData>
+	</RDitto_DeleteClipData>
 	
-	<Ditto_Options_Quick_Paste_Keyboard>
+	<RDitto_Options_Quick_Paste_Keyboard>
 		<Item English_Text = "Quick Paste Keyboard" ID = "-1" PropertyPage = "true">퀵 붙여넣기 키보드</Item>
 		
 		<Item English_Text = "Reset" ID = "2144">재설정</Item>
@@ -647,6 +647,6 @@
 		<Item English_Text = "Delete Clip Data" ID = "84">클립 데이터 삭제</Item>
 		<Item English_Text = "Replace Top Sticky Clip" ID = "85">상단 고정 클립 교체</Item>	
 	
-	</Ditto_Options_Quick_Paste_Keyboard>
+	</RDitto_Options_Quick_Paste_Keyboard>
 	
-</Ditto_Language_File>
+</RDitto_Language_File>

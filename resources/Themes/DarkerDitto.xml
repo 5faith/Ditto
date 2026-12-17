@@ -1,4 +1,4 @@
-<Ditto_Theme_File Version="2.5" Author="Zigboom" Notes="DarkTheme">
+<RDitto_Theme_File Version="2.5" Author="Zigboom" Notes="DarkTheme">
 
 	<CaptionLeft>RGB(0,0,0)</CaptionLeft>
 	<CaptionRight>RGB(51,51,51)</CaptionRight>
@@ -41,4 +41,4 @@
 	<SearchTextBoxFocusBG>RGB(24,24,24)</SearchTextBoxFocusBG>
 	<SearchTextBoxFocusText>RGB(127,127,127)</SearchTextBoxFocusText>
 
-</Ditto_Theme_File>
+</RDitto_Theme_File>

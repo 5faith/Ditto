@@ -1,7 +1,7 @@
 //! Global hotkey descriptions and registration.
 //!
-//! Ported from `platform/include/ditto/platform/hotkey.h`. The text form is the
-//! one stored in `Ditto.ini` (`Ctrl+` + `` ` ``  for the quick paste window), so
+//! Ported from `platform/include/rditto/platform/hotkey.h`. The text form is the
+//! one stored in `RDitto.ini` (`Ctrl+` + `` ` ``  for the quick paste window), so
 //! parsing must stay compatible with the C++ implementation.
 
 use std::fmt;

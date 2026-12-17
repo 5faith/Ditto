@@ -1,5 +1,5 @@
 [package]
-name = "ditto"
+name = "rditto"
 description = "RDitto clipboard manager (Tauri 2 shell)"
 version.workspace = true
 edition.workspace = true
@@ -12,7 +12,7 @@ name = "RDitto"
 path = "src/main.rs"
 
 [lib]
-name = "ditto_app"
+name = "rditto_app"
 # 桌面端只需要 rlib；cdylib/staticlib 仅供 Tauri 移动端使用，
 # 在 windows-gnu 下会把全部符号导出并触发 COFF 导出上限。
 crate-type = ["lib"]
@@ -21,8 +21,8 @@ crate-type = ["lib"]
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
-ditto-core = { path = "../crates/ditto-core" }
-ditto-platform = { path = "../crates/ditto-platform" }
+rditto-core = { path = "../crates/rditto-core" }
+rditto-platform = { path = "../crates/rditto-platform" }
 serde = { workspace = true }
 serde_json = { workspace = true }
 thiserror = { workspace = true }

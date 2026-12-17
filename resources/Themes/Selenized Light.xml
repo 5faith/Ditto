@@ -1,4 +1,4 @@
-<Ditto_Theme_File Version="3" Author="stoyana" Notes="Selenized Light">
+<RDitto_Theme_File Version="3" Author="stoyana" Notes="Selenized Light">
 
   <CaptionLeft>RGB(251,243,219)</CaptionLeft>
   <CaptionRight>RGB(251,243,219)</CaptionRight>
@@ -45,4 +45,4 @@
   <SearchTextBoxFocusBorder>RGB(207,206,190)</SearchTextBoxFocusBorder>
   <SearchTextHighlight>RGB(204,23,41)</SearchTextHighlight>
 
-</Ditto_Theme_File>
+</RDitto_Theme_File>

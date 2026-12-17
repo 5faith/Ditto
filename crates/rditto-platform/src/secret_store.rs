@@ -1,6 +1,6 @@
 //! Storage for small secrets (master password, sync tokens).
 //!
-//! Ported from `platform/include/ditto/platform/secret_store.h`. On Windows the
+//! Ported from `platform/include/rditto/platform/secret_store.h`. On Windows the
 //! Tauri shell prefers DPAPI; the JSON file store below is the fallback used on
 //! every platform and by tests.
 
@@ -93,7 +93,7 @@ mod tests {
     #[test]
     fn stores_and_removes_secrets() {
         let dir = std::env::temp_dir().join(format!(
-            "ditto-secret-test-{}-{}",
+            "rditto-secret-test-{}-{}",
             std::process::id(),
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)

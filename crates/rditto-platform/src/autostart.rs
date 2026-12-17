@@ -1,6 +1,6 @@
 //! Login autostart.
 //!
-//! Ported from `platform/include/ditto/platform/autostart.h`.
+//! Ported from `platform/include/rditto/platform/autostart.h`.
 
 pub trait AutoStart: Send + Sync {
     fn is_enabled(&self) -> bool;

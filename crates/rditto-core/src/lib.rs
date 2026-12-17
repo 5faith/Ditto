@@ -1,4 +1,4 @@
-//! Platform-agnostic core for Ditto.
+//! Platform-agnostic core for RDitto.
 //!
 //! Modules are ported from the C++17 core (`core/` in the CMake tree) and must
 //! stay free of any operating-system specific API.
@@ -20,7 +20,7 @@ pub use clip::{Clip, ClipFormat};
 pub use clip_format::{ClipContent, FormatKind, FormatMap};
 pub use config::ConfigStore;
 pub use crypto::Crypto;
-pub use error::{DittoError, Result};
+pub use error::{RDittoError, Result};
 pub use language::LanguageCatalog;
 pub use qr::{generate_qr_code, QrMatrix};
 pub use repository::{ClipFilter, ClipRepository, RepositoryStats};

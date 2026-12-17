@@ -1,5 +1,5 @@
 [package]
-name = "ditto-platform"
+name = "rditto-platform"
 description = "Platform abstraction layer of RDitto: clipboard, hotkeys, tray, paste injection, window tracking, autostart, secret storage."
 version.workspace = true
 edition.workspace = true
@@ -8,7 +8,7 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
-ditto-core = { path = "../ditto-core" }
+rditto-core = { path = "../rditto-core" }
 thiserror.workspace = true
 serde.workspace = true
 serde_json.workspace = true

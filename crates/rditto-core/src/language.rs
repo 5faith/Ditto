@@ -195,9 +195,9 @@ mod tests {
 
     #[test]
     fn language_xml_parsing() {
-        let inline = "<Ditto_Language_File LanguageCode=\"TST\">\
-                      <Ditto_Right_Click_Menu><Item English_Text=\"Paste\tCtrl-V\" ID=\"1\">粘贴</Item>\
-                      </Ditto_Right_Click_Menu></Ditto_Language_File>";
+        let inline = "<RDitto_Language_File LanguageCode=\"TST\">\
+                      <RDitto_Right_Click_Menu><Item English_Text=\"Paste\tCtrl-V\" ID=\"1\">粘贴</Item>\
+                      </RDitto_Right_Click_Menu></RDitto_Language_File>";
         let catalog = LanguageCatalog::from_xml(inline);
         assert_eq!(catalog.language_code(), "TST");
         assert_eq!(catalog.translate("Paste"), "粘贴");

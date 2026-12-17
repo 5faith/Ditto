@@ -1,8 +1,8 @@
 //! Clipboard format model and conversions.
 //!
 //! Ported from `core/src/clip_format.cpp`. The textual format names are the ones
-//! the legacy Windows database stores, so existing `Ditto.db` files stay
-//! readable. Everything here is byte oriented and platform independent.
+//! the legacy Windows database stores, so `Ditto.db` data migrated into
+//! `RDitto.db` stays readable. Everything here is byte oriented and platform independent.
 
 use std::collections::BTreeMap;
 

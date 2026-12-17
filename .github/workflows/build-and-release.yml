@@ -63,6 +63,6 @@ jobs:
           projectPath: src-tauri
           tagName: ${{ github.ref_name }}
           releaseName: 'RDitto ${{ github.ref_name }}'
-          releaseBody: 'Download the installer for your platform below. Existing Ditto databases and settings are picked up in place.'
+          releaseBody: 'Download the installer for your platform below. Existing RDitto databases and settings are picked up in place.'
           releaseDraft: true
           prerelease: false

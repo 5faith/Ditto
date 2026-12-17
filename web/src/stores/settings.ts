@@ -3,7 +3,7 @@ import { computed, ref } from "vue";
 
 import { ipc } from "../ipc/commands";
 
-/** Editable settings mirroring the `Ditto.ini` sections and keys. */
+/** Editable settings mirroring the `RDitto.ini` sections and keys. */
 export interface SettingsForm {
   autoStart: boolean;
   maxClips: number;

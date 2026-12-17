@@ -1,6 +1,6 @@
-//! Platform abstraction layer for Ditto.
+//! Platform abstraction layer for RDitto.
 //!
-//! Trait definitions mirror `platform/include/ditto/platform/*.h` from the C++
+//! Trait definitions mirror `platform/include/rditto/platform/*.h` from the C++
 //! tree. The crate stays free of Win32 / AppKit / X11 headers: concrete desktop
 //! backends live in the Tauri shell, while [`headless`] provides deterministic
 //! implementations for tests and CI.
@@ -26,7 +26,7 @@ pub use hotkey::{
     HotkeyCallback, HotkeyManager, HotkeySpec, MOD_ALT, MOD_CTRL, MOD_META, MOD_SHIFT,
 };
 pub use paste_injector::{PasteInjector, PermissionState};
-pub use paths::{AppPaths, Paths};
+pub use paths::{migrate_legacy, AppPaths, Paths};
 pub use platform::{Capability, PlatformBackend};
 pub use secret_store::{JsonFileSecretStore, SecretStore};
 pub use tray::{TrayCommandHandler, TrayIcon, TrayMenuItem};

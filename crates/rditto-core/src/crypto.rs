@@ -1,4 +1,4 @@
-//! Encryption compatible with the existing Ditto ciphertext format.
+//! Encryption compatible with the existing RDitto ciphertext format.
 //!
 //! Ported from `core/src/crypto.cpp`: AES-256-CBC body, SHA-256 integrity
 //! checks, and a 100000-round AES-ECB key transform. The wire format is byte
@@ -12,7 +12,7 @@ use cbc::cipher::{BlockDecryptMut, BlockEncryptMut, KeyIvInit};
 use rand::RngCore;
 use sha2::{Digest, Sha256};
 
-use crate::error::{DittoError, Result};
+use crate::error::{RDittoError, Result};
 
 const SIG1: u32 = 0x139C_5AFE;
 const SIG2: u32 = 0xBF35_62DA;
@@ -100,7 +100,7 @@ fn fill_random(buffer: &mut [u8]) {
 /// Encrypts the full 32-byte key buffer as two AES-256 ECB blocks per round.
 fn transform_master_key(master_key: &[u8; 32], seed: &[u8; 32], rounds: u32) -> Result<[u8; 32]> {
     let cipher = Aes256::new_from_slice(seed)
-        .map_err(|_| DittoError::message("Crypto: failed to transform master key"))?;
+        .map_err(|_| RDittoError::message("Crypto: failed to transform master key"))?;
     let mut key_copy = *master_key;
     for _ in 0..rounds {
         for chunk in key_copy.chunks_mut(16) {
@@ -116,12 +116,12 @@ fn transform_master_key(master_key: &[u8; 32], seed: &[u8; 32], rounds: u32) -> 
     ];
     let test_key: [u8; 32] = std::array::from_fn(|i| i as u8);
     let check_cipher = Aes256::new_from_slice(&test_key)
-        .map_err(|_| DittoError::message("Crypto: failed to transform master key"))?;
+        .map_err(|_| RDittoError::message("Crypto: failed to transform master key"))?;
     let mut test_block: [u8; 16] = std::array::from_fn(|i| ((i as u8) << 4) | i as u8);
     let block = aes::cipher::generic_array::GenericArray::from_mut_slice(&mut test_block);
     check_cipher.encrypt_block(block);
     if test_block != REFERENCE {
-        return Err(DittoError::message(
+        return Err(RDittoError::message(
             "Crypto: failed to transform master key",
         ));
     }
@@ -151,10 +151,10 @@ pub struct Crypto;
 impl Crypto {
     pub fn encrypt(plain: &[u8], password: &str) -> Result<Vec<u8>> {
         if plain.is_empty() {
-            return Err(DittoError::message("Crypto: input is empty"));
+            return Err(RDittoError::message("Crypto: input is empty"));
         }
         if password.is_empty() {
-            return Err(DittoError::message("Crypto: password is empty"));
+            return Err(RDittoError::message("Crypto: password is empty"));
         }
 
         let mut header = Header {
@@ -182,7 +182,7 @@ impl Crypto {
         header.header_hash = hash;
 
         let encryptor = Aes256CbcEnc::new_from_slices(&final_key, &header.iv)
-            .map_err(|_| DittoError::message("Crypto: failed to initialize AES"))?;
+            .map_err(|_| RDittoError::message("Crypto: failed to initialize AES"))?;
         let ciphertext = encryptor.encrypt_padded_vec_mut::<Pkcs7>(plain);
 
         let mut output = body;
@@ -192,19 +192,21 @@ impl Crypto {
 
     pub fn decrypt(cipher: &[u8], password: &str) -> Result<Vec<u8>> {
         if cipher.len() < HEADER_LEN {
-            return Err(DittoError::message("Crypto: ciphertext too short"));
+            return Err(RDittoError::message("Crypto: ciphertext too short"));
         }
         if password.is_empty() {
-            return Err(DittoError::message("Crypto: password is empty"));
+            return Err(RDittoError::message("Crypto: password is empty"));
         }
 
         let header = Header::parse(cipher);
         let header_check = sha256(&cipher[32..HEADER_LEN]);
         if header_check != header.header_hash {
-            return Err(DittoError::message("Crypto: header integrity check failed"));
+            return Err(RDittoError::message(
+                "Crypto: header integrity check failed",
+            ));
         }
         if header.sig1 != SIG1 || header.sig2 != SIG2 {
-            return Err(DittoError::message("Crypto: invalid signature"));
+            return Err(RDittoError::message("Crypto: invalid signature"));
         }
 
         let master_key = sha256(password.as_bytes());
@@ -212,16 +214,16 @@ impl Crypto {
 
         let encrypted = &cipher[HEADER_LEN..];
         if encrypted.is_empty() || encrypted.len() % 16 != 0 {
-            return Err(DittoError::message("Crypto: invalid ciphertext length"));
+            return Err(RDittoError::message("Crypto: invalid ciphertext length"));
         }
         let decryptor = Aes256CbcDec::new_from_slices(&final_key, &header.iv)
-            .map_err(|_| DittoError::message("Crypto: failed to initialize AES"))?;
+            .map_err(|_| RDittoError::message("Crypto: failed to initialize AES"))?;
         let plain = decryptor
             .decrypt_padded_vec_mut::<Pkcs7>(encrypted)
-            .map_err(|_| DittoError::message("Crypto: decryption failed"))?;
+            .map_err(|_| RDittoError::message("Crypto: decryption failed"))?;
 
         if sha256(&plain) != header.contents_hash {
-            return Err(DittoError::message(
+            return Err(RDittoError::message(
                 "Crypto: content integrity check failed",
             ));
         }
@@ -253,7 +255,7 @@ mod tests {
 
     #[test]
     fn roundtrip_and_integrity() {
-        let message = "Ditto secret message 你好";
+        let message = "RDitto secret message 你好";
         let plain = message.as_bytes().to_vec();
         let password = "correct horse battery staple";
 

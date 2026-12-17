@@ -1,6 +1,6 @@
 //! Tray icon description.
 //!
-//! Ported from `platform/include/ditto/platform/tray.h`. The actual icon and
+//! Ported from `platform/include/rditto/platform/tray.h`. The actual icon and
 //! menu are created by the Tauri shell; this trait keeps the command id based
 //! menu model platform independent and testable.
 

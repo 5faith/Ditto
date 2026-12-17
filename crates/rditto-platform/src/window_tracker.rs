@@ -1,6 +1,6 @@
 //! Foreground window tracking.
 //!
-//! Ported from `platform/include/ditto/platform/window_tracker.h`. Ditto needs
+//! Ported from `platform/include/rditto/platform/window_tracker.h`. RDitto needs
 //! this to remember which application was focused before the quick paste window
 //! opened, and to bring it back before injecting Ctrl+V.
 

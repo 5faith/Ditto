@@ -3,7 +3,7 @@
 //! Every registered clipboard format is kept as a raw byte payload so that a
 //! clip can be written back byte for byte, exactly like the C++ implementation.
 
-use ditto_core::clip_format::{
+use rditto_core::clip_format::{
     FormatMap, FORMAT_DIB, FORMAT_HDROP, FORMAT_TEXT, FORMAT_UNICODE_TEXT,
 };
 use windows::core::PCWSTR;

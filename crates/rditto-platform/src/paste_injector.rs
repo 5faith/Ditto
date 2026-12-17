@@ -1,6 +1,6 @@
 //! Paste simulation and permission handling.
 //!
-//! Ported from `platform/include/ditto/platform/paste_injector.h`.
+//! Ported from `platform/include/rditto/platform/paste_injector.h`.
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum PermissionState {

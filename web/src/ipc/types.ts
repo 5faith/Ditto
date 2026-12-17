@@ -55,7 +55,7 @@ export interface IpcError {
 }
 
 export interface SettingsSnapshot {
-  /** `section/key` to value, mirroring the `Ditto.ini` layout. */
+  /** `section/key` to value, mirroring the `RDitto.ini` layout. */
   values: Record<string, string>;
 }
 

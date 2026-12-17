@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Ditto_Language_File Version = "3.25.113" Author = "Vladimír Kubala" Notes = "" LanguageCode = "slo">
-	<Ditto_Right_Click_Menu>
+<RDitto_Language_File Version = "3.25.113" Author = "Vladimír Kubala" Notes = "" LanguageCode = "slo">
+	<RDitto_Right_Click_Menu>
 		<Item English_Text = "Groups" ID = "-1">Skupiny</Item>
 		<Item English_Text = "New Group	Ctrl-F7" ID = "32811">Nová skupina</Item>
 		<Item English_Text = "New Group Selection	F7" ID = "32812">Výber novej skupiny</Item>
@@ -150,8 +150,8 @@
 		<Item English_Text = "Backup Database" ID = "32962">Zálohovať databázu</Item>
 		<Item English_Text = "Restore Dastabase" ID = "32964">Obnoviť databázu</Item>
 		
-	</Ditto_Right_Click_Menu>
-	<Ditto_Clip_Properties>
+	</RDitto_Right_Click_Menu>
+	<RDitto_Clip_Properties>
 		<Item English_Text = "Hot Key" ID = "2039">Klávesová skratka</Item>
 		<Item English_Text = "Date" ID = "2040">Dátum</Item>
 		<Item English_Text = "Never Auto Delete" ID = "1025">Nikdy autom. neodstraňovať</Item>
@@ -168,9 +168,9 @@
 		<Item English_Text = "Last Used" ID = "2043">Naposledy použitý</Item>
 		<Item English_Text = "Quick Paste Text" ID = "2125">Rýchle vloženie</Item>
 				
-	</Ditto_Clip_Properties>
-	<Ditto_Options_General>
-		<Item English_Text = "Start Ditto on System Startup" ID = "2004">Spustiť Ditto pri spustení systému</Item>
+	</RDitto_Clip_Properties>
+	<RDitto_Options_General>
+		<Item English_Text = "Start RDitto on System Startup" ID = "2004">Spustiť RDitto pri spustení systému</Item>
 		<Item English_Text = "Display Icon in System Tray" ID = "2003">Zobraziť ikonu v oblasti oznámení</Item>
 		<Item English_Text = "Maximum Number of Saved Copies" ID = "2008">Maximálny počet uložených kópií</Item>
 		<Item English_Text = "Paste Entries Expire after" ID = "2009">Vložené položky exspirujú po</Item>
@@ -180,7 +180,7 @@
 		<Item English_Text = "Allow Duplicates" ID = "1037">Povoliť duplikáty</Item>
 		<Item English_Text = "Update Clip Order On Paste" ID = "1038">Aktualizovať poradie výstrižkov po vložení</Item>
 		<Item English_Text = "Save Multi-Pastes" ID = "1039">Uložiť viacnásobné vloženie</Item>
-		<Item English_Text = "Hide Ditto on Hot Key if Ditto is Visible" ID = "1040">Skryť Ditto klávesovou skratkou, ak je viditeľný</Item>
+		<Item English_Text = "Hide RDitto on Hot Key if RDitto is Visible" ID = "1040">Skryť RDitto klávesovou skratkou, ak je viditeľný</Item>
 		<Item English_Text = "Amount of text to save for description" ID = "2044">Množstvo textu pre uloženie popisu</Item>
 		<Item English_Text = "On copy play the sound" ID = "2045">Po skopírovaní prehrať zvuk</Item>
 		<Item English_Text = "Play" ID = "2034">Prehrať</Item>
@@ -191,7 +191,7 @@
 		<Item English_Text = "Language" ID = "2069">Jazyk</Item>
 		<Item English_Text = "Ignore copies that occur X milliseconds from the last copy (1000 ms = 1 sec)" ID = "2072">Ignorovať kópie, ktoré vzniknú X milisekúnd od poslednej kópie (1000 ms = 1 sek)</Item>
 		<Item English_Text = "About Language" ID = "2073">O jazyku</Item>
-		<Item English_Text = "Ensure Ditto is always connected to the clipboard" ID = "1042">Ditto bude vždy pripojený na schránku</Item>
+		<Item English_Text = "Ensure RDitto is always connected to the clipboard" ID = "1042">RDitto bude vždy pripojený na schránku</Item>
 		<Item English_Text = "General" ID = "-1" PropertyPage = "true">Všeobecné</Item>
 		<Item English_Text = "Multi-Paste clip separator ([LF] = line feed)" ID = "2090">Oddeľovač viacnás. vloženia ([LF] = line feed)</Item>
 		
@@ -212,8 +212,8 @@
 		<Item English_Text = "Default Font" ID = "2031">Predvolené písmo</Item>
         
 		<Item English_Text = "Advanced" ID = "2124">Pokročilé</Item>
-	</Ditto_Options_General>
-	<Ditto_Options_Supported_Types>
+	</RDitto_Options_General>
+	<RDitto_Options_Supported_Types>
 		<Item English_Text = "Add" ID = "1015">Pridať</Item>
 		<Item English_Text = "Delete" ID = "1016">Odstrániť</Item>
 		<Item English_Text = "Supported Types" ID = "-1" PropertyPage = "true">Podporované typy</Item>
@@ -223,9 +223,9 @@
 		<Item English_Text = "Primary Clipboard Types" ID = "2145">Primárny typ schránky</Item>
 		<Item English_Text = "Custom Clipboard Type" ID = "2130">Vlastný typ schránky</Item>
 		
-	</Ditto_Options_Supported_Types>
-	<Ditto_Options_Shortcuts>
-		<Item English_Text = "Activate Ditto" ID = "2048">Aktivovať Ditto</Item>
+	</RDitto_Options_Supported_Types>
+	<RDitto_Options_Shortcuts>
+		<Item English_Text = "Activate RDitto" ID = "2048">Aktivovať RDitto</Item>
 		<Item English_Text = "Win" ID = "2035">Win</Item>
 		<Item English_Text = "Named Copy" ID = "2049">Názov kópie</Item>
 		<Item English_Text = "Copy And Save Current Clipboard" ID = "2068">Kopírovať a uložiť aktuálny obsah</Item>
@@ -262,18 +262,18 @@
 		<Item English_Text = "Move clips to the top of the list on paste" ID = "1043">Presunúť výstrižky po vložení navrch zoznamu </Item>
 		
 		//Added 12/17/16
-		<Item English_Text = "Activate Ditto" ID = "2064">Aktivovať Ditto</Item>
-		<Item English_Text = "Activate Ditto" ID = "2066">Aktivovať Ditto</Item>
+		<Item English_Text = "Activate RDitto" ID = "2064">Aktivovať RDitto</Item>
+		<Item English_Text = "Activate RDitto" ID = "2066">Aktivovať RDitto</Item>
 		
 		<Item English_Text = "Win" ID = "2063">Win</Item>
 		<Item English_Text = "Win" ID = "2065">Win</Item>
 		<Item English_Text = "Save Current Clipboard" ID = "2062">Uložiť obsah schránky</Item>
 		<Item English_Text = "Win" ID = "2047">Win</Item>
 		
-		<Item English_Text = "Use currently selected group in Ditto's UI for last ten copies" ID = "1044">Použiť zvolenú skupinu v Ditto pre posledných 10 kópií</Item>
+		<Item English_Text = "Use currently selected group in RDitto's UI for last ten copies" ID = "1044">Použiť zvolenú skupinu v RDitto pre posledných 10 kópií</Item>
 		
-	</Ditto_Options_Shortcuts>
-	<Ditto_Options_Friends>
+	</RDitto_Options_Shortcuts>
+	<RDitto_Options_Friends>
 		<Item English_Text = "When you receive a sent copy if their ip or computer name is in this list then it will be put on the clipboard.  Otherwise it will be in the saved clips to use at a later time." ID = "2052">Keď prijmete požiadavku na kópiu a IP alebo názov počítača sa nachádza v zozname, potom sa uloží do schránky.  V opačnom prípade sa uloží medzi uložené výstrižky pre neskoršie použitie.</Item>
 		<Item English_Text = "IP/Computer Names seperated by commas" ID = "2053">IP/Názov počítača oddeľujte čiarkami</Item>
 		<Item English_Text = "Disable Receiving Clips" ID = "2026">Zakázať prijímanie výstrižkov</Item>
@@ -290,14 +290,14 @@
 		<Item English_Text = "Request using Host Name" ID = "2129">Cez názov hostiteľa</Item>
 		<Item English_Text = "Remote Files" ID = "2128">Vzdialené súbory</Item>
 			
-	</Ditto_Options_Friends>
-	<Ditto_Options_Friends_Detail>
+	</RDitto_Options_Friends>
+	<RDitto_Options_Friends_Detail>
 		<Item English_Text = "Send All Copies to this friend" ID = "1015">Poslať Všetky kópie tomuto priateľovi</Item>
 		<Item English_Text = "IP/Name" ID = "2052">IP/Názov</Item>
 		<Item English_Text = "Description" ID = "2053">Popis</Item>
 		<Item English_Text = "Friend Details" ID = "-1">Podrobnosti o priateľovi</Item>
-	</Ditto_Options_Friends_Detail>
-	<Ditto_Options_Stats>
+	</RDitto_Options_Friends_Detail>
+	<RDitto_Options_Stats>
 		<Item English_Text = "Odometer" ID = "2052">Počítadlo</Item>
 		<Item English_Text = "Trip Odometer" ID = "2053">Od vynulovania</Item>
 		<Item English_Text = "Copies" ID = "2054">Kópií</Item>
@@ -314,8 +314,8 @@
 		<Item English_Text = "Clips received" ID = "2067">Prijatých výstrižkov</Item>
 		<Item English_Text = "Since Last Start" ID = "2068">Od posledného spustenia</Item>
 		<Item English_Text = "Stats" ID = "-1" PropertyPage = "true">Štatistika</Item>
-	</Ditto_Options_Stats>
-	<Ditto_Options_Supported_Types_Add>
+	</RDitto_Options_Stats>
+	<RDitto_Options_Supported_Types_Add>
 		<Item English_Text = "Main Types" ID = "2052">Hlavné typy</Item>
 		<Item English_Text = "Custom Type" ID = "2053">Vlastný typ</Item>
 		<Item English_Text = "Add" ID = "1020">Pridať</Item>
@@ -324,34 +324,34 @@
 		<Item English_Text = "Add" ID = "1021">Pridať</Item>
 		<Item English_Text = "Cancel" ID = "2">Zrušiť</Item>
 		<Item English_Text = "Add Supported Type" ID = "-1">Pridať podporovaný typ</Item>
-	</Ditto_Options_Supported_Types_Add>
-	<Ditto_Move_To_Groups>
+	</RDitto_Options_Supported_Types_Add>
+	<RDitto_Move_To_Groups>
 		<Item English_Text = "New Group" ID = "1040">Nová skupina</Item>
 		<Item English_Text = "OK" ID = "1">OK</Item>
 		<Item English_Text = "Cancel" ID = "2">Zrušiť</Item>
 		<Item English_Text = "Move to Group" ID = "-1">Presunúť do skupiny</Item>
-	</Ditto_Move_To_Groups>
-	<Ditto_String_Table>
+	</RDitto_Move_To_Groups>
+	<RDitto_String_Table>
 		<Item English_Text = "General" ID = "GeneralTitle">Všeobecné</Item>
 		<Item English_Text = "Supported Types" ID = "SupportedTypesTitle">Podporované typy</Item>
 		<Item English_Text = "Stats" ID = "StatsTitle">Štatistika</Item>
 		<Item English_Text = "Friends" ID = "FriendsTitle">Priatelia</Item>
 		<Item English_Text = "Quick Paste" ID = "QuickPasteTitle">Rýchle vloženie</Item>
 		<Item English_Text = "Keyboard Shortcuts" ID = "KeyboardShortcutsTitle">Klávesové skratky</Item>
-		<Item English_Text = "About Ditto" ID = "AboutTitle">O programe Ditto</Item>
+		<Item English_Text = "About RDitto" ID = "AboutTitle">O programe RDitto</Item>
 		<Item English_Text = "Error Opening Database." ID = "Error_Opening_Database">Chyba pri otváraní databázy.</Item>
-		<Item English_Text = "Unable to initialize DAO/Jet db engine.\nSelect YES to download DAO from http://ditto-cp.sourceforge.net/dao_setup.exe\n\nRestart Ditto after installation of DAO." ID = "Error_Init_Dao">Nepodarilo sa inicializovať databázový engine DAO/Jet.\nKliknite na ÁNO pre stiahnutie DAO z http://ditto-cp.sourceforge.net/dao_setup.exe\n\nPo inštalácii DAO reštartujte Ditto.</Item>
+		<Item English_Text = "Unable to initialize DAO/Jet db engine.\nSelect YES to download DAO from http://rditto-cp.sourceforge.net/dao_setup.exe\n\nRestart RDitto after installation of DAO." ID = "Error_Init_Dao">Nepodarilo sa inicializovať databázový engine DAO/Jet.\nKliknite na ÁNO pre stiahnutie DAO z http://rditto-cp.sourceforge.net/dao_setup.exe\n\nPo inštalácii DAO reštartujte RDitto.</Item>
 		<Item English_Text = "Unrecognized Database Format" ID = "Database_Format">Nerozpoznaný formát databázy</Item>
 		<Item English_Text = "the file will be renamed" ID = "File_Renamed">súbor bude premenovaný</Item>
 		<Item English_Text = "and a new database will be created" ID = "New_Database">a bude vytvorený nová databáza</Item>
-		<Item English_Text = "Updates available for Ditto.\nVisit ditto-cp.sourceforge.net for details\n\nRunning Version" ID = "Updates_Available">Je dostupná aktualizácia pre Ditto.\nPrejdite na ditto-cp.sourceforge.net pre viac podrobností\n\nSpustená verzia</Item>
+		<Item English_Text = "Updates available for RDitto.\nVisit rditto-cp.sourceforge.net for details\n\nRunning Version" ID = "Updates_Available">Je dostupná aktualizácia pre RDitto.\nPrejdite na rditto-cp.sourceforge.net pre viac podrobností\n\nSpustená verzia</Item>
 		<Item English_Text = "Update Version" ID = "Update_Version">Aktualizovať verziu</Item>
 		<Item English_Text = "Download updated version?" ID = "Download_Update">Stiahnuť aktualizáciu</Item>			
 		<Item English_Text = "No updates available" ID = "No_Updates">Nie sú dostupné žiadne aktualizácie</Item>			
 		<Item English_Text = "This will remove all Copy Entries!\n\nContinue?" ID = "Remove_All">Týmto sa odstránia všetky položky!\n\nPokračovať?</Item>
 		<Item English_Text = "Disconnect from Clipboard" ID = "Disconnect_Clipboard">Odpojiť od schránky</Item>
 		<Item English_Text = "Connect to Clipboard" ID = "Connect_Clipboard">Pripojiť ku schránke</Item>
-		<Item English_Text = "Unable to initialize DAO/Jet db engine.  DAO will now be installed.\n\nRestart Ditto after installation of DAO." ID = "Error_Init_Dao_Intall">Nepodarilo sa inicializovať databázový engine DAO/Jet. DAO bude nainštalovaný.\n\nPo inštalácii DAO reštartujte Ditto.</Item>
+		<Item English_Text = "Unable to initialize DAO/Jet db engine.  DAO will now be installed.\n\nRestart RDitto after installation of DAO." ID = "Error_Init_Dao_Intall">Nepodarilo sa inicializovať databázový engine DAO/Jet. DAO bude nainštalovaný.\n\nPo inštalácii DAO reštartujte RDitto.</Item>
 		<Item English_Text = "NO TARGET" ID = "No_Target">ŽIADNY CIEĽ</Item>
 		
 		//New strings added in 3.6 6-9-06
@@ -374,15 +374,15 @@
 		<Item English_Text = "Error saving clip" ID = "ErrorSaving">Chyba pri ukladaní výstrižku</Item>
 		<Item English_Text = "New" ID = "New">Nový</Item>
 		<Item English_Text = "Save, Close and place on clipboard" ID = "Save_Close">Uložiť, zavrieť a vložiť do schránky</Item>
-		<Item English_Text = "Ditto Edit" ID = "Ditto_Edit">Úprava Ditto</Item>
-		<Item English_Text = "Ditto - Named Paste" ID = "Named_Paste_Title">Ditto - pomenované vloženie</Item>
+		<Item English_Text = "RDitto Edit" ID = "RDitto_Edit">Úprava RDitto</Item>
+		<Item English_Text = "RDitto - Named Paste" ID = "Named_Paste_Title">RDitto - pomenované vloženie</Item>
 		<Item English_Text = "Error loading data" ID = "Named_Paste_Error1">Chyba pri načítavaní údajov</Item>
 		<Item English_Text = "Error finding clip with QuickPaste Text of" ID = "Named_Paste_Error2">Chyba pri vyhľadávaní výstrižkov s textom Rýchleho vloženia</Item>
 		<Item English_Text = "Exception finding the clip" ID = "Named_Paste_Error3">Výnimka pri hľadaní výstrižku</Item>
-		<Item English_Text = "Ditto - Named Copy" ID = "Named_Copy_Title">Ditto - pomenovaná kópia</Item>
+		<Item English_Text = "RDitto - Named Copy" ID = "Named_Copy_Title">RDitto - pomenovaná kópia</Item>
 		<Item English_Text = "Error saving Named Copy to Database" ID = "Named_Copy_Error1">Chyba pri ukladaní pomenovanej kópie do databázy</Item>
 		<Item English_Text = "Exception saving Named Copy" ID = "Named_Copy_Error2">Výnimka pri ukladaní pomenovanej kópie</Item>
-		<Item English_Text = "Ditto did not receive a copy" ID = "Named_Copy_Error3">Ditto neprijal kópiu</Item> 
+		<Item English_Text = "RDitto did not receive a copy" ID = "Named_Copy_Error3">RDitto neprijal kópiu</Item> 
 		
 		//New strings added in 3.17 2-28-10
 		<Item English_Text = "Add-Ins" ID = "Add_Ins">Doplnky</Item> 
@@ -406,7 +406,7 @@
 		<Item English_Text = "[Always on top]" ID = "top_most">[Vždy navrchu]</Item>
 		
 		<Item English_Text = "[Disconnected]" ID = "disconnected">[Odpojené]</Item>
-		<Item English_Text = "Ditto is running minimized, Ditto can be opened by hot keys or by clicking the task tray icon" ID = "StartuMsg">Ditto je spustený minimalizovane, Ditto môžete spustiť klávesovou skratkou alebo kliknutím na ikonu v oblasti oznámení</Item>
+		<Item English_Text = "RDitto is running minimized, RDitto can be opened by hot keys or by clicking the task tray icon" ID = "StartuMsg">RDitto je spustený minimalizovane, RDitto môžete spustiť klávesovou skratkou alebo kliknutím na ikonu v oblasti oznámení</Item>
 		<Item English_Text = "There are no results for" ID = "NoSearchResults">Žiadne výsledky pre</Item>
 		<Item English_Text = "Warning this can take quite a long time and require up to double the hard drive space as your current database size, Continue?" ID = "CompactRepairWarning">Upozorňujeme, že to môže dlho trvať a vyžaduje sa až dvojnásobok voľného miesta ako je súčasná veľkosť databázy, pokračovať?</Item>
 		<Item English_Text = "Prompt For Name" ID = "prompt_for_name">Výzva na zadanie názvu</Item>
@@ -415,19 +415,19 @@
 		<Item English_Text = "Backing up database" ID = "BackupDbMsg">Zálohuje sa databáza</Item>
 		<Item English_Text = "Restoring database" ID = "RestoreDbMsg">Obnovuje sa databáza</Item>
 			
-		<Item English_Text = "Ditto was unable to open its database, waiting until it can be opened. Update the path in Options if needed. Path: " ID = "StartupNoDbMsg">Ditto nedokázal otvoriť svoju databázu, čaká, dokiaľ ju nebude možné otvoriť. V prípade potreby aktualizujte cestu v Možnostiach. Cesta: </Item>
+		<Item English_Text = "RDitto was unable to open its database, waiting until it can be opened. Update the path in Options if needed. Path: " ID = "StartupNoDbMsg">RDitto nedokázal otvoriť svoju databázu, čaká, dokiaľ ju nebude možné otvoriť. V prípade potreby aktualizujte cestu v Možnostiach. Cesta: </Item>
 		
 		<Item English_Text = "At Caret" ID = "AtCaret">Textový kurzor</Item>
 		<Item English_Text = "At Cursor" ID = "AtCursor">Kurzore</Item>
 		<Item English_Text = "At Previous Position" ID = "AtPreviousPosition">Predchádzajúca pozícia</Item>
 	
-	</Ditto_String_Table>
-	<Ditto_Options_Sheet>
+	</RDitto_String_Table>
+	<RDitto_Options_Sheet>
 		<Item English_Text = "OK" ID = "1">OK</Item>
 		<Item English_Text = "Cancel" ID = "2">Zrušiť</Item>
 		<Item English_Text = "Apply" ID = "12321">Použiť</Item>
-	</Ditto_Options_Sheet>
-	<Ditto_Tray_Icon_Menu>
+	</RDitto_Options_Sheet>
+	<RDitto_Tray_Icon_Menu>
 		<Item English_Text = "Show Quick Paste" ID = "32773">Zobraziť rýchle vloženie</Item>
 		<Item English_Text = "Options" ID = "32771">Možnosti</Item>
 		<Item English_Text = "Help" ID = "32843">Pomocník</Item>
@@ -453,10 +453,10 @@
 		<Item English_Text = "Restore Database" ID = "32961">Obnoviť databázu</Item>
 		
 		<Item English_Text = "Delete All Non Used Clips" ID = "32969">Odstrániť všetky nepoužité výstrižky</Item>
-	</Ditto_Tray_Icon_Menu>
+	</RDitto_Tray_Icon_Menu>
 
 	//Added in 9-11-09
-	<Ditto_Options_CopyBuffers>
+	<RDitto_Options_CopyBuffers>
 		<Item English_Text = "Copy Buffer 1" ID = "2088">Kopírovací buffer 1</Item>
 		<Item English_Text = "Copy" ID = "2079">Kopírovať</Item>
 		<Item English_Text = "Paste" ID = "2080">Vložiť</Item>
@@ -483,9 +483,9 @@
 		<Item English_Text = "Win" ID = "2100">Win</Item>
 		<Item English_Text = "Win" ID = "2102">Win</Item>
 		<Item English_Text = "Win" ID = "2106">Win</Item>
-	</Ditto_Options_CopyBuffers>
+	</RDitto_Options_CopyBuffers>
 	
-	<Ditto_GlobalHotKeys>
+	<RDitto_GlobalHotKeys>
 		<Item English_Text = "Global Hot Keys" ID = "-1">Všeobecné klávesové skratky</Item>
 		<Item English_Text = "Close" ID = "2">Zavrieť</Item>
 		<Item English_Text = "(Clip) " ID = "(Clip)">(Výstrižok)</Item>
@@ -494,19 +494,19 @@
 		<Item English_Text = "Description" ID = "Description">Popis</Item>
 		<Item English_Text = "HotKey" ID = "HotKey">Klávesová skratka</Item>
 		<Item English_Text = "Registered" ID = "Registered">Registrovaná</Item>
-	</Ditto_GlobalHotKeys>
+	</RDitto_GlobalHotKeys>
 
 	//Added 1/10/15
-	<Ditto_Groups_Right_Click_Menu>
+	<RDitto_Groups_Right_Click_Menu>
 		<Item English_Text = "New Sub Group" ID = "32896">Nová podskupina</Item>
 		<Item English_Text = "Delete Group" ID = "32897">Odstrániť skupinu</Item>
 		<Item English_Text = "Properties" ID = "32898">Vlastnosti</Item>	
-	</Ditto_Groups_Right_Click_Menu>
+	</RDitto_Groups_Right_Click_Menu>
 	
 	//Added 1/10/15
-	<Ditto_DeleteClipData>
+	<RDitto_DeleteClipData>
 		<Item English_Text = "Delete Clip Data" ID = "-1">Odstrániť údaje výstrižku</Item>
-		<Item English_Text = "Each clip in Ditto is made of multiple clipboard items, all clipboard items in Ditto are listed below." ID = "2126">Každý výstrižok v Ditto je vytvorený z viacerých vložení zo schránky, všetky položky schránky v Ditto sú zobrazené nižšie.</Item>
+		<Item English_Text = "Each clip in RDitto is made of multiple clipboard items, all clipboard items in RDitto are listed below." ID = "2126">Každý výstrižok v RDitto je vytvorený z viacerých vložení zo schránky, všetky položky schránky v RDitto sú zobrazené nižšie.</Item>
 		<Item English_Text = "Search Options" ID = "2120">Možnosti vyhľadávania</Item>
 		<Item English_Text = "Title" ID = "1042">Názov</Item>
 		<Item English_Text = "Create Date Range" ID = "1043">Vytvoriť rozsah dátumov</Item>
@@ -524,9 +524,9 @@
 		<Item English_Text = "Format" ID = "Format">Formát</Item>
 		<Item English_Text = "Data Size" ID = "DataSize">Veľkosť dát</Item>
 		<Item English_Text = "Rýchlo vložiť text" ID = "QuickPasteText"></Item>
-	</Ditto_DeleteClipData>
+	</RDitto_DeleteClipData>
 	
-	<Ditto_Options_Quick_Paste_Keyboard>
+	<RDitto_Options_Quick_Paste_Keyboard>
 		<Item English_Text = "Quick Paste Keyboard" ID = "-1" PropertyPage = "true">Rýchle vloženie klávesnicou</Item>
 		
 		<Item English_Text = "Reset" ID = "2144">Vynulovať</Item>
@@ -637,7 +637,7 @@
 		<Item English_Text = "Global HotKeys" ID = "83">Všeobecné klávesové skratky</Item>
 		<Item English_Text = "Delete Clip Data" ID = "84">Odstrániť údaje výstrižku</Item>
 		<Item English_Text = "Paste CamelCase" ID = "122">Ťavia notácia (CamelCase)</Item>
-		<Item English_Text = "Save copied file (cf_hdrop) contents into Ditto" ID = "87">Uložiť obsah skopírovaného súboru (cf_hdrop) do Ditto</Item>
+		<Item English_Text = "Save copied file (cf_hdrop) contents into RDitto" ID = "87">Uložiť obsah skopírovaného súboru (cf_hdrop) do RDitto</Item>
 		<Item English_Text = "Toggle clipboard connection" ID = "88">Prepnúť pripojenie schránky</Item>
 		<Item English_Text = "Move Selection Up" ID = "89">Presunúť výber hore</Item>
 		<Item English_Text = "Move Selection Down" ID = "90">Presunúť výber dole</Item>
@@ -674,6 +674,6 @@
 		<Item English_Text = "Paste CamelCase" ID = "122">Vložiť ťaviu notáciu</Item>
 		<Item English_Text = "Paste Multiple Images Horizontally" ID = "123">Vložiť viacero obrázkov horizontálne</Item>
 		<Item English_Text = "Paste Multiple Images Vertically" ID = "124">Vložiť viacero obrázkov vertikálne</Item>
-	</Ditto_Options_Quick_Paste_Keyboard>
+	</RDitto_Options_Quick_Paste_Keyboard>
 	
-</Ditto_Language_File>
+</RDitto_Language_File>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Ditto_Language_File Version = "1" Author = "RanSasson" Notes = "Twitter: @RanSasson" LanguageCode = "Heb">
-	<Ditto_Right_Click_Menu>
+<RDitto_Language_File Version = "1" Author = "RanSasson" Notes = "Twitter: @RanSasson" LanguageCode = "Heb">
+	<RDitto_Right_Click_Menu>
 		<Item English_Text = "Groups" ID = "-1">קבוצות</Item>
 		<Item English_Text = "New Group	Ctrl-F7" ID = "32811">קבוצות חדשות</Item>
 		<Item English_Text = "New Group Selection	F7" ID = "32812">בחירת קבוצות חדשות F7</Item>
@@ -124,8 +124,8 @@
 		<Item English_Text = "New Clip" ID = "32937"></Item>	
 		<Item English_Text = "Save Current Clipboard" ID = "32905"></Item>	
 		<Item English_Text = "Import" ID = ""></Item>	
-	</Ditto_Right_Click_Menu>
-	<Ditto_Clip_Properties>
+	</RDitto_Right_Click_Menu>
+	<RDitto_Clip_Properties>
 		<Item English_Text = "Hot Key" ID = "2039">מקש חם</Item>
 		<Item English_Text = "Hot Key" ID = "2039">מקש חם</Item>
 		<Item English_Text = "Date" ID = "2040">תאריך</Item>
@@ -143,9 +143,9 @@
 		<Item English_Text = "Hotkey available globally" ID = "1026"></Item>
 		<Item English_Text = "Last Used" ID = "2043"></Item>
 		<Item English_Text = "Quick Paste Text" ID = "2125"></Item>
-	</Ditto_Clip_Properties>
-	<Ditto_Options_General>
-		<Item English_Text = "Start Ditto on System Startup" ID = "2004">הפעל את דיטטו עם איתחול המחשב</Item>
+	</RDitto_Clip_Properties>
+	<RDitto_Options_General>
+		<Item English_Text = "Start RDitto on System Startup" ID = "2004">הפעל את דיטטו עם איתחול המחשב</Item>
 		<Item English_Text = "Display Icon in System Tray" ID = "2003">הצג צלמית במגש המערכת</Item>
 		<Item English_Text = "Maximum Number of Saved Copies" ID = "2008">מספר מקסימלי של העתקים שמורים</Item>
 		<Item English_Text = "Paste Entries Expire after" ID = "2009">זמן תפוגת העתקים אחרי</Item>
@@ -155,7 +155,7 @@
 		<Item English_Text = "Allow Duplicates" ID = "1037">אפשר כפילויות</Item>
 		<Item English_Text = "Update Clip Order On Paste" ID = "1038">עדכן את מיקום הקליפ לאחר הדבקה</Item>
 		<Item English_Text = "Save Multi-Pastes" ID = "1039">שמור הדבקות חוזרות</Item>
-		<Item English_Text = "Hide Ditto on Hot Key if Ditto is Visible" ID = "1040">הסתר את דיטטו עם מקש חם באם דיטטו מוצגת</Item>
+		<Item English_Text = "Hide RDitto on Hot Key if RDitto is Visible" ID = "1040">הסתר את דיטטו עם מקש חם באם דיטטו מוצגת</Item>
 		<Item English_Text = "Amount of text to save for description" ID = "2044">כמות הטקסט שתישמר לתיאור</Item>
 		<Item English_Text = "On copy play the sound" ID = "2045">השמע צליל בהעתקה</Item>
 		<Item English_Text = "Play" ID = "2034">נגן</Item>
@@ -166,7 +166,7 @@
 		<Item English_Text = "Language" ID = "2069">Lang שפה</Item>
 		<Item English_Text = "Ignore copies that occur X milliseconds from the last copy (1000 ms = 1 sec)" ID = "2072">התעלם מהעתק המתרחש איקס מילישניות מקודמיו. 1000 מילישניות = 1 שניות</Item>
 		<Item English_Text = "About Language" ID = "2073">אודות התרגום לעברית</Item>
-		<Item English_Text = "Ensure Ditto is always connected to the clipboard" ID = "1042">בדוק שדיטטו תמיד מחובר ללוח המחשב</Item>
+		<Item English_Text = "Ensure RDitto is always connected to the clipboard" ID = "1042">בדוק שדיטטו תמיד מחובר ללוח המחשב</Item>
 		<Item English_Text = "General" ID = "-1" PropertyPage = "true">כללי</Item>
 		<Item English_Text = "Multi-Paste clip separator ([LF] = line feed)" ID = "2090">כפתור הפרדה בין הדבקות מרובות</Item>
 
@@ -175,8 +175,8 @@
 		<Item English_Text = "Include" ID = "2097"></Item>
 		<Item English_Text = "Exclude" ID = "2096"></Item>
 
-	</Ditto_Options_General>
-	<Ditto_Options_Supported_Types>
+	</RDitto_Options_General>
+	<RDitto_Options_Supported_Types>
 		<Item English_Text = "&Add" ID = "1015">&הוסף</Item>
 		<Item English_Text = "&Delete" ID = "1016">&מחק</Item>
 		<Item English_Text = "Supported Types" ID = "-1" PropertyPage = "true">סוגים נתמכים</Item>
@@ -184,9 +184,9 @@
 		<Item English_Text = "Current Clipboard Types" ID = "2128"></Item>
 		<Item English_Text = "Primary Clipboard Types" ID = "2145"></Item>
 		<Item English_Text = "Custom Clipboard Type" ID = "2130"></Item>
-	</Ditto_Options_Supported_Types>
-	<Ditto_Options_Shortcuts>
-		<Item English_Text = "Activate Ditto" ID = "2048">הפעל את דיטטו</Item>
+	</RDitto_Options_Supported_Types>
+	<RDitto_Options_Shortcuts>
+		<Item English_Text = "Activate RDitto" ID = "2048">הפעל את דיטטו</Item>
 		<Item English_Text = "Win" ID = "2035"></Item>
 		<Item English_Text = "Named Copy" ID = "2049">שם העותק</Item>
 		<Item English_Text = "Win" ID = "2036"></Item>
@@ -220,15 +220,15 @@
 		//Added 1/10/15
 		<Item English_Text = "Move clips to the top of the list on paste" ID = "1043"></Item>
 		//Added 12/17/16
-		<Item English_Text = "Activate Ditto" ID = "2064"></Item>
-		<Item English_Text = "Activate Ditto" ID = "2066"></Item>
+		<Item English_Text = "Activate RDitto" ID = "2064"></Item>
+		<Item English_Text = "Activate RDitto" ID = "2066"></Item>
 		<Item English_Text = "Win" ID = "2063"></Item>
 		<Item English_Text = "Win" ID = "2065"></Item>
 		<Item English_Text = "Save Current Clipboard" ID = "2062"></Item>
 		<Item English_Text = "Win" ID = "2047"></Item>
-		<Item English_Text = "Use currently selected group in Ditto's UI for last ten copies" ID = "1044"></Item>
-	</Ditto_Options_Shortcuts>
-	<Ditto_Options_Quick_Paste>
+		<Item English_Text = "Use currently selected group in RDitto's UI for last ten copies" ID = "1044"></Item>
+	</RDitto_Options_Shortcuts>
+	<RDitto_Options_Quick_Paste>
 		<Item English_Text = "History Starts at the Top of the list (vs. Bottom)" ID = "1042">ההיסטוריה תתחיל מראש הרשימה במקום מהסוף</Item>
 		<Item English_Text = "Use Ctrl - Num for first ten copy hot keys" ID = "1033">לעשרת הפריטים הראשונים השתמש במקש CTRL-NUM</Item>
 		<Item English_Text = "Show text for first ten copy hot keys" ID = "1034">הצג טקסט לעשרת הפריטים הראשונים</Item>
@@ -264,8 +264,8 @@
 		<Item English_Text = "Diff Application Path" ID = "2122"></Item>
 		//Added 1/10/15
 		<Item English_Text = "Show indicator a clip has been pasted" ID = "2043"></Item>
-	</Ditto_Options_Quick_Paste>	
-	<Ditto_Options_Friends>
+	</RDitto_Options_Quick_Paste>	
+	<RDitto_Options_Friends>
 		<Item English_Text = "When you recieve a sent copy if their ip or computer name is in this list then it will be put on the clipboard.  Otherwise it will be in the saved clips to use at a later time." ID = "2052">כשנשלח קליפ ממחשב הנמצא ברשימה - הוא יעבור ללוח המחשב. אחרת הוא ישמר בתוכנה לשימוש מאוחר יותר.</Item>
 		<Item English_Text = "IP/Computer Names seperated by commas" ID = "2053">כתובות/שמות המחשבים מופרד בפסיק</Item>
 		<Item English_Text = "Disable Recieving Clips" ID = "2026">ביטול קבלת קליפים</Item>
@@ -280,14 +280,14 @@
 		<Item English_Text = "Send All Copies" ID = "Send_All_Copies">שלח כל ההעתקים</Item>
         	<Item English_Text = "IP/Name" ID = "IP_Name">IP/שם</Item>
         	<Item English_Text = "Descriptions" ID = "Descriptions">תיאור</Item>
-	</Ditto_Options_Friends>
-	<Ditto_Options_Friends_Detail>
+	</RDitto_Options_Friends>
+	<RDitto_Options_Friends_Detail>
 		<Item English_Text = "Send All Copies to this friend" ID = "1015">שלח כל ההעתקים לחבר זה</Item>
 		<Item English_Text = "IP/Name" ID = "2052">IP/שם</Item>
 		<Item English_Text = "Description" ID = "2053">תיאור</Item>
 		<Item English_Text = "Friend Details" ID = "-1">פרטי חבר</Item>
-	</Ditto_Options_Friends_Detail>
-	<Ditto_Options_Stats>
+	</RDitto_Options_Friends_Detail>
+	<RDitto_Options_Stats>
 		<Item English_Text = "Odometer" ID = "2052">מד מרחק</Item>
 		<Item English_Text = "Trip Odometer" ID = "2053">נתיב המרחק</Item>
 		<Item English_Text = "Copies" ID = "2054">העתקים</Item>
@@ -304,8 +304,8 @@
 		<Item English_Text = "Clips received" ID = "2067">קליפים שנתקבלו</Item>
 		<Item English_Text = "Since Last Start" ID = "2068">מאז איתחול אחרון</Item>
 		<Item English_Text = "Stats" ID = "-1" PropertyPage = "true">נתונים</Item>
-	</Ditto_Options_Stats>
-	<Ditto_Options_Supported_Types_Add>
+	</RDitto_Options_Stats>
+	<RDitto_Options_Supported_Types_Add>
 		<Item English_Text = "Main Types" ID = "2052">סוגים עיקריים</Item>
 		<Item English_Text = "Custom Type" ID = "2053">סוג חדש</Item>
 		<Item English_Text = "Add" ID = "1020">הוסף</Item>
@@ -314,15 +314,15 @@
 		<Item English_Text = "Add" ID = "1021">הוסף</Item>
 		<Item English_Text = "Cancel" ID = "2">ביטול</Item>
 		<Item English_Text = "Add Supported Type" ID = "-1">הוספת סוג נתמך</Item>
-	</Ditto_Options_Supported_Types_Add>
-	<Ditto_Move_To_Groups>
+	</RDitto_Options_Supported_Types_Add>
+	<RDitto_Move_To_Groups>
 		<Item English_Text = "New Group" ID = "1040">קבוצה חדשה</Item>
 		<Item English_Text = "OK" ID = "1">אישור</Item>
 		<Item English_Text = "Cancel" ID = "2">ביטול</Item>
 		<Item English_Text = "Move to Group" ID = "-1">העבר קבוצה</Item>
-	</Ditto_Move_To_Groups>
+	</RDitto_Move_To_Groups>
 	
-	<Ditto_String_Table>
+	<RDitto_String_Table>
 		<Item English_Text = "General" ID = "GeneralTitle">כללי</Item>
 		<Item English_Text = "Supported Types" ID = "SupportedTypesTitle">פורמטים נתמכים</Item>
 		<Item English_Text = "Stats" ID = "StatsTitle">נתונים סטטיסטיים</Item>
@@ -331,18 +331,18 @@
 		<Item English_Text = "Keyboard Shortcuts" ID = "KeyboardShortcutsTitle">מקשי קיצור מקלדת</Item>
 		<Item English_Text = "About" ID = "AboutTitle">אודות</Item>
 		<Item English_Text = "Error Opening Database." ID = "Error_Opening_Database">שגיאה בפתיחת מסד הנתונים</Item>
-		<Item English_Text = "Unable to initialize DAO/Jet db engine.\nSelect YES to download DAO from http://ditto-cp.sourceforge.net/dao_setup.exe\n\nRestart Ditto after installation of DAO." ID = "Error_Init_Dao">לא מצליח לאתחל את DAO/Jet.\n אשר הורדת DAO מהכתובת http://ditto-cp.sourceforge.net/dao_setup.exe\n\n הפעל מחדש את דיטטו לאחר התקנת DAO.</Item>
+		<Item English_Text = "Unable to initialize DAO/Jet db engine.\nSelect YES to download DAO from http://rditto-cp.sourceforge.net/dao_setup.exe\n\nRestart RDitto after installation of DAO." ID = "Error_Init_Dao">לא מצליח לאתחל את DAO/Jet.\n אשר הורדת DAO מהכתובת http://rditto-cp.sourceforge.net/dao_setup.exe\n\n הפעל מחדש את דיטטו לאחר התקנת DAO.</Item>
 		<Item English_Text = "Unrecognized Database Format" ID = "Database_Format">מסד נתונים בפורמט לא מוכר</Item>
 		<Item English_Text = "the file will be renamed" ID = "File_Renamed">הקובץ ישמר בשם חדש</Item>
 		<Item English_Text = "and a new database will be created" ID = "New_Database">מסד נתונים חדש יווצר</Item>
-		<Item English_Text = "Updates available for Ditto.\nVisit ditto-cp.sourceforge.net for details\n\nRunning Version" ID = "Updates_Available">יש עידכון תוכנה זמין.\n גלוש אל ditto-cp.sourceforge.net למידע נוסף \n\n גירסה נוכחית</Item>
+		<Item English_Text = "Updates available for RDitto.\nVisit rditto-cp.sourceforge.net for details\n\nRunning Version" ID = "Updates_Available">יש עידכון תוכנה זמין.\n גלוש אל rditto-cp.sourceforge.net למידע נוסף \n\n גירסה נוכחית</Item>
 		<Item English_Text = "Update Version" ID = "Update_Version">עידכון גירסה</Item>
 		<Item English_Text = "Download updated version?" ID = "Download_Update">האם להוריד עידכון זמין?</Item>			
 		<Item English_Text = "No updates available" ID = "No_Updates">אין עידכונים זמינים</Item>			
 		<Item English_Text = "This will remove all Copy Entries!\n\nContinue?" ID = "Remove_All">זה יסיר את כל ההעתקים! \n\n להמשיך?</Item>
 		<Item English_Text = "Disconnect from Clipboard" ID = "Disconnect_Clipboard">ניתוק מלוח המחשב</Item>			
 		<Item English_Text = "Connect to Clipboard" ID = "Connect_Clipboard">התחבר אל לוח המחשב</Item>			
-		<Item English_Text = "Unable to initialize DAO/Jet db engine.  DAO will now be installed.\n\nRestart Ditto after installation of DAO." ID = "Error_Init_Dao_Intall">לא מצליח לאתחל את מנוע DAO/Jet. DAO יותקן כעת.\n\nהפעל את דיטטו מחדש אחרי התקנת DAO.</Item>
+		<Item English_Text = "Unable to initialize DAO/Jet db engine.  DAO will now be installed.\n\nRestart RDitto after installation of DAO." ID = "Error_Init_Dao_Intall">לא מצליח לאתחל את מנוע DAO/Jet. DAO יותקן כעת.\n\nהפעל את דיטטו מחדש אחרי התקנת DAO.</Item>
 		<Item English_Text = "NO TARGET" ID = "No_Target">חסר יעד</Item>	
 		
 		//New strings added in 3.6 6-9-06
@@ -365,15 +365,15 @@
 		<Item English_Text = "Error saving clip" ID = "ErrorSaving">שגיאה בשמירת הקליפ</Item>
 		<Item English_Text = "New" ID = "New">חדש</Item>
 		<Item English_Text = "Save, Close and place on clipboard" ID = "Save_Close">שמור, סגור ושים על לוח המחשב</Item>
-		<Item English_Text = "Ditto Edit" ID = "Ditto_Edit">עורך דיטטו</Item>
-		<Item English_Text = "Ditto - Named Paste" ID = "Named_Paste_Title"></Item>
+		<Item English_Text = "RDitto Edit" ID = "RDitto_Edit">עורך דיטטו</Item>
+		<Item English_Text = "RDitto - Named Paste" ID = "Named_Paste_Title"></Item>
 		<Item English_Text = "Error loading data" ID = "Named_Paste_Error1"></Item>
 		<Item English_Text = "Error finding clip with QuickPaste Text of" ID = "Named_Paste_Error2"></Item>
 		<Item English_Text = "Exception finding the clip" ID = "Named_Paste_Error3">שגיאה במציאת קליפ</Item>
-		<Item English_Text = "Ditto - Named Copy" ID = "Named_Copy_Title">דיטטו - שמירת שם</Item>
+		<Item English_Text = "RDitto - Named Copy" ID = "Named_Copy_Title">דיטטו - שמירת שם</Item>
 		<Item English_Text = "Error saving Named Copy to Database" ID = "Named_Copy_Error1">שגיאה בשמירה למסד הנתונים</Item>
 		<Item English_Text = "Exception saving Named Copy" ID = "Named_Copy_Error2">שגיאה בשמירת שם</Item>
-		<Item English_Text = "Ditto did not receive a copy" ID = "Named_Copy_Error3">דיטטו לא קיבל העתק</Item> 
+		<Item English_Text = "RDitto did not receive a copy" ID = "Named_Copy_Error3">דיטטו לא קיבל העתק</Item> 
 		
 		//New strings added in 3.17 2-28-10
 		<Item English_Text = "Add-Ins" ID = "Add_Ins">תוספים</Item> 
@@ -394,13 +394,13 @@
 		<Item English_Text = "Hot Key" ID = "QPHotKey"></Item>
 		<Item English_Text = "Command" ID = "QPCommand"></Item>
 		<Item English_Text = "[Top Most Window]" ID = "top_most"></Item>
-	</Ditto_String_Table>
-	<Ditto_Options_Sheet>
+	</RDitto_String_Table>
+	<RDitto_Options_Sheet>
 		<Item English_Text = "OK" ID = "1">אישור</Item>
 		<Item English_Text = "Cancel" ID = "2">ביטול</Item>
 		<Item English_Text = "Apply" ID = "12321">ביצוע</Item>
-	</Ditto_Options_Sheet>
-	<Ditto_Tray_Icon_Menu>
+	</RDitto_Options_Sheet>
+	<RDitto_Tray_Icon_Menu>
 		<Item English_Text = "Show Quick Paste" ID = "32773">הצג הדבקה מהירה</Item>
 		<Item English_Text = "Options" ID = "32771">אפשרויות</Item>
 		<Item English_Text = "Help" ID = "32843">עזרה</Item>
@@ -417,10 +417,10 @@
 		//Added 12/17/16
 		<Item English_Text = "Fixup Sticky Clip Order" ID = "32909"></Item>		
 		<Item English_Text = "Save Current Clipboard" ID = "32904"></Item>
-	</Ditto_Tray_Icon_Menu>
+	</RDitto_Tray_Icon_Menu>
 
 	//Added in 9-11-09
-	<Ditto_Options_CopyBuffers>
+	<RDitto_Options_CopyBuffers>
 		<Item English_Text = "Copy Buffer 1" ID = "2088">העתקת חוצץ 1</Item>
 		<Item English_Text = "Copy" ID = "2079">העתק</Item>
 		<Item English_Text = "Paste" ID = "2080">הדבק</Item>
@@ -447,9 +447,9 @@
 		<Item English_Text = "Win" ID = "2100"></Item>
 		<Item English_Text = "Win" ID = "2102"></Item>
 		<Item English_Text = "Win" ID = "2106"></Item>
-	</Ditto_Options_CopyBuffers>
+	</RDitto_Options_CopyBuffers>
 
-	<Ditto_GlobalHotKeys>
+	<RDitto_GlobalHotKeys>
 		<Item English_Text = "Global Hot Keys" ID = "-1">מקשים חמים ראשיים</Item>
 		<Item English_Text = "Close" ID = "2">סגור</Item>
 		<Item English_Text = "(Clip) " ID = "(Clip)">קליפ</Item>
@@ -458,17 +458,17 @@
 		<Item English_Text = "Description" ID = "Description">תיאור</Item>
 		<Item English_Text = "HotKey" ID = "HotKey">מקשים חמים</Item>
 		<Item English_Text = "Registered" ID = "Registered">רשום</Item>
-	</Ditto_GlobalHotKeys>
+	</RDitto_GlobalHotKeys>
 	//Added 1/10/15
-	<Ditto_Groups_Right_Click_Menu>
+	<RDitto_Groups_Right_Click_Menu>
 		<Item English_Text = "New Sub Group" ID = "32896"></Item>
 		<Item English_Text = "Delete Group" ID = "32897"></Item>
 		<Item English_Text = "Properties" ID = "32898"></Item>	
-	</Ditto_Groups_Right_Click_Menu>
+	</RDitto_Groups_Right_Click_Menu>
 	//Added 1/10/15
-	<Ditto_DeleteClipData>
+	<RDitto_DeleteClipData>
 		<Item English_Text = "Delete Clip Data" ID = "-1"></Item>
-		<Item English_Text = "Each clip in Ditto is made of multiple clipboard items, all clipboard items in Ditto are listed below." ID = "2126"></Item>
+		<Item English_Text = "Each clip in RDitto is made of multiple clipboard items, all clipboard items in RDitto are listed below." ID = "2126"></Item>
 		<Item English_Text = "Search Options" ID = "2120"></Item>
 		<Item English_Text = "Title" ID = "1042"></Item>
 		<Item English_Text = "Create Date Range" ID = "1043"></Item>
@@ -485,8 +485,8 @@
 		<Item English_Text = "Last Used" ID = "LastUsed"></Item>
 		<Item English_Text = "Format" ID = "Format"></Item>
 		<Item English_Text = "Data Size" ID = "DataSize"></Item>
-	</Ditto_DeleteClipData>
-	<Ditto_Options_Quick_Paste_Keyboard>
+	</RDitto_DeleteClipData>
+	<RDitto_Options_Quick_Paste_Keyboard>
 		<Item English_Text = "Quick Paste Keyboard" ID = "-1" PropertyPage = "true"></Item>
 		<Item English_Text = "Reset" ID = "2144"></Item>
 		<Item English_Text = "Shortcuts for selected command:" ID = "2148"></Item>
@@ -592,5 +592,5 @@
 		<Item English_Text = "Import Clip" ID = "82"></Item>
 		<Item English_Text = "Global HotKeys" ID = "83"></Item>
 		<Item English_Text = "Delete Clip Data" ID = "84"></Item>
-	</Ditto_Options_Quick_Paste_Keyboard>
-</Ditto_Language_File>
+	</RDitto_Options_Quick_Paste_Keyboard>
+</RDitto_Language_File>

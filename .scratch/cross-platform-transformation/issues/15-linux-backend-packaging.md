@@ -16,7 +16,7 @@ Linux 以 Ubuntu 22.04+ x64、X11 会话为首期基线。剪贴板监听、热�
   - 全局热键：XGrabKey（Wayland 下提示受限）
   - 托盘：StatusNotifierItem/AppIndicator，缺失时优雅降级
   - 粘贴注入：XTest + 焦点窗口查询（Wayland 下降级为仅写剪贴板）
-  - 路径/配置：`~/.config/Ditto`、`~/.local/share/Ditto`；自启动 XDG autostart
+  - 路径/配置：`~/.config/RDitto`、`~/.local/share/RDitto`；自启动 XDG autostart
   - 网络：POSIX socket
 - Linux UI 适配：HiDPI、深浅色、桌面环境（GNOME/KDE 为基础验证）。
 - 打包分发：至少产出一种首选形态（如 AppImage，备选 `.deb`/`.tar.gz`）并附 SHA256 校验和；明确运行时依赖。

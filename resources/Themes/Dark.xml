@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Ditto_Theme_File Version="3">
+<RDitto_Theme_File Version="3">
     <CaptionLeft>RGB(45, 53, 66)</CaptionLeft>
     <CaptionRight>RGB(60, 70, 85)</CaptionRight>
     <CaptionTextColor>RGB(240, 240, 240)</CaptionTextColor>
@@ -10,4 +10,4 @@
     <ListBoxSelectedBG>RGB(0, 120, 215)</ListBoxSelectedBG>
     <ListBoxSelectedText>RGB(255, 255, 255)</ListBoxSelectedText>
     <MainWindowBG>RGB(28, 30, 34)</MainWindowBG>
-</Ditto_Theme_File>
+</RDitto_Theme_File>

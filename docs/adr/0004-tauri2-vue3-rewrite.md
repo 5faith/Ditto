@@ -6,7 +6,7 @@
 
 ## 背景
 
-Ditto 已从 Windows MFC 迁移到 C++17 + Qt 6 Widgets 跨平台实现（v4.0.2，`core/` / `platform/` / `ui/` / `app/`）。继续演进面临两个问题：
+RDitto 已从 Windows MFC 迁移到 C++17 + Qt 6 Widgets 跨平台实现（v4.0.2，`core/` / `platform/` / `ui/` / `app/`）。继续演进面临两个问题：
 
 - Qt Widgets 的样式与交互迭代成本高，复杂列表、主题、动效实现受限。
 - 系统集成、网络、并发等长期驻留模块缺少内存安全保证，且 Qt 运行时带来打包体积与 LGPL 合规负担。
@@ -17,12 +17,12 @@ Ditto 已从 Windows MFC 迁移到 C++17 + Qt 6 Widgets 跨平台实现（v4.0.2
 
 1. **应用框架**：Tauri 2。Rust 进程承载全部系统集成与数据能力，Vue 3 + TypeScript 前端运行在系统 WebView 中，二者通过 Tauri IPC（命令 + 事件）通信。
 2. **Rust 分层**（crate 边界强制隔离，对应现有分层）：
-   - `crates/ditto-core`：平台无关（Clip 模型、格式聚合、SQLite 仓储、搜索、配置、加密、主题/语言、二维码）。
-   - `crates/ditto-platform`：`ClipboardBackend` / `HotkeyManager` / `TrayIcon` / `PasteInjector` / `WindowTracker` / `Paths` / `AutoStart` / `SecretStore` / `Network` 的 win32 / macos / x11 / headless 实现。
-   - `crates/ditto-sync`：局域网同步。
+   - `crates/rditto-core`：平台无关（Clip 模型、格式聚合、SQLite 仓储、搜索、配置、加密、主题/语言、二维码）。
+   - `crates/rditto-platform`：`ClipboardBackend` / `HotkeyManager` / `TrayIcon` / `PasteInjector` / `WindowTracker` / `Paths` / `AutoStart` / `SecretStore` / `Network` 的 win32 / macos / x11 / headless 实现。
+   - `crates/rditto-sync`：局域网同步。
    - `src-tauri/`：应用入口、窗口、托盘、热键注册、IPC 命令与状态。
 3. **前端**：Vue 3 + TypeScript + Vite + Pinia；主窗口、快速粘贴窗（独立置顶窗）、设置页均为前端视图；主题 XML 解析结果转为 CSS 变量，语言 XML 转为 `vue-i18n` 消息表。
-4. **数据兼容**：继续使用同一份 `Ditto.db`（schema、索引、触发器不变）与 `Ditto.ini`（节/键名不变）；加密密文格式（AES-256-CBC + SHA-256 校验 + 100000 轮 ECB 密钥变换）保持字节兼容。
+4. **数据兼容**：继续使用同一份 `RDitto.db`（schema、索引、触发器不变）与 `RDitto.ini`（节/键名不变）；加密密文格式（AES-256-CBC + SHA-256 校验 + 100000 轮 ECB 密钥变换）保持字节兼容。
 5. **构建与发布**：Cargo workspace + pnpm + Tauri bundler；三平台矩阵与标签触发的 draft Release 沿用 ADR-0003；C++/Qt 流水线在切换完成前并行保留。
 6. **版本号**：改为单一真源（`Cargo.toml` workspace `version` / `tauri.conf.json`），前端「关于」通过命令读取，不再多处手改。
 

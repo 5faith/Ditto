@@ -6,8 +6,8 @@ use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Mutex;
 
-use ditto_core::{ClipRepository, ConfigStore};
-use ditto_platform::{AppPaths, Paths};
+use rditto_core::{ClipRepository, ConfigStore};
+use rditto_platform::{migrate_legacy, AppPaths, Paths};
 
 pub struct AppState {
     pub repository: Mutex<ClipRepository>,
@@ -23,6 +23,9 @@ impl AppState {
         let paths = AppPaths::platform_default();
         let _ = paths.ensure_dirs();
 
+        // 从旧版 Ditto 目录一次性复制历史数据，避免改名后丢记录。
+        let migration = migrate_legacy(&paths).ok().flatten();
+
         let settings_path = paths.settings_path();
         let config = ConfigStore::new(&settings_path);
 
@@ -33,7 +36,15 @@ impl AppState {
             PathBuf::from(configured.trim())
         };
 
-        let (repository, warning) = match ClipRepository::open(&db_path) {
+        let mut warning = migration.map(|legacy_db| {
+            format!(
+                "已从旧版目录 {} 迁移数据库与配置到 {}（旧文件保留）。",
+                legacy_db.display(),
+                paths.data_dir.display()
+            )
+        });
+
+        let (repository, open_warning) = match ClipRepository::open(&db_path) {
             Ok(repository) => (repository, None),
             Err(error) => {
                 let fallback = ClipRepository::open_in_memory().unwrap_or_else(|inner| {
@@ -48,6 +59,13 @@ impl AppState {
                 )
             }
         };
+
+        if let Some(open_warning) = open_warning {
+            warning = Some(match warning {
+                Some(existing) => format!("{existing} {open_warning}"),
+                None => open_warning,
+            });
+        }
 
         Self {
             repository: Mutex::new(repository),

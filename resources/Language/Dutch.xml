@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Ditto_Language_File Version = "2" Author = "RainrooM" Notes = "rainroom69@gmail.com" LanguageCode = "dut">
-	<Ditto_Right_Click_Menu>
+<RDitto_Language_File Version = "2" Author = "RainrooM" Notes = "rainroom69@gmail.com" LanguageCode = "dut">
+	<RDitto_Right_Click_Menu>
 		<Item English_Text = "Groups" ID = "-1">Groepen</Item>		
 		<Item English_Text = "New Group Ctrl-F7" ID = "32811">Nieuwe Groep [Ctrl-F7]</Item>		
 		<Item English_Text = "New Group Selection F7" ID = "32812">Nieuwe Groep selectie [F7]</Item>		
@@ -126,8 +126,8 @@
 		<Item English_Text = "Save Current Clipboard" ID = "32905">Bewaar huidige klembord</Item>	
 		<Item English_Text = "Import" ID = "">Importeer</Item>	
 		
-	</Ditto_Right_Click_Menu>
-	<Ditto_Clip_Properties>		
+	</RDitto_Right_Click_Menu>
+	<RDitto_Clip_Properties>		
 		<Item English_Text = "Hot Key" ID = "2039">Sneltoets</Item>		
 		<Item English_Text = "Date" ID = "2040">Datum</Item>		
 		<Item English_Text = "Never Auto Delete" ID = "1025">Nooit automatisch wissen</Item>		
@@ -144,9 +144,9 @@
 		<Item English_Text = "Hotkey available globally" ID = "1026">Sneltoets algemeen beschikbaar</Item>
 		<Item English_Text = "Last Used" ID = "2043">Laatst gebruikt</Item>
 		<Item English_Text = "Quick Paste Text" ID = "2125">Snel tekst plakken</Item>
-	</Ditto_Clip_Properties>
-	<Ditto_Options_General>			
-		<Item English_Text = "Start Ditto on System Startup" ID = "2004">Start Ditto als systeem start</Item>		
+	</RDitto_Clip_Properties>
+	<RDitto_Options_General>			
+		<Item English_Text = "Start RDitto on System Startup" ID = "2004">Start RDitto als systeem start</Item>		
 		<Item English_Text = "Display Icon in Systeem Tray" ID = "2003">Toon pictogram in System Tray </Item>		
 		<Item English_Text = "Maximum Number of Saved Copies" ID = "2008">Maximum aantal opgeslagen clips</Item>		
 		<Item English_Text = "Paste Entries Expire after" ID = "2009">Opgeslagen clips vervallen na</Item>	
@@ -156,7 +156,7 @@
 		<Item English_Text = "Allow Duplicates" ID = "1037">Duplicaten toestaan</Item>		
 		<Item English_Text = "Update Clip Order On Paste" ID = "1038">Tijdstip van plakken bepaalt volgorde cliplijst</Item>		
 		<Item English_Text = "Save Multi-Pastes" ID = "1039">Diverse geselecteerde clips gelijktijdig plakken</Item>		
-		<Item English_Text = "Hide Ditto on Hot Key if Ditto is Visible" ID = "1040">Verberg Ditto met sneltoets</Item>		
+		<Item English_Text = "Hide RDitto on Hot Key if RDitto is Visible" ID = "1040">Verberg RDitto met sneltoets</Item>		
 		<Item English_Text = "Amount of text to save for description" ID = "2044">Hoeveel tekst opslaan in de omschrijving? </Item>		
 		<Item English_Text = "On copy play the sound" ID = "2045">Speel geluid af bij kopiëren</Item>		
 		<Item English_Text = "Play" ID = "2034">Speel</Item>		
@@ -167,7 +167,7 @@
 		<Item English_Text = "Language" ID = "2069">Taal</Item>		
 		<Item English_Text = "Ignore copies that occur X milliseconds from the last copy (1000 ms = 1 sec)" ID = "2072">Clips negeren, die X Milliseconden (1000 ms = 1 Sec) na de laatste copy optreden</Item>		
 		<Item English_Text = "About Language" ID = "2073">Info vertaling</Item>		
-		<Item English_Text = "Ensure Ditto is always connected to the clipboard" ID = "1042">Verkrijg zekerheid dat Ditto altijd verbinding maakt met het klembord</Item>		
+		<Item English_Text = "Ensure RDitto is always connected to the clipboard" ID = "1042">Verkrijg zekerheid dat RDitto altijd verbinding maakt met het klembord</Item>		
 		<Item English_Text = "General" ID = "-1" PropertyPage = "true">Algemeen</Item>	
 		<Item English_Text = "Multi-Paste clip separator ([LF] = line feed)" ID = "2090">Regelwijziging bij multi-plakken ([LF] = line feed)</Item>
 		
@@ -175,8 +175,8 @@
 		<Item English_Text = "Accepted Copy Applications (seperate by ;)" ID = "2098">Aanvaarde programma's voor Kopiëren(scheidingsteken= ;)</Item>
 		<Item English_Text = "Include" ID = "2095">Inclusief</Item>
 		<Item English_Text = "Exclude" ID = "2096">Exclusief</Item>
-	</Ditto_Options_General>
-	<Ditto_Options_Supported_Types>
+	</RDitto_Options_General>
+	<RDitto_Options_Supported_Types>
 		<Item English_Text = "&Add" ID = "1015">Toevoegen</Item>		
 		<Item English_Text = "&Delete" ID = "1016">Wissen</Item>		
 		<Item English_Text = "Supported Types" ID = "-1" PropertyPage = "true">Ondersteunde Formaten</Item>
@@ -185,9 +185,9 @@
 		<Item English_Text = "Current Clipboard Types" ID = "2128">Huidige Klembord Types</Item>
 		<Item English_Text = "Primary Clipboard Types" ID = "2145">Standaard Klembord Types</Item>
 		<Item English_Text = "Custom Clipboard Type" ID = "2130">Eigen Klembord Types</Item>
-	</Ditto_Options_Supported_Types>
-	<Ditto_Options_Shortcuts>				
-		<Item English_Text = "Activate Ditto" ID = "2048">Ditto Aktiveren</Item>		
+	</RDitto_Options_Supported_Types>
+	<RDitto_Options_Shortcuts>				
+		<Item English_Text = "Activate RDitto" ID = "2048">RDitto Aktiveren</Item>		
 		<Item English_Text = "Win" ID = "2035">Win</Item>		
 		<Item English_Text = "Named Copy" ID = "2049">Benoemde Clip</Item>		
 		<Item English_Text = "Win" ID = "2036">Win</Item>		
@@ -223,18 +223,18 @@
 		<Item English_Text = "Move clips to the top of the list on paste" ID = "1043">Verhuis clip naar top na plakken</Item>
 		
 		//Added 12/17/16
-		<Item English_Text = "Activate Ditto" ID = "2064">Activeer Ditto</Item>
-		<Item English_Text = "Activate Ditto" ID = "2066">Activeer Ditto</Item>
+		<Item English_Text = "Activate RDitto" ID = "2064">Activeer RDitto</Item>
+		<Item English_Text = "Activate RDitto" ID = "2066">Activeer RDitto</Item>
 
 		<Item English_Text = "Win" ID = "2063">Win</Item>
 		<Item English_Text = "Win" ID = "2065">Win</Item>
 		<Item English_Text = "Save Current Clipboard" ID = "2062">Bewaar huidige klembord</Item>
 		<Item English_Text = "Win" ID = "2047">Win</Item>
 		
-		<Item English_Text = "Use currently selected group in Ditto's UI for last ten copies" ID = "1044">Gebruik huidige groep in Ditto UI voor laatste 10 kopien</Item>
+		<Item English_Text = "Use currently selected group in RDitto's UI for last ten copies" ID = "1044">Gebruik huidige groep in RDitto UI voor laatste 10 kopien</Item>
 		
-	</Ditto_Options_Shortcuts>
-	<Ditto_Options_Quick_Paste>			
+	</RDitto_Options_Shortcuts>
+	<RDitto_Options_Quick_Paste>			
 		<Item English_Text = "History Starts at the Top of the list (vs. Bottom)" ID = "1042">Overzicht begint bovenaan de lijst (vs. onderaan)</Item>		
 		<Item English_Text = "Use Ctrl - Num for first ten copy hot keys" ID = "1033">Gebruik [Ctrl-Num]  voor de laatste 10 clips</Item>			
 		<Item English_Text = "Show text for first ten copy hot keys" ID = "1034">Toon nummers -voor- de bovenste 10 clips</Item>		
@@ -272,8 +272,8 @@
 		<Item English_Text = "Show indicator a clip has been pasted" ID = "2043">Toon wanneer Clip geplakt is</Item>
 		
 		
-	</Ditto_Options_Quick_Paste>	
-	<Ditto_Options_Friends>			
+	</RDitto_Options_Quick_Paste>	
+	<RDitto_Options_Friends>			
 		<Item English_Text = "When you recieve a sent copy if their ip or computer name is in this list then it will be put on the clipboard.  Otherwise it will be in the saved clips to use at a later time." ID = "2052">Bij ontvangst van een IP of een computernaam uit deze lijst, wordt deze op het klembord gezet. In andere gevallen wordt de IP opgeslagen bij de bestaande clips, voor later gebruik.</Item>		
 		<Item English_Text = "IP/Computer Names seperated by commas" ID = "2053">IP/Computernamen gescheiden door komma's </Item>	
 		<Item English_Text = "Disable Recieving Clips" ID = "2026">Ontvangst clips uitschakelen </Item>	
@@ -289,14 +289,14 @@
 		<Item English_Text = "Request using Host Name" ID = "2129">Aanvraag via Host Name</Item>
 		<Item English_Text = "Remote Files" ID = "2128">Externe Bestanden</Item>
 			
-	</Ditto_Options_Friends>
-	<Ditto_Options_Friends_Detail>		
+	</RDitto_Options_Friends>
+	<RDitto_Options_Friends_Detail>		
 		<Item English_Text =  "Send All Copies to this friend" ID = "1015">Alle clips verzenden</Item>	
 		<Item English_Text =  "IP/Name" ID = "2052">IP/Naam</Item>	
 		<Item English_Text =  "Description" ID = "2053">Omschrijving</Item>	
 		<Item English_Text =  "Friend Details" ID = "-1">Vriend details</Item>	
-	</Ditto_Options_Friends_Detail>
-	<Ditto_Options_Stats>		
+	</RDitto_Options_Friends_Detail>
+	<RDitto_Options_Stats>		
 		<Item English_Text =  "Odometer" ID = "2052">Odometer</Item>	
 		<Item English_Text =  "Trip Odometer" ID = "2053">Sessie Odometer</Item>	
 		<Item English_Text =  "Copies" ID = "2054">Clips</Item>	
@@ -313,8 +313,8 @@
 		<Item English_Text =  "Clips received" ID = "2067">Clips ontvangen</Item>	
 		<Item English_Text =  "Since Last Start" ID = "2068">Sinds laatste start</Item>		
 	    <Item English_Text =  "Stats" ID = "-1" PropertyPage = "true">Statistiek</Item>	
-	</Ditto_Options_Stats>
-	<Ditto_Options_Supported_Types_Add>
+	</RDitto_Options_Stats>
+	<RDitto_Options_Supported_Types_Add>
 		<Item English_Text =  "Main Types" ID = "2052">Hoofd types</Item>	
 		<Item English_Text =  "Custom Type" ID = "2053">Door gebruiker bepaald type</Item>		
 		<Item English_Text =  "Add" ID = "1020"> Toevoegen</Item>	
@@ -323,35 +323,35 @@
 		<Item English_Text =  "Add" ID = "1021">Toevoegen</Item>	
 		<Item English_Text =  "Cancel" ID = "2">Annuleren</Item>		
 		<Item English_Text =  "Add Supported Type" ID = "-1">Ondersteund type toevoegen</Item>	
-	</Ditto_Options_Supported_Types_Add>
-	<Ditto_Move_To_Groups>		
+	</RDitto_Options_Supported_Types_Add>
+	<RDitto_Move_To_Groups>		
 		<Item English_Text = "New Group" ID = "1040">Nieuwe groep</Item>		
 		<Item English_Text = "OK" ID = "1">OK</Item>		
 		<Item English_Text = "Cancel" ID = "2">Annuleren</Item>		
 		<Item English_Text = "Move to Group" ID = "-1">Verplaatsen naar groep</Item>
-	</Ditto_Move_To_Groups>
+	</RDitto_Move_To_Groups>
 	
-	<Ditto_String_Table>				
+	<RDitto_String_Table>				
 		<Item English_Text = "General" ID = "GeneralTitle">Algemeen</Item>		
 		<Item English_Text = "Supported Types" ID = "SupportedTypesTitle">Ondersteunde formaten</Item>		
 		<Item English_Text = "Stats" ID = "StatsTitle">Statistiek</Item>		
 		<Item English_Text = "Friends" ID = "FriendsTitle">Vrienden</Item>		
 		<Item English_Text = "Quick Paste" ID = "QuickPasteTitle">Snel Menu</Item>		
 		<Item English_Text = "Keyboard Shortcuts" ID = "KeyboardShortcutsTitle">Sneltoetsen</Item>		
-		<Item English_Text = "About Ditto" ID = "AboutTitle">Over Ditto</Item>		
+		<Item English_Text = "About RDitto" ID = "AboutTitle">Over RDitto</Item>		
 		<Item English_Text = "Error Opening Database." ID = "Error_Opening_Database">Fout bij openen database</Item>		
-		<Item English_Text = "Unable to initialize DAO/Jet db engine.\\nSelect YES to download DAO from http://ditto-cp.sourceforge.net/dao_setup.exe\\n\\nRestart Ditto after installation of DAO." ID = "Error_Init_Dao">Niet in staat DAO/Jet te initialiseren\\n Selecteer YES om DAO te downloaden van http://ditto-cp.sourceforge.net/dao_setup.exe\\n\\nHerstart Ditto na installatie van DAO. </Item>		
+		<Item English_Text = "Unable to initialize DAO/Jet db engine.\\nSelect YES to download DAO from http://rditto-cp.sourceforge.net/dao_setup.exe\\n\\nRestart RDitto after installation of DAO." ID = "Error_Init_Dao">Niet in staat DAO/Jet te initialiseren\\n Selecteer YES om DAO te downloaden van http://rditto-cp.sourceforge.net/dao_setup.exe\\n\\nHerstart RDitto na installatie van DAO. </Item>		
 		<Item English_Text = "Unrecognized Database Format" ID = "Database_Format">Onbekend database formaat</Item>		
 		<Item English_Text = "the file will be renamed" ID = "File_Renamed">bestand wordt opnieuw benoemd</Item>		
 		<Item English_Text = "and a new database will be created" ID = "New_Database">en een nieuwe database wordt aangemaakt</Item>		
-		<Item English_Text = "Updates available for Ditto.\\nVisit ditto-cp.sourceforge.net for details\\n\\nRunning Version" ID = "Updates_Available">Updates beschikbaar voor Ditto.\\nBezoek ditto-cp.sourceforge.net voor details\\n\\nhuidige versie </Item>		
+		<Item English_Text = "Updates available for RDitto.\\nVisit rditto-cp.sourceforge.net for details\\n\\nRunning Version" ID = "Updates_Available">Updates beschikbaar voor RDitto.\\nBezoek rditto-cp.sourceforge.net voor details\\n\\nhuidige versie </Item>		
 		<Item English_Text = "Update Version" ID = "Update_Version">Update Versie</Item>		
 		<Item English_Text = "Download updated version?" ID = "Download_Update">Download nieuwe versie?</Item>		
 		<Item English_Text = "No updates available" ID = "No_Updates">Geen updates beschikbaar</Item>		
 		<Item English_Text = "This will remove all Copy Entries!\\n\\nContinue?" ID = "Remove_All">Alle clip ingangen worden verwijderd</Item>		
 		<Item English_Text = "Disconnect from Clipboard" ID = "Disconnect_Clipboard">Verbinding met klembord beëindigd</Item>		
 		<Item English_Text = "Connect to Clipboard" ID = "Connect_Clipboard">Met klembord verbinden</Item>		
-		<Item English_Text = "Unable to initialize DAO/Jet db engine.  DAO will now be installed.\n\nRestart Ditto after installation of DAO." ID = "Error_Init_Dao_Intall">Niet mogenlijk DAO/Jet db machine te initialiseren. DAO wordt nu geinstalleerd.\\n\\n Herstart Ditto na installatie van DAO.</Item>		
+		<Item English_Text = "Unable to initialize DAO/Jet db engine.  DAO will now be installed.\n\nRestart RDitto after installation of DAO." ID = "Error_Init_Dao_Intall">Niet mogenlijk DAO/Jet db machine te initialiseren. DAO wordt nu geinstalleerd.\\n\\n Herstart RDitto na installatie van DAO.</Item>		
 		<Item English_Text = "NO TARGET" ID = "No_Target">Geen bestemming</Item>	
 		
 		//New strings added in 3.6 6-9-06
@@ -374,15 +374,15 @@
 		<Item English_Text = "Error saving clip" ID = "ErrorSaving">Fout tijdens opslaan clip</Item>
 		<Item English_Text = "New" ID = "New">Nieuw</Item>
 		<Item English_Text = "Save, Close and place on clipboard" ID = "Save_Close">Opslaan, afsluiten en plaatsen op klembord</Item>
-		<Item English_Text = "Ditto Edit" ID = "Ditto_Edit">Ditto textverwerker</Item>
-		<Item English_Text = "Ditto - Named Paste" ID = "Named_Paste_Title">Ditto - Benoemd plakken</Item>
+		<Item English_Text = "RDitto Edit" ID = "RDitto_Edit">RDitto textverwerker</Item>
+		<Item English_Text = "RDitto - Named Paste" ID = "Named_Paste_Title">RDitto - Benoemd plakken</Item>
 		<Item English_Text = "Error loading data" ID = "Named_Paste_Error1">Fout tijdens laden van data</Item>
 		<Item English_Text = "Error finding clip with QuickPaste Text of" ID = "Named_Paste_Error2">Tijdens benoemd plakken, clip onvindbaar</Item>
 		<Item English_Text = "Exception finding the clip" ID = "Named_Paste_Error3">Bij uitzondering benoemde clip niet gevonden</Item>
-		<Item English_Text = "Ditto - Named Copy" ID = "Named_Copy_Title">Ditto - Clip benoemen</Item>
+		<Item English_Text = "RDitto - Named Copy" ID = "Named_Copy_Title">RDitto - Clip benoemen</Item>
 		<Item English_Text = "Error saving Named Copy to Database" ID = "Named_Copy_Error1">Opslaan benoemde clip in database mislukt</Item>
 		<Item English_Text = "Exception saving Named Copy" ID = "Named_Copy_Error2">Bij uitzondering benoemde clip niet opgeslagen</Item>
-		<Item English_Text = "Ditto did not receive a copy" ID = "Named_Copy_Error3">Benoemde Clip niet ontvangen</Item>
+		<Item English_Text = "RDitto did not receive a copy" ID = "Named_Copy_Error3">Benoemde Clip niet ontvangen</Item>
 
 
 
@@ -410,13 +410,13 @@
 		<Item English_Text = "[Top Most Window]" ID = "top_most"></Item>
 		
 				
-	</Ditto_String_Table>
-	<Ditto_Options_Sheet>			
+	</RDitto_String_Table>
+	<RDitto_Options_Sheet>			
 		<Item English_Text = "OK" ID = "1">OK</Item>		
 		<Item English_Text = "Cancel" ID = "2">Cancel</Item>		
 		<Item English_Text = "Apply" ID = "12321">Toepassen</Item>	
-	</Ditto_Options_Sheet>
-	<Ditto_Tray_Icon_Menu>			
+	</RDitto_Options_Sheet>
+	<RDitto_Tray_Icon_Menu>			
 		<Item English_Text = "Show Quick Paste" ID = "32773">Toon Snelplakken</Item>		
 		<Item English_Text = "Options" ID = "32771">Opties</Item>		
 		<Item English_Text = "Help" ID = "32843">Help</Item>		
@@ -435,10 +435,10 @@
 		//Added 12/17/16
 		<Item English_Text = "Fixup Sticky Clip Order" ID = "32909">Herorden Vaste Clip Sortering</Item>		
 		<Item English_Text = "Save Current Clipboard" ID = "32904">Bewaar Huidige Clipboard</Item>
-	</Ditto_Tray_Icon_Menu>
+	</RDitto_Tray_Icon_Menu>
 
 	//Added in 9-11-09
-	<Ditto_Options_CopyBuffers>
+	<RDitto_Options_CopyBuffers>
 		<Item English_Text = "Copy Buffer 1" ID = "2088">Kopieer Buffer 1</Item>
 		<Item English_Text = "Copy" ID = "2079">Kopieer</Item>
 		<Item English_Text = "Paste" ID = "2080">Plakken</Item>
@@ -465,9 +465,9 @@
 		<Item English_Text = "Win" ID = "2100">Win</Item>
 		<Item English_Text = "Win" ID = "2102">Win</Item>
 		<Item English_Text = "Win" ID = "2106">Win</Item>
-	</Ditto_Options_CopyBuffers>
+	</RDitto_Options_CopyBuffers>
 	
-	<Ditto_GlobalHotKeys>
+	<RDitto_GlobalHotKeys>
 		<Item English_Text = "Global Hot Keys" ID = "-1">Algemene Sneltoetsen</Item>
 		<Item English_Text = "Close" ID = "2">Sluiten</Item>
 		<Item English_Text = "(Clip) " ID = "(Clip)">(Clip)</Item>
@@ -476,17 +476,17 @@
 		<Item English_Text = "Description" ID = "Description">Omschrijving</Item>
 		<Item English_Text = "HotKey" ID = "HotKey">Sneltoets</Item>
 		<Item English_Text = "Registered" ID = "Registered">Vastgelegd</Item>
-	</Ditto_GlobalHotKeys>
+	</RDitto_GlobalHotKeys>
 	//Added 1/10/15
-	<Ditto_Groups_Right_Click_Menu>
+	<RDitto_Groups_Right_Click_Menu>
 		<Item English_Text = "New Sub Group" ID = "32896">Nieuwe Sub Groep</Item>
 		<Item English_Text = "Delete Group" ID = "32897">Verwijder Groep</Item>
 		<Item English_Text = "Properties" ID = "32898">Eigenschappen</Item>	
-	</Ditto_Groups_Right_Click_Menu>
+	</RDitto_Groups_Right_Click_Menu>
 	//Added 1/10/15
-	<Ditto_DeleteClipData>
+	<RDitto_DeleteClipData>
 		<Item English_Text = "Delete Clip Data" ID = "-1">Verwijder Clip Gegevens</Item>
-		<Item English_Text = "Each clip in Ditto is made of multiple clipboard items, all clipboard items in Ditto are listed below." ID = "2126">Elke clip in Ditto is gemaakt uit meerdere clipboard elementen, elk hiervan is onder opgesomd.</Item>
+		<Item English_Text = "Each clip in RDitto is made of multiple clipboard items, all clipboard items in RDitto are listed below." ID = "2126">Elke clip in RDitto is gemaakt uit meerdere clipboard elementen, elk hiervan is onder opgesomd.</Item>
 		<Item English_Text = "Search Options" ID = "2120">Zoek Opties</Item>
 		<Item English_Text = "Title" ID = "1042">Titel</Item>
 		<Item English_Text = "Create Date Range" ID = "1043">Definieer Datum Periode</Item>
@@ -503,9 +503,9 @@
 		<Item English_Text = "Last Used" ID = "LastUsed">Laatst Gebruikt</Item>
 		<Item English_Text = "Format" ID = "Format">Formaat</Item>
 		<Item English_Text = "Data Size" ID = "DataSize">Data Grootte</Item>
-	</Ditto_DeleteClipData>
+	</RDitto_DeleteClipData>
 	
-	<Ditto_Options_Quick_Paste_Keyboard>
+	<RDitto_Options_Quick_Paste_Keyboard>
 		<Item English_Text = "Quick Paste Keyboard" ID = "-1" PropertyPage = "true">Toetsenbord Snel Plakken</Item>
 		<Item English_Text = "Reset" ID = "2144">Opnieuw zetten</Item>
 		<Item English_Text = "Shortcuts for selected command:" ID = "2148">Sneltoets voor geselecteerde actie: </Item>
@@ -615,6 +615,6 @@
 		<Item English_Text = "Global HotKeys" ID = "83">Algemene Sneltoetsen</Item>
 		<Item English_Text = "Delete Clip Data" ID = "84">Verwijder Clip Gegevens</Item>
 			
-	</Ditto_Options_Quick_Paste_Keyboard>
+	</RDitto_Options_Quick_Paste_Keyboard>
 	
-</Ditto_Language_File>
+</RDitto_Language_File>

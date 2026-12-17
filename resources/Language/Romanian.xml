@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Ditto_Language_File Version = "1" Author = "Alexandru Bogdan Munteanu" Notes = "http://muntealb.bravehost.com/" LanguageCode = "rum">
-	<Ditto_Right_Click_Menu>
+<RDitto_Language_File Version = "1" Author = "Alexandru Bogdan Munteanu" Notes = "http://muntealb.bravehost.com/" LanguageCode = "rum">
+	<RDitto_Right_Click_Menu>
 		<Item English_Text = "Groups" ID = "-1">Grupuri</Item>
 		<Item English_Text = "New Group	Ctrl-F7" ID = "32811">Grup Nou  [Ctrl-F7]</Item>
 		<Item English_Text = "New Group Selection	F7" ID = "32812">Selectează Grupul Nou  [F7]</Item>
@@ -124,8 +124,8 @@
 		<Item English_Text = "New Clip" ID = "32937"></Item>	
 		<Item English_Text = "Save Current Clipboard" ID = "32905"></Item>	
 		<Item English_Text = "Import" ID = ""></Item>	
-	</Ditto_Right_Click_Menu>
-	<Ditto_Clip_Properties>
+	</RDitto_Right_Click_Menu>
+	<RDitto_Clip_Properties>
 		<Item English_Text = "Hot Key" ID = "2039">Scurtătură</Item>
 		<Item English_Text = "Hot Key" ID = "2039">Scurtătură</Item>
 		<Item English_Text = "Date" ID = "2040">Data</Item>
@@ -141,9 +141,9 @@
 		<Item English_Text = "Hotkey available globally" ID = "1026"></Item>
 		<Item English_Text = "Last Used" ID = "2043"></Item>
 		<Item English_Text = "Quick Paste Text" ID = "2125"></Item>
-	</Ditto_Clip_Properties>
-	<Ditto_Options_General>
-		<Item English_Text = "Start Ditto on System Startup" ID = "2004">Pornește Ditto odată cu Windows</Item>
+	</RDitto_Clip_Properties>
+	<RDitto_Options_General>
+		<Item English_Text = "Start RDitto on System Startup" ID = "2004">Pornește RDitto odată cu Windows</Item>
 		<Item English_Text = "Display Icon in System Tray" ID = "2003">Arată iconița softului în sistaler [system tray]</Item>
 		<Item English_Text = "Maximum Number of Saved Copies" ID = "2008">Numărul maxim de copieri salvate</Item>
 		<Item English_Text = "Paste Entries Expire after" ID = "2009">Itemurile ce au fost lipite expiră după</Item>
@@ -154,7 +154,7 @@
 		<Item English_Text = "Allow Duplicates" ID = "1037">Permite dublurile (clipuri cu același conținut)</Item>
 		<Item English_Text = "Update Clip Order On Paste" ID = "1038">La lipirea clipului modifică-i data în cea curentă și pune-l primul pe listă</Item>
 		<Item English_Text = "Save Multi-Pastes" ID = "1039">Salvează multi-lipirile (după lipirea mai multor itemuri deodată creează un item alcătuit din clipurile unite)</Item>
-		<Item English_Text = "Hide Ditto on Hot Key if Ditto is Visible" ID = "1040">Arată/Ascunde cu tasta rapidă dacă fereastra softului e vizibilă</Item>
+		<Item English_Text = "Hide RDitto on Hot Key if RDitto is Visible" ID = "1040">Arată/Ascunde cu tasta rapidă dacă fereastra softului e vizibilă</Item>
 		<Item English_Text = "Amount of text to save for description" ID = "2044">Nr. max. de caractere din textul clipului utilizate pt. descriere</Item>
 		<Item English_Text = "On copy play the sound" ID = "2045">La copiere emite sunetul</Item>
 		<Item English_Text = "Play" ID = "2034">Redă</Item>
@@ -165,7 +165,7 @@
 		<Item English_Text = "Language" ID = "2069">Limbă</Item>
 		<Item English_Text = "Ignore copies that occur X milliseconds from the last copy (1000 ms = 1 sec)" ID = "2072">Ignoră copierile care sînt făcute la X milisecunde de la ultima copiere (1000 ms = 1 sec)</Item>
 		<Item English_Text = "About Language" ID = "2073">Informații despre Traducere</Item>
-		<Item English_Text = "Ensure Ditto is always connected to the clipboard" ID = "1042">Asigură-te că Ditto e mereu conectat la cliplanșetă</Item>
+		<Item English_Text = "Ensure RDitto is always connected to the clipboard" ID = "1042">Asigură-te că RDitto e mereu conectat la cliplanșetă</Item>
 		<Item English_Text = "General" ID = "-1" PropertyPage = "true">Generale</Item>
 		<Item English_Text = "Multi-Paste clip separator ([LF] = line feed)" ID = "2090"></Item>
 		
@@ -173,8 +173,8 @@
 		<Item English_Text = "Accepted Copy Applications (seperate by ;)" ID = "2098"></Item>
 		<Item English_Text = "Include" ID = "2095"></Item>
 		<Item English_Text = "Exclude" ID = "2096"></Item>
-	</Ditto_Options_General>
-	<Ditto_Options_Supported_Types>
+	</RDitto_Options_General>
+	<RDitto_Options_Supported_Types>
 		<Item English_Text = "&Add" ID = "1015">&Adaugă</Item>
 		<Item English_Text = "&Delete" ID = "1016">Î&nlătură</Item>
 		<Item English_Text = "Supported Types" ID = "-1" PropertyPage = "true">Tipuri Suportate</Item>
@@ -182,9 +182,9 @@
 		<Item English_Text = "Current Clipboard Types" ID = "2128"></Item>
 		<Item English_Text = "Primary Clipboard Types" ID = "2145"></Item>
 		<Item English_Text = "Custom Clipboard Type" ID = "2130"></Item>
-	</Ditto_Options_Supported_Types>
-	<Ditto_Options_Shortcuts>
-		<Item English_Text = "Activate Ditto" ID = "2048">Arată Fereastra Softului</Item>
+	</RDitto_Options_Supported_Types>
+	<RDitto_Options_Shortcuts>
+		<Item English_Text = "Activate RDitto" ID = "2048">Arată Fereastra Softului</Item>
 		<Item English_Text = "Win" ID = "2035">Win</Item>
 		<Item English_Text = "Named Copy" ID = "2049">Eticheta Copierii</Item>
 		<Item English_Text = "Win" ID = "2036">Win</Item>
@@ -218,15 +218,15 @@
 		//Added 1/10/15
 		<Item English_Text = "Move clips to the top of the list on paste" ID = "1043"></Item>
 		//Added 12/17/16
-		<Item English_Text = "Activate Ditto" ID = "2064"></Item>
-		<Item English_Text = "Activate Ditto" ID = "2066"></Item>
+		<Item English_Text = "Activate RDitto" ID = "2064"></Item>
+		<Item English_Text = "Activate RDitto" ID = "2066"></Item>
 		<Item English_Text = "Win" ID = "2063"></Item>
 		<Item English_Text = "Win" ID = "2065"></Item>
 		<Item English_Text = "Save Current Clipboard" ID = "2062"></Item>
 		<Item English_Text = "Win" ID = "2047"></Item>
-		<Item English_Text = "Use currently selected group in Ditto's UI for last ten copies" ID = "1044"></Item>
-	</Ditto_Options_Shortcuts>
-	<Ditto_Options_Quick_Paste>
+		<Item English_Text = "Use currently selected group in RDitto's UI for last ten copies" ID = "1044"></Item>
+	</RDitto_Options_Shortcuts>
+	<RDitto_Options_Quick_Paste>
 		<Item English_Text = "History Starts at the Top of the list (vs. Bottom)" ID = "1042">Istoricul pornește din vîrful listei (itemurile noi sînt puse în capul listei)</Item>
 		<Item English_Text = "Use Ctrl - Num for first ten copy hot keys" ID = "1033">Folosește combinația de taste [Ctrl + Num 0-9] pentru lipirea celor mai noi 10 itemuri din listă</Item>
 		<Item English_Text = "Show text for first ten copy hot keys" ID = "1034">Arată în listă numărul corespunzător (0-9) pentru tastele rapide de lipire [Ctrl + Num 0-9]</Item>
@@ -261,8 +261,8 @@
 		<Item English_Text = "Diff Application Path" ID = "2122"></Item>
 		//Added 1/10/15
 		<Item English_Text = "Show indicator a clip has been pasted" ID = "2043"></Item>
-	</Ditto_Options_Quick_Paste>	
-	<Ditto_Options_Friends>
+	</RDitto_Options_Quick_Paste>	
+	<RDitto_Options_Friends>
 		<Item English_Text = "When you recieve a sent copy if their ip or computer name is in this list then it will be put on the clipboard.  Otherwise it will be in the saved clips to use at a later time." ID = "2052">Atunci cînd primiți un clip ce v-a fost trimis, dacă adresa IP sau numele calculatorului sînt în această listă, atunci clipul va fi pus în cliplanșetă.  În caz contrar va fi pus între clipurile salvate pentru o utilizare ulterioară.</Item>
 		<Item English_Text = "IP/Computer Names seperated by commas" ID = "2053">IP-uri/Nume de Calculatoare separate prin virgule</Item>
 		<Item English_Text = "Disable Recieving Clips" ID = "2026">Dezactivează primirea de clipuri</Item>
@@ -276,14 +276,14 @@
 		<Item English_Text = "Send All Copies" ID = "Send_All_Copies"></Item>
         	<Item English_Text = "IP/Name" ID = "IP_Name"></Item>
         	<Item English_Text = "Descriptions" ID = "Descriptions"></Item>
-	</Ditto_Options_Friends>
-	<Ditto_Options_Friends_Detail>
+	</RDitto_Options_Friends>
+	<RDitto_Options_Friends_Detail>
 		<Item English_Text = "Send All Copies to this friend" ID = "1015">Trimite toate copierile acestui prieten</Item>
 		<Item English_Text = "IP/Name" ID = "2052">IP/Nume</Item>
 		<Item English_Text = "Description" ID = "2053">Descriere</Item>
 		<Item English_Text = "Friend Details" ID = "-1">Detaliile Prietenului</Item>
-	</Ditto_Options_Friends_Detail>
-	<Ditto_Options_Stats>
+	</RDitto_Options_Friends_Detail>
+	<RDitto_Options_Stats>
 		<Item English_Text = "Odometer" ID = "2052">Odometru (Contor de acțiuni efectuate)</Item>
 		<Item English_Text = "Trip Odometer" ID = "2053">Odometru Personalizat (se poate seta data)</Item>
 		<Item English_Text = "Copies" ID = "2054">Copieri</Item>
@@ -300,8 +300,8 @@
 		<Item English_Text = "Clips received" ID = "2067">Clipuri Primite</Item>
 		<Item English_Text = "Since Last Start" ID = "2068">de la ultima pornire</Item>
 		<Item English_Text = "Stats" ID = "-1" PropertyPage = "true">Statistici</Item>
-	</Ditto_Options_Stats>
-	<Ditto_Options_Supported_Types_Add>
+	</RDitto_Options_Stats>
+	<RDitto_Options_Supported_Types_Add>
 		<Item English_Text = "Main Types" ID = "2052">Tipuri Principale</Item>
 		<Item English_Text = "Custom Type" ID = "2053">Tip Personalizat</Item>
 		<Item English_Text = "Add" ID = "1020">Adaugă</Item>
@@ -310,14 +310,14 @@
 		<Item English_Text = "Add" ID = "1021">Adaugă</Item>
 		<Item English_Text = "Cancel" ID = "2">Anulează</Item>
 		<Item English_Text = "Add Supported Type" ID = "-1">Adaugă Tip Suportat</Item>
-	</Ditto_Options_Supported_Types_Add>
-	<Ditto_Move_To_Groups>
+	</RDitto_Options_Supported_Types_Add>
+	<RDitto_Move_To_Groups>
 		<Item English_Text = "New Group" ID = "1040">Grup Nou</Item>
 		<Item English_Text = "OK" ID = "1">OK</Item>
 		<Item English_Text = "Cancel" ID = "2">Anulează</Item>
 		<Item English_Text = "Move to Group" ID = "-1">Mută într-un Grup</Item>
-	</Ditto_Move_To_Groups>
-	<Ditto_String_Table>
+	</RDitto_Move_To_Groups>
+	<RDitto_String_Table>
 		<Item English_Text = "General" ID = "GeneralTitle">Generale</Item>
 		<Item English_Text = "Supported Types" ID = "SupportedTypesTitle">Tipuri Suportate</Item>
 		<Item English_Text = "Stats" ID = "StatsTitle">Statistici</Item>
@@ -326,18 +326,18 @@
 		<Item English_Text = "Keyboard Shortcuts" ID = "KeyboardShortcutsTitle">Scurtături de Tastatură</Item>
 		<Item English_Text = "About" ID = "AboutTitle">Despre</Item>
 		<Item English_Text = "Error Opening Database." ID = "Error_Opening_Database">Eroare la deschiderea bazei de date</Item>
-		<Item English_Text = "Unable to initialize DAO/Jet db engine.\nSelect YES to download DAO from http://ditto-cp.sourceforge.net/dao_setup.exe\n\nRestart Ditto after installation of DAO." ID = "Error_Init_Dao">Nu pot inițializa motorul bazei de date DAO/Jet.\nSelectați DA [YES] pentru a descărca DAO de la http://ditto-cp.sourceforge.net/dao_setup.exe\n\nReporniți Ditto după instalarea DAO.</Item>
+		<Item English_Text = "Unable to initialize DAO/Jet db engine.\nSelect YES to download DAO from http://rditto-cp.sourceforge.net/dao_setup.exe\n\nRestart RDitto after installation of DAO." ID = "Error_Init_Dao">Nu pot inițializa motorul bazei de date DAO/Jet.\nSelectați DA [YES] pentru a descărca DAO de la http://rditto-cp.sourceforge.net/dao_setup.exe\n\nReporniți RDitto după instalarea DAO.</Item>
 		<Item English_Text = "Unrecognized Database Format" ID = "Database_Format">Formatul bazei de date e nerecunoscut</Item>
 		<Item English_Text = "the file will be renamed" ID = "File_Renamed">fișierul va fi redenumit</Item>
 		<Item English_Text = "and a new database will be created" ID = "New_Database">și o bază de date nouă va fi creată</Item>
-		<Item English_Text = "Updates available for Ditto.\nVisit ditto-cp.sourceforge.net for details\n\nRunning Version" ID = "Updates_Available">Există actualizări disponibile pentru Ditto.\nVizitați ditto-cp.sourceforge.net pentru detalii\n\nVersiunea Instalată</Item>
+		<Item English_Text = "Updates available for RDitto.\nVisit rditto-cp.sourceforge.net for details\n\nRunning Version" ID = "Updates_Available">Există actualizări disponibile pentru RDitto.\nVizitați rditto-cp.sourceforge.net pentru detalii\n\nVersiunea Instalată</Item>
 		<Item English_Text = "Update Version" ID = "Update_Version">Versiunea Actualizată</Item>
 		<Item English_Text = "Download updated version?" ID = "Download_Update">Descarc versiunea actualizată?</Item>			
 		<Item English_Text = "No updates available" ID = "No_Updates">Nu sînt disponibile actualizări</Item>			
 		<Item English_Text = "This will remove all Copy Entries!\n\nContinue?" ID = "Remove_All">Aceasta va înlătura toate intrările ce conțin copieri!\n\nContinui?</Item>
 		<Item English_Text = "Disconnect from Clipboard" ID = "Disconnect_Clipboard">Deconectează de la Cliplanșetă</Item>
 		<Item English_Text = "Connect to Clipboard" ID = "Connect_Clipboard">Conectează la Cliplanșetă</Item>
-		<Item English_Text = "Unable to initialize DAO/Jet db engine.  DAO will now be installed.\n\nRestart Ditto after installation of DAO." ID = "Error_Init_Dao_Intall">Nu pot inițializa motorul bazei de date DAO/Jet.  DAO va fi instalat acum.\n\nRepornește Ditto după instalarea lui DAO.</Item>
+		<Item English_Text = "Unable to initialize DAO/Jet db engine.  DAO will now be installed.\n\nRestart RDitto after installation of DAO." ID = "Error_Init_Dao_Intall">Nu pot inițializa motorul bazei de date DAO/Jet.  DAO va fi instalat acum.\n\nRepornește RDitto după instalarea lui DAO.</Item>
 		<Item English_Text = "NO TARGET" ID = "No_Target">NICI O ȚINTĂ</Item>
 		
 		//New strings added in 3.6 6-9-06
@@ -360,15 +360,15 @@
 		<Item English_Text = "Error saving clip" ID = "ErrorSaving">Eroare la salvarea clipului</Item>
 		<Item English_Text = "New" ID = "New">Nou</Item>
 		<Item English_Text = "Save, Close and place on clipboard" ID = "Save_Close">Salvează, închide și pune în cliplanșetă</Item>
-		<Item English_Text = "Ditto Edit" ID = "Ditto_Edit">Editează cu Ditto</Item>
-		<Item English_Text = "Ditto - Named Paste" ID = "Named_Paste_Title">Ditto - Eticheta Lipirii</Item>
+		<Item English_Text = "RDitto Edit" ID = "RDitto_Edit">Editează cu RDitto</Item>
+		<Item English_Text = "RDitto - Named Paste" ID = "Named_Paste_Title">RDitto - Eticheta Lipirii</Item>
 		<Item English_Text = "Error loading data" ID = "Named_Paste_Error1">Eroare la încărcarea datelor</Item>
 		<Item English_Text = "Error finding clip with QuickPaste Text of" ID = "Named_Paste_Error2">Eroare la găsirea clipului cu ajutorul etichetei</Item>
 		<Item English_Text = "Exception finding the clip" ID = "Named_Paste_Error3">Excepție la găsirea clipului</Item>
-		<Item English_Text = "Ditto - Named Copy" ID = "Named_Copy_Title">Ditto - Eticheta Copierii</Item>
+		<Item English_Text = "RDitto - Named Copy" ID = "Named_Copy_Title">RDitto - Eticheta Copierii</Item>
 		<Item English_Text = "Error saving Named Copy to Database" ID = "Named_Copy_Error1">Eroare la salvarea în baza de date a etichetei copierii</Item>
 		<Item English_Text = "Exception saving Named Copy" ID = "Named_Copy_Error2">Excepție la salvarea etichetei copierii</Item>
-		<Item English_Text = "Ditto did not receive a copy" ID = "Named_Copy_Error3">Ditto nu a recepționat o etichetă a copierii</Item> 
+		<Item English_Text = "RDitto did not receive a copy" ID = "Named_Copy_Error3">RDitto nu a recepționat o etichetă a copierii</Item> 
 		//New strings added in 3.17 2-28-10
 		<Item English_Text = "Add-Ins" ID = "Add_Ins"></Item> 
 		
@@ -389,13 +389,13 @@
 		<Item English_Text = "[Top Most Window]" ID = "top_most"></Item>
 		
 				
-	</Ditto_String_Table>
-	<Ditto_Options_Sheet>
+	</RDitto_String_Table>
+	<RDitto_Options_Sheet>
 		<Item English_Text = "OK" ID = "1">OK</Item>
 		<Item English_Text = "Cancel" ID = "2">Anulează</Item>
 		<Item English_Text = "Apply" ID = "12321">Aplică</Item>
-	</Ditto_Options_Sheet>
-	<Ditto_Tray_Icon_Menu>
+	</RDitto_Options_Sheet>
+	<RDitto_Tray_Icon_Menu>
 		<Item English_Text = "Show Quick Paste" ID = "32773">Panoul de Lipire Rapidă</Item>
 		<Item English_Text = "Options" ID = "32771">Opțiuni</Item>
 		<Item English_Text = "Help" ID = "32843">Ajutor</Item>
@@ -412,9 +412,9 @@
 		//Added 12/17/16
 		<Item English_Text = "Fixup Sticky Clip Order" ID = "32909"></Item>		
 		<Item English_Text = "Save Current Clipboard" ID = "32904"></Item>
-	</Ditto_Tray_Icon_Menu>
+	</RDitto_Tray_Icon_Menu>
 	//Added in 9-11-09
-	<Ditto_Options_CopyBuffers>
+	<RDitto_Options_CopyBuffers>
 		<Item English_Text = "Copy Buffer 1" ID = "2088"></Item>
 		<Item English_Text = "Copy" ID = "2079"></Item>
 		<Item English_Text = "Paste" ID = "2080"></Item>
@@ -441,9 +441,9 @@
 		<Item English_Text = "Win" ID = "2100"></Item>
 		<Item English_Text = "Win" ID = "2102"></Item>
 		<Item English_Text = "Win" ID = "2106"></Item>
-	</Ditto_Options_CopyBuffers>
+	</RDitto_Options_CopyBuffers>
 	
-	<Ditto_GlobalHotKeys>
+	<RDitto_GlobalHotKeys>
 		<Item English_Text = "Global Hot Keys" ID = "-1"></Item>
 		<Item English_Text = "Close" ID = "2"></Item>
 		<Item English_Text = "(Clip) " ID = "(Clip)"></Item>
@@ -452,17 +452,17 @@
 		<Item English_Text = "Description" ID = "Description"></Item>
 		<Item English_Text = "HotKey" ID = "HotKey"></Item>
 		<Item English_Text = "Registered" ID = "Registered"></Item>
-	</Ditto_GlobalHotKeys>
+	</RDitto_GlobalHotKeys>
 	//Added 1/10/15
-	<Ditto_Groups_Right_Click_Menu>
+	<RDitto_Groups_Right_Click_Menu>
 		<Item English_Text = "New Sub Group" ID = "32896"></Item>
 		<Item English_Text = "Delete Group" ID = "32897"></Item>
 		<Item English_Text = "Properties" ID = "32898"></Item>	
-	</Ditto_Groups_Right_Click_Menu>
+	</RDitto_Groups_Right_Click_Menu>
 	//Added 1/10/15
-	<Ditto_DeleteClipData>
+	<RDitto_DeleteClipData>
 		<Item English_Text = "Delete Clip Data" ID = "-1"></Item>
-		<Item English_Text = "Each clip in Ditto is made of multiple clipboard items, all clipboard items in Ditto are listed below." ID = "2126"></Item>
+		<Item English_Text = "Each clip in RDitto is made of multiple clipboard items, all clipboard items in RDitto are listed below." ID = "2126"></Item>
 		<Item English_Text = "Search Options" ID = "2120"></Item>
 		<Item English_Text = "Title" ID = "1042"></Item>
 		<Item English_Text = "Create Date Range" ID = "1043"></Item>
@@ -479,8 +479,8 @@
 		<Item English_Text = "Last Used" ID = "LastUsed"></Item>
 		<Item English_Text = "Format" ID = "Format"></Item>
 		<Item English_Text = "Data Size" ID = "DataSize"></Item>
-	</Ditto_DeleteClipData>
-	<Ditto_Options_Quick_Paste_Keyboard>
+	</RDitto_DeleteClipData>
+	<RDitto_Options_Quick_Paste_Keyboard>
 		<Item English_Text = "Quick Paste Keyboard" ID = "-1" PropertyPage = "true"></Item>
 		<Item English_Text = "Reset" ID = "2144"></Item>
 		<Item English_Text = "Shortcuts for selected command:" ID = "2148"></Item>
@@ -586,5 +586,5 @@
 		<Item English_Text = "Import Clip" ID = "82"></Item>
 		<Item English_Text = "Global HotKeys" ID = "83"></Item>
 		<Item English_Text = "Delete Clip Data" ID = "84"></Item>
-	</Ditto_Options_Quick_Paste_Keyboard>
-</Ditto_Language_File>
+	</RDitto_Options_Quick_Paste_Keyboard>
+</RDitto_Language_File>

@@ -2,8 +2,8 @@
 //!
 //! Ported from `core/src/clip_repository.cpp`. The schema, indexes, triggers
 //! and the `Main` / `Data` / `Types` / `CopyBuffers` / `MainDeletes` layout are
-//! identical to the legacy Ditto database so existing `Ditto.db` files open and
-//! upgrade in place.
+//! identical to the legacy database so `Ditto.db` data migrated to `RDitto.db`
+//! opens and upgrades in place.
 
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
@@ -12,7 +12,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::clip::{Clip, ClipFormat};
 use crate::clip_format::{content_preview, crc32_of, format_map_to_content, FormatMap};
-use crate::error::{DittoError, Result};
+use crate::error::{RDittoError, Result};
 use crate::search::{filter_clips, SearchOptions};
 
 const SELECT_COLUMNS: &str = "lID, lDate, mText, lShortCut, lDontAutoDelete, CRC, bIsGroup, \
@@ -72,7 +72,7 @@ impl ClipRepository {
     pub fn open(path: impl AsRef<std::path::Path>) -> Result<Self> {
         let path_string = path.as_ref().to_string_lossy().into_owned();
         let conn = Connection::open(path.as_ref()).map_err(|error| {
-            DittoError::message(format!("Failed to open database '{path_string}': {error}"))
+            RDittoError::message(format!("Failed to open database '{path_string}': {error}"))
         })?;
         conn.busy_timeout(Duration::from_millis(5000))?;
         conn.execute_batch("PRAGMA foreign_keys = ON")?;
@@ -715,7 +715,7 @@ impl ClipRepository {
             limit: 0,
         })?;
         let mut xml = String::from(
-            "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<DittoExport version=\"1\">\n",
+            "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<RDittoExport version=\"1\">\n",
         );
         for clip in all {
             xml.push_str(&format!(
@@ -743,7 +743,7 @@ impl ClipRepository {
             }
             xml.push_str("  </Clip>\n");
         }
-        xml.push_str("</DittoExport>\n");
+        xml.push_str("</RDittoExport>\n");
         Ok(xml)
     }
 
@@ -1022,7 +1022,7 @@ mod tests {
 
     fn temp_db(name: &str) -> (std::path::PathBuf, std::path::PathBuf) {
         let dir = std::env::temp_dir().join(format!(
-            "ditto-rs-{name}-{}-{:?}",
+            "rditto-rs-{name}-{}-{:?}",
             std::process::id(),
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
@@ -1030,7 +1030,7 @@ mod tests {
                 .as_nanos()
         ));
         std::fs::create_dir_all(&dir).unwrap();
-        let db = dir.join("Ditto.db");
+        let db = dir.join("RDitto.db");
         (dir, db)
     }
 
@@ -1284,7 +1284,7 @@ mod tests {
         assert!(id > 0);
 
         let xml = repo.export_xml().unwrap();
-        assert!(xml.contains("DittoExport"));
+        assert!(xml.contains("RDittoExport"));
 
         let target = ClipRepository::open_in_memory().unwrap();
         assert_eq!(target.import_xml(&xml).unwrap(), 1);

@@ -3,8 +3,8 @@
 
 use std::sync::MutexGuard;
 
-use ditto_core::clip_format::{FormatMap, FORMAT_TEXT, FORMAT_UNICODE_TEXT};
-use ditto_core::{
+use rditto_core::clip_format::{FormatMap, FORMAT_TEXT, FORMAT_UNICODE_TEXT};
+use rditto_core::{
     apply_capture_filter, CaptureFilterOptions, ClipFilter, ClipRepository, ConfigStore,
     RepositoryStats, SearchOptions,
 };

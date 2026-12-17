@@ -1,8 +1,8 @@
 //! INI configuration store, ported from `core/src/config.cpp`.
 //!
 //! Section and key names, the default `General` section, comment handling and
-//! value parsing keep the legacy semantics so existing `Ditto.ini` files load
-//! unchanged.
+//! value parsing keep the legacy semantics so `Ditto.ini` files created by the
+//! C++ build still load unchanged.
 
 use std::collections::BTreeMap;
 use std::fs;
@@ -10,7 +10,7 @@ use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
 
-use crate::error::{DittoError, Result};
+use crate::error::{RDittoError, Result};
 
 type Section = BTreeMap<String, String>;
 
@@ -80,7 +80,7 @@ impl ConfigStore {
         if let Some(parent) = path.parent() {
             if !parent.as_os_str().is_empty() {
                 fs::create_dir_all(parent).map_err(|error| {
-                    DittoError::message(format!("Failed to create config directory: {error}"))
+                    RDittoError::message(format!("Failed to create config directory: {error}"))
                 })?;
             }
         }
@@ -98,7 +98,7 @@ impl ConfigStore {
             out.push('\n');
         }
         fs::write(path, out).map_err(|_| {
-            DittoError::message(format!("Failed to write config file: {}", path.display()))
+            RDittoError::message(format!("Failed to write config file: {}", path.display()))
         })
     }
 
@@ -240,7 +240,7 @@ mod tests {
 
     fn temp_dir(name: &str) -> PathBuf {
         let dir = std::env::temp_dir().join(format!(
-            "ditto-rs-{name}-{}-{:?}",
+            "rditto-rs-{name}-{}-{:?}",
             std::process::id(),
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
@@ -254,7 +254,7 @@ mod tests {
     #[test]
     fn config_load_save_roundtrip() {
         let dir = temp_dir("config");
-        let path = dir.join("Ditto.ini");
+        let path = dir.join("RDitto.ini");
 
         let mut config = ConfigStore::new(&path);
         assert_eq!(

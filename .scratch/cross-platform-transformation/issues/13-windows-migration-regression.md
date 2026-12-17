@@ -12,9 +12,9 @@ Blocked by: 03, 04, 05, 06, 07, 08
 ## 范围
 
 - 基于新架构与新 UI 的 Windows 版本实现（整合 issues/03–08 的实现），对齐现有核心功能与交互行为。
-- 数据兼容验收：旧版 `Ditto.db` 与 INI 配置可直接打开/升级；自定义路径可用。
+- 数据兼容验收：旧版 `RDitto.db` 与 INI 配置可直接打开/升级；自定义路径可用。
 - 现有发布能力保留与衔接：
-  - Inno Setup 安装包、`DittoPortable`（统一为 `*-windows-x64-portable.zip` 命名规范）
+  - Inno Setup 安装包、`RDittoPortable`（统一为 `*-windows-x64-portable.zip` 命名规范）
   - SignPath 代码签名与现有 `.github/workflows/build.yml` 流程
   - 按 issues/01（Q5）决定是否保留 x86 构建
 - 性能与稳定性回归对比（空闲 CPU、采集延迟、搜索响应、长期运行）。

@@ -10,7 +10,7 @@ use std::path::Path;
 
 use serde::{Deserialize, Serialize};
 
-use crate::error::{DittoError, Result};
+use crate::error::{RDittoError, Result};
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct Theme {
@@ -29,7 +29,7 @@ impl Theme {
     pub fn load_from_file(path: impl AsRef<Path>) -> Result<Theme> {
         let path = path.as_ref();
         let bytes = fs::read(path).map_err(|_| {
-            DittoError::message(format!("Failed to open theme file: {}", path.display()))
+            RDittoError::message(format!("Failed to open theme file: {}", path.display()))
         })?;
         Ok(Theme::from_xml(&String::from_utf8_lossy(&bytes)))
     }
@@ -167,17 +167,17 @@ mod tests {
 
     #[test]
     fn theme_xml_parsing() {
-        let xml = "<Ditto_Theme_File Version=\"3\">\
+        let xml = "<RDitto_Theme_File Version=\"3\">\
                    <CaptionLeft>RGB(122, 150, 223)</CaptionLeft>\
                    <ListBoxSelectedBG>RGB(30, 116, 211)</ListBoxSelectedBG>\
                    <CaptionSize>18</CaptionSize>\
-                   </Ditto_Theme_File>";
+                   </RDitto_Theme_File>";
         let theme = Theme::from_xml(xml);
         assert_eq!(theme.get("CaptionSize", ""), "18");
         let rgb = theme.rgb("ListBoxSelectedBG").unwrap();
         assert_eq!(rgb, (30, 116, 211));
         assert!(theme.rgb("Missing").is_none());
-        assert!(!theme.entries.contains_key("Ditto_Theme_File"));
+        assert!(!theme.entries.contains_key("RDitto_Theme_File"));
     }
 
     #[test]

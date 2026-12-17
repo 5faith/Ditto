@@ -1,8 +1,8 @@
 [workspace]
 resolver = "2"
 members = [
-    "crates/ditto-core",
-    "crates/ditto-platform",
+    "crates/rditto-core",
+    "crates/rditto-platform",
     "src-tauri",
 ]
 

@@ -1,6 +1,6 @@
 //! Assembly of a complete platform backend.
 //!
-//! Ported from `platform/include/ditto/platform/platform.h`. The desktop
+//! Ported from `platform/include/rditto/platform/platform.h`. The desktop
 //! backends (Win32 / macOS / X11) are provided by the Tauri shell; this crate
 //! ships the headless backend used by tests and CI.
 
@@ -110,7 +110,7 @@ mod tests {
         assert!(capabilities.iter().all(|capability| capability.supported));
         assert_eq!(
             backend.database_path().file_name().unwrap(),
-            std::ffi::OsStr::new("Ditto.db")
+            std::ffi::OsStr::new("RDitto.db")
         );
     }
 }

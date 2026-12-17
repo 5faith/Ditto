@@ -15,7 +15,7 @@ macOS 需要 Apple Silicon（arm64）与 Intel（x86_64）两类架构，系统�
 - 系统权限：首次使用自动粘贴时引导"辅助功能（Accessibility）"授权；检测权限状态并在未授权时降级提示。
 - macOS UI 适配：菜单栏习惯、Cmd 快捷键、深浅色、Retina/HiDPI。
 - 打包与分发：`.dmg` 或 `.zip`，分别产出 arm64 与 x86_64（是否 Universal 按 issues/01 Q4）；codesign 签名 + Apple notarization（依赖账号与 CI secrets，需提前确认）。
-- macOS 路径验证：`~/Library/Application Support/Ditto` 数据目录与旧配置导入。
+- macOS 路径验证：`~/Library/Application Support/RDitto` 数据目录与旧配置导入。
 - 编写 macOS 安装/权限说明文档与已知限制。
 
 ## 验收标准

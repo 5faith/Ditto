@@ -1,5 +1,5 @@
 [package]
-name = "ditto-core"
+name = "rditto-core"
 description = "Platform-agnostic core of RDitto: clip model, formats, storage, search, config, crypto, theme and language parsing."
 version.workspace = true
 edition.workspace = true
